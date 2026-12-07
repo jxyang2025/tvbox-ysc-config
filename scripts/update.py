@@ -4,14 +4,15 @@
 影视仓 / TVBox 配置自动更新脚本
 =================================
 功能：
-  1. 读取 config/sources.json 中的配置源列表
-  2. 对每个源依次尝试"主线 + 备用"多个地址，自动做中文域名 punycode 转换
-  3. 校验返回内容是否为合法的 TVBox/影视仓 单仓配置（包含 sites/spiders/lives 等字段）
+  1. 从自建 Worker 订阅接口同步新源到 config/sources.json（可关闭）
+  2. 读取 config/sources.json 中的配置源列表
+  3. 对每个源依次尝试"主线 + 备用"多个地址，自动做中文域名 punycode 转换
+  4. 校验返回内容是否为合法的 TVBox/影视仓 单仓配置（包含 sites/spiders/lives 等字段）
      或 多仓订阅（顶层含 urls 数组）
-  4. 将每个源的最新配置保存到 output/<id>.json
-  5. 生成多仓订阅文件 output/多仓订阅.json（可直接填进影视仓的"订阅"或"多仓"）
-  6. 生成聚合单仓 output/单仓聚合.json（所有源 sites/lives/parses 合并去重）
-  7. 生成 shields 徽章 output/shield.json，并把各源状态写回 README
+  5. 将每个源的最新配置保存到 output/<id>.json
+  6. 生成多仓订阅文件 output/多仓订阅.json（可直接填进影视仓的"订阅"或"多仓"）
+  7. 生成聚合单仓 output/单仓聚合.json（所有源 sites/lives/parses 合并去重）
+  8. 生成 shields 徽章 output/shield.json，并把各源状态写回 README
 兼容：本脚本同时兼容 GitHub Actions 自动运行 与 本地手动运行。
 在 GitHub Actions 中，环境变量 GITHUB_REPOSITORY 会被自动注入（格式 owner/repo），
 用于拼出多仓订阅里指向本仓库 raw 文件的完整 URL。
@@ -41,6 +42,11 @@ MAX_RETRIES = 2  # 单个地址最大尝试次数（仅对超时/连接类瞬态
 RETRY_BACKOFF = 2  # 重试基础等待秒数
 URL_INTERVAL = 1.0  # 每个地址之间的小间隔秒数（降低被限流概率）
 SOURCE_INTERVAL = 2  # 每个源之间的间隔秒数（降低被限流概率）
+
+# 自建 Cloudflare Worker 的多仓订阅地址；可用环境变量 WORKER_SUB_URL 覆盖
+# 设为 0 / false / none 可关闭自动同步
+WORKER_SUB_URL = "https://box.521986.xyz/sub?all=1"
+MAX_SOURCES = 60  # 源数量上限，防止误导入把工作流跑爆
 
 # 判定"像 TVBox 单仓配置"的顶层字段
 TVBOX_KEYS = ("sites", "spiders", "lives", "store", "exts", "parses", "flags")
@@ -273,9 +279,92 @@ def write_badge(ok_count, total):
         json.dump(badge, f, ensure_ascii=False, indent=2)
 
 
+def _next_worker_id(existing_ids, start=1):
+    """生成下一个未占用的 wxNN 源 id。"""
+    while True:
+        sid = f"wx{start:02d}"
+        if sid not in existing_ids:
+            return sid
+        start += 1
+
+
+def sync_worker_sources(cfg):
+    """从自建 Worker 订阅接口拉取清单，把新 URL 合并进 sources.json 并写回。
+
+    只追加不覆盖：已有源的 name/urls 保持不变；Worker 不可用时静默跳过，
+    不影响后续抓取。返回更新后的 cfg。
+    """
+    worker_url = os.environ.get("WORKER_SUB_URL", WORKER_SUB_URL)
+    if worker_url.strip().lower() in ("0", "false", "none", ""):
+        return cfg
+
+    sources = cfg.get("sources", [])
+    existing_urls = {
+        u.strip()
+        for s in sources
+        for u in s.get("urls", [])
+        if isinstance(u, str) and u.strip()
+    }
+    existing_ids = {s.get("id") for s in sources if s.get("id")}
+
+    try:
+        resp = requests.get(
+            worker_url,
+            headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "application/json,text/plain,*/*",
+            },
+            timeout=TIMEOUT,
+        )
+        resp.raise_for_status()
+        data = parse_json_lenient(resp.text)
+    except Exception as e:  # noqa: BLE001
+        print(f"[WORKER-SYNC] 拉取订阅清单失败，跳过：{e}")
+        return cfg
+
+    incoming = data.get("urls") if isinstance(data, dict) else None
+    if not isinstance(incoming, list):
+        print("[WORKER-SYNC] 返回内容没有 urls 数组，跳过")
+        return cfg
+
+    added = []
+    for item in incoming:
+        if len(sources) >= MAX_SOURCES:
+            print(f"[WORKER-SYNC] 已达上限 {MAX_SOURCES} 个源，停止追加")
+            break
+        if not isinstance(item, dict):
+            continue
+        url = (item.get("url") or "").strip()
+        if not url.startswith(("http://", "https://")):
+            continue
+        if url in existing_urls:
+            continue
+        sid = _next_worker_id(existing_ids)
+        name = (item.get("name") or url).strip()
+        sources.append({"id": sid, "name": name, "urls": [url]})
+        existing_ids.add(sid)
+        existing_urls.add(url)
+        added.append((sid, name, url))
+
+    if not added:
+        print("[WORKER-SYNC] 没有新源")
+        return cfg
+
+    with open(CONFIG_FILE, "w", encoding="utf-8") as f:
+        json.dump(cfg, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    for sid, name, url in added:
+        print(f"[WORKER-SYNC] 新增 {sid} {name} <- {url}")
+    print(f"[WORKER-SYNC] 已写入 {len(added)} 个新源到 sources.json")
+    return cfg
+
+
 def main() -> int:
     with open(CONFIG_FILE, "r", encoding="utf-8") as f:
         cfg = json.load(f)
+
+    # 先从自建 Worker 同步新源，再抓取全部配置源
+    cfg = sync_worker_sources(cfg)
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
 

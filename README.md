@@ -111,6 +111,7 @@ tvbox-ysc-config/
 - `name`：在多仓订阅与状态表中展示的名字。
 - `urls`：依次尝试的地址列表，第一个成功的会被使用；可按"主地址在前、备用在后"排列。
 - 修改后推送到 `main` 分支即会自动触发一次更新。
+- 每次更新会先从自建 Worker 的 `https://box.521986.xyz/sub?all=1` 拉取订阅清单，把**新 URL 自动合并**进 `sources.json`（已有源不覆盖），新增源编号为 `wxNN`。可通过环境变量 `WORKER_SUB_URL` 改成其他地址，或设为 `0` / `false` / `none` 关闭同步。
 
 ## 六、本地手动更新（可选）
 
@@ -121,6 +122,7 @@ REPO=jxyang2025/tvbox-ysc-config python scripts/update.py
 
 ## 七、脚本特性
 
+- **Worker 订阅自动同步**：每次运行先拉自建 Worker 订阅，按 URL 去重把新源追加进 `sources.json`；Worker 不可用时静默跳过，不影响抓取；源数量上限 60。
 - **中文域名自动转 punycode**：`饭太硬.com` → `xn--sss604efuw.com`，避免 DNS 解析失败。
 - **多地址回退**：每个源按顺序尝试主/备用地址，单个地址失败不影响其他源。
 - **智能重试**：仅对超时、连接错误、空响应等瞬态问题退避重试；4xx/5xx 等确定性失败直接跳过。
