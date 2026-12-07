@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07 11:49:29",
+  "updated_at": "2026-12-07 12:43:42",
   "repo": "jxyang2025/tvbox-ysc-config",
   "sources": [
     {
@@ -71,6 +71,125 @@
       "name": "挺好分享多仓",
       "ok": true,
       "used_url": "http://ztha.top/TVBox/GYCK.json",
+      "error": null
+    },
+    {
+      "id": "wx01",
+      "name": "🌟 饭太硬",
+      "ok": true,
+      "used_url": "https://cdn.521986.xyz/gh/qist/tvbox/master/fty.json",
+      "error": null
+    },
+    {
+      "id": "wx02",
+      "name": "自用",
+      "ok": true,
+      "used_url": "https://cdn.521986.xyz/gh/qist/tvbox/master/jsm.json",
+      "error": null
+    },
+    {
+      "id": "wx03",
+      "name": "潇洒",
+      "ok": true,
+      "used_url": "https://cdn.521986.xyz/gh/qist/tvbox/master/xiaosa/api.json",
+      "error": null
+    },
+    {
+      "id": "wx04",
+      "name": "真心",
+      "ok": true,
+      "used_url": "https://www.252035.xyz/z/FongMi.json",
+      "error": null
+    },
+    {
+      "id": "wx05",
+      "name": "PG",
+      "ok": true,
+      "used_url": "https://www.252035.xyz/p/jsm.json",
+      "error": null
+    },
+    {
+      "id": "wx06",
+      "name": "💨 南风",
+      "ok": false,
+      "used_url": null,
+      "error": "返回内容不是 TVBox 配置（缺少 sites/spiders/lives 或 urls 字段）"
+    },
+    {
+      "id": "wx07",
+      "name": "宝盒",
+      "ok": true,
+      "used_url": "https://gh-proxy.com/https://raw.githubusercontent.com/guot55/yg/main/pg/bh.json",
+      "error": null
+    },
+    {
+      "id": "wx08",
+      "name": "月光宝盒",
+      "ok": false,
+      "used_url": null,
+      "error": "返回内容不是 TVBox 配置（缺少 sites/spiders/lives 或 urls 字段）"
+    },
+    {
+      "id": "wx09",
+      "name": "盒子迷",
+      "ok": true,
+      "used_url": "https://盒子迷.top/禁止贩卖",
+      "error": null
+    },
+    {
+      "id": "wx10",
+      "name": "ppinx",
+      "ok": true,
+      "used_url": "https://cdn.521986.xyz/gh/jxyang2025/tvbox-deps/main/ppinx.json",
+      "error": null
+    },
+    {
+      "id": "wx11",
+      "name": "荐片",
+      "ok": true,
+      "used_url": "https://tv.203511.xyz/0821.json",
+      "error": null
+    },
+    {
+      "id": "wx12",
+      "name": "俊于",
+      "ok": true,
+      "used_url": "http://home.jundie.top:81/top98.json",
+      "error": null
+    },
+    {
+      "id": "wx13",
+      "name": "心魔",
+      "ok": true,
+      "used_url": "https://cdn.521986.xyz/yw88075/tvbox/main/yw.json",
+      "error": null
+    },
+    {
+      "id": "wx14",
+      "name": "菜妮丝",
+      "ok": true,
+      "used_url": "https://0.wudaozhe.net/tvbox/菜妮丝.json",
+      "error": null
+    },
+    {
+      "id": "wx15",
+      "name": "大肥猫",
+      "ok": true,
+      "used_url": "https://0.wudaozhe.net/tvbox/%E8%82%A5%E7%8C%AB.json",
+      "error": null
+    },
+    {
+      "id": "wx16",
+      "name": "健康家用",
+      "ok": true,
+      "used_url": "https://gitlab.com/noimank/tvbox/-/raw/main/tvbox1.json",
+      "error": null
+    },
+    {
+      "id": "wx17",
+      "name": "嗷呜",
+      "ok": true,
+      "used_url": "https://0.wudaozhe.net/tvbox/嗷呜.json",
       "error": null
     }
   ]
