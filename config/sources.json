@@ -1,5 +1,5 @@
 {
-  "description": "影视仓 / TVBox 配置源列表（2026-10 更新）：替换失效域名，保留肥猫、饭太硬、王二小、老刘备、小马、讴歌、4K小盒子、小盒子单仓、拾光多仓、挺好分享多仓等公开接口",
+  "description": "影视仓 / TVBox 配置源列表：原有 10 个公开源 + 从自建 Cloudflare Worker 订阅合并的源，主地址在前、备用在后",
   "update_interval_hours": 12,
   "sources": [
     {
@@ -78,6 +78,125 @@
       "name": "挺好分享多仓",
       "urls": [
         "http://ztha.top/TVBox/GYCK.json"
+      ]
+    },
+    {
+      "id": "wx01",
+      "name": "🌟 饭太硬",
+      "urls": [
+        "https://cdn.521986.xyz/gh/qist/tvbox/master/fty.json"
+      ]
+    },
+    {
+      "id": "wx02",
+      "name": "自用",
+      "urls": [
+        "https://cdn.521986.xyz/gh/qist/tvbox/master/jsm.json"
+      ]
+    },
+    {
+      "id": "wx03",
+      "name": "潇洒",
+      "urls": [
+        "https://cdn.521986.xyz/gh/qist/tvbox/master/xiaosa/api.json"
+      ]
+    },
+    {
+      "id": "wx04",
+      "name": "真心",
+      "urls": [
+        "https://www.252035.xyz/z/FongMi.json"
+      ]
+    },
+    {
+      "id": "wx05",
+      "name": "PG",
+      "urls": [
+        "https://www.252035.xyz/p/jsm.json"
+      ]
+    },
+    {
+      "id": "wx06",
+      "name": "💨 南风",
+      "urls": [
+        "https://gh-proxy.com/https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json"
+      ]
+    },
+    {
+      "id": "wx07",
+      "name": "宝盒",
+      "urls": [
+        "https://gh-proxy.com/https://raw.githubusercontent.com/guot55/yg/main/pg/bh.json"
+      ]
+    },
+    {
+      "id": "wx08",
+      "name": "月光宝盒",
+      "urls": [
+        "https://3043.kstore.space/bhvip/bh/box.json"
+      ]
+    },
+    {
+      "id": "wx09",
+      "name": "盒子迷",
+      "urls": [
+        "https://盒子迷.top/禁止贩卖"
+      ]
+    },
+    {
+      "id": "wx10",
+      "name": "ppinx",
+      "urls": [
+        "https://cdn.521986.xyz/gh/jxyang2025/tvbox-deps/main/ppinx.json"
+      ]
+    },
+    {
+      "id": "wx11",
+      "name": "荐片",
+      "urls": [
+        "https://tv.203511.xyz/0821.json"
+      ]
+    },
+    {
+      "id": "wx12",
+      "name": "俊于",
+      "urls": [
+        "http://home.jundie.top:81/top98.json"
+      ]
+    },
+    {
+      "id": "wx13",
+      "name": "心魔",
+      "urls": [
+        "https://cdn.521986.xyz/yw88075/tvbox/main/yw.json"
+      ]
+    },
+    {
+      "id": "wx14",
+      "name": "菜妮丝",
+      "urls": [
+        "https://0.wudaozhe.net/tvbox/菜妮丝.json"
+      ]
+    },
+    {
+      "id": "wx15",
+      "name": "大肥猫",
+      "urls": [
+        "https://0.wudaozhe.net/tvbox/%E8%82%A5%E7%8C%AB.json"
+      ]
+    },
+    {
+      "id": "wx16",
+      "name": "健康家用",
+      "urls": [
+        "https://gitlab.com/noimank/tvbox/-/raw/main/tvbox1.json"
+      ]
+    },
+    {
+      "id": "wx17",
+      "name": "嗷呜",
+      "urls": [
+        "https://0.wudaozhe.net/tvbox/嗷呜.json"
       ]
     }
   ]
