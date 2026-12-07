@@ -8,7 +8,7 @@
   2. 读取 config/sources.json 中的配置源列表
   3. 对每个源依次尝试"主线 + 备用"多个地址，自动做中文域名 punycode 转换
   4. 校验返回内容是否为合法的 TVBox/影视仓 单仓配置（包含 sites/spiders/lives 等字段）
-     或 多仓订阅（顶层含 urls 数组）
+     或 多仓订阅（顶层含 urls 数组）；hex 加密配置（$#...#$ 魔数头）判为在线并原样透传
   5. 将每个源的最新配置保存到 output/<id>.json
   6. 生成多仓订阅文件 output/多仓订阅.json（可直接填进影视仓的"订阅"或"多仓"）
   7. 生成聚合单仓 output/单仓聚合.json（所有源 sites/lives/parses 合并去重）
@@ -22,6 +22,7 @@
 import datetime
 import json
 import os
+import re
 import sys
 import time
 import urllib.parse
@@ -127,6 +128,28 @@ def is_valid_tvbox_config(data) -> bool:
     return False
 
 
+# hex 加密配置：纯十六进制串，解码后以 $#...#$ 魔数头开头（如肥猫 $#lnezm72swa9qa#$、
+# 南风 $#247#$）。这类内容由 TVBox 内置解密器还原，脚本端无法解析成 JSON，
+# 因此判"在线"后原样透传，交给 TVBox 解密，不能当普通 JSON 处理。
+ENCRYPTED_MAGIC_RE = re.compile(rb"^\$#[^#]{1,40}#\$")
+
+
+def is_encrypted_tvbox_config(text) -> bool:
+    """判断文本是否为 TVBox 可解的 hex 加密配置。"""
+    if not isinstance(text, str):
+        return False
+    s = text.strip()
+    if len(s) < 64 or len(s) % 2 != 0:
+        return False
+    if not all(c in "0123456789abcdefABCDEF" for c in s):
+        return False
+    try:
+        head = bytes.fromhex(s[:128])  # 解码前 64 字节足够判断魔数头
+        return bool(ENCRYPTED_MAGIC_RE.match(head))
+    except ValueError:
+        return False
+
+
 def _should_retry(err: Exception, resp_text_len: int = -1) -> bool:
     """判断失败是否值得重试：
     - 超时/连接类瞬态错误：重试
@@ -144,8 +167,13 @@ def _should_retry(err: Exception, resp_text_len: int = -1) -> bool:
     return False
 
 
-def fetch_config(url: str) -> dict:
-    """抓取单个地址并解析为 JSON dict；失败时抛出异常。"""
+def fetch_config(url: str) -> tuple:
+    """抓取单个地址，返回 (data, encrypted)。
+
+    - 普通源：data 为解析后的 JSON dict，encrypted=False
+    - hex 加密源：data 为原始 hex 文本（str），encrypted=True，由 TVBox 端解密
+    失败时抛出异常。
+    """
     target = idn_encode(url)
     last_err = None
     for attempt in range(1, MAX_RETRIES + 1):
@@ -160,10 +188,14 @@ def fetch_config(url: str) -> dict:
                 allow_redirects=True,
             )
             resp.raise_for_status()
-            data = parse_json_lenient(resp.text)
+            text = resp.text or ""
+            # 加密源直通：原样透传 hex 文本，不当 JSON 解析
+            if is_encrypted_tvbox_config(text):
+                return text, True
+            data = parse_json_lenient(text)
             if not is_valid_tvbox_config(data):
                 raise ValueError("返回内容不是 TVBox 配置（缺少 sites/spiders/lives 或 urls 字段）")
-            return data
+            return data, False
         except Exception as e:  # noqa: BLE001
             last_err = e
             text_len = len(getattr(resp, "text", "") or "") if "resp" in locals() else -1
@@ -263,6 +295,9 @@ def update_readme(status, ok_count, total):
     for s in status["sources"]:
         if s.get("cache_expired"):
             lines.append(f"| {s['name']} | ⏰ 缓存过期 | 源可能已停服，缓存超过 {CACHE_TTL_DAYS} 天，已停止使用 |")
+        elif s.get("encrypted"):
+            suffix = "（缓存）" if s.get("cached") else ""
+            lines.append(f"| {s['name']} | 🔒 加密直通{suffix} | `{s['used_url']}` · TVBox 端解密 |")
         elif s.get("cached"):
             lines.append(f"| {s['name']} | 📦 缓存 | 上次成功配置（本次更新未抓到，沿用缓存） |")
         elif s["ok"]:
@@ -550,22 +585,29 @@ def main() -> int:
 
         for url in urls:
             try:
-                data = fetch_config(url)
+                data, encrypted = fetch_config(url)
                 out_path = os.path.join(OUTPUT_DIR, f"{sid}.json")
-                with open(out_path, "w", encoding="utf-8") as f:
-                    json.dump(data, f, ensure_ascii=False, indent=2)
+                if encrypted:
+                    # 加密源：原样写回 hex 文本（TVBox 端解密），不参与单仓聚合
+                    with open(out_path, "w", encoding="utf-8") as f:
+                        f.write(data.strip())
+                    entry["encrypted"] = True
+                else:
+                    with open(out_path, "w", encoding="utf-8") as f:
+                        json.dump(data, f, ensure_ascii=False, indent=2)
+                    fetched.append((sid, name, data))
                 entry["ok"] = True
                 entry["used_url"] = url
                 entry["error"] = None
                 subscriptions.append(
                     {"name": name, "url": f"{raw_base}/{sid}.json"}
                 )
-                fetched.append((sid, name, data))
                 ok_count += 1
                 saved = True
                 # 更新最后成功抓取日期，供 TTL 判断
                 cache_meta[sid] = today_str
-                print(f"[OK]   {name} <- {url}")
+                tag = "[ENCRYPTED]" if encrypted else "[OK]        "
+                print(f"{tag} {name} <- {url}")
                 break
             except Exception as e:  # noqa: BLE001
                 print(f"[FAIL] {name}  {url}  ->  {e}")
@@ -586,18 +628,32 @@ def main() -> int:
             elif os.path.exists(cache_path):
                 try:
                     with open(cache_path, "r", encoding="utf-8") as f:
-                        cached = json.load(f)
-                    if is_valid_tvbox_config(cached):
+                        cached_text = f.read().strip()
+                    if is_encrypted_tvbox_config(cached_text):
+                        # 加密源缓存：hex 文本，直接沿用，不参与聚合
                         subscriptions.append(
                             {"name": name, "url": f"{raw_base}/{sid}.json"}
                         )
-                        fetched.append((sid, name, cached))
                         entry["ok"] = True
                         entry["cached"] = True
-                        entry["used_url"] = "(缓存)"
+                        entry["encrypted"] = True
+                        entry["used_url"] = "(缓存·加密)"
                         ok_count += 1
                         saved = True
-                        print(f"[CACHE] {name}  使用上次缓存配置（{age} 天前）")
+                        print(f"[CACHE] {name}  使用加密缓存（{age} 天前）")
+                    else:
+                        cached = json.loads(cached_text)
+                        if is_valid_tvbox_config(cached):
+                            subscriptions.append(
+                                {"name": name, "url": f"{raw_base}/{sid}.json"}
+                            )
+                            fetched.append((sid, name, cached))
+                            entry["ok"] = True
+                            entry["cached"] = True
+                            entry["used_url"] = "(缓存)"
+                            ok_count += 1
+                            saved = True
+                            print(f"[CACHE] {name}  使用上次缓存配置（{age} 天前）")
                 except Exception:
                     pass
             if not saved:
