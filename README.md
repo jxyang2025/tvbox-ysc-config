@@ -12,11 +12,11 @@
 ## 一、源可用性状态
 
 <!-- STATUS_START -->
-> 🔄 最近更新：2026-12-07 16:21:58（北京时间） · 成功 **24/25** 个源
+> 🔄 最近更新：2026-12-07 16:28:52（北京时间） · 成功 **25/25** 个源
 
 | 配置源 | 状态 | 使用地址 |
 | --- | --- | --- |
-| 肥猫 | ✅ 成功 | `https://6296.kstore.vip/facat.json` |
+| 肥猫 | 🔒 加密直通 | `http://肥猫.net/tv` · TVBox 端解密 |
 | 王二小 | ✅ 成功 | `https://d.kstore.dev/download/9280/wex.json` |
 | 老刘备 | ✅ 成功 | `https://raw.liucn.cc/box/m.json` |
 | 小马 | ✅ 成功 | `https://szyyds.cn/tv/x.json` |
@@ -39,7 +39,7 @@
 | 大肥猫 | ✅ 成功 | `https://0.wudaozhe.net/tvbox/%E8%82%A5%E7%8C%AB.json` |
 | 健康家用 | ✅ 成功 | `https://gitlab.com/noimank/tvbox/-/raw/main/tvbox1.json` |
 | 嗷呜 | ✅ 成功 | `https://0.wudaozhe.net/tvbox/嗷呜.json` |
-| 💨 南风 | ⏰ 缓存过期 | 源可能已停服，缓存超过 7 天，已停止使用 |
+| 💨 南风 | 🔒 加密直通 | `https://cdn.521986.xyz/gh/yoursmile66/TVBox/main/XC.json` · TVBox 端解密 |
 | 🐱 肥猫 | ✅ 成功 | `https://cdn.521986.xyz/gh/jxyang2025/tvbox-ysc-config/main/output/feimao.json` |
 <!-- STATUS_END -->
 

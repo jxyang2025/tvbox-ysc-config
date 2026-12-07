@@ -1,13 +1,14 @@
 {
-  "updated_at": "2026-12-07 16:21:58",
+  "updated_at": "2026-12-07 16:28:52",
   "repo": "jxyang2025/tvbox-ysc-config",
   "sources": [
     {
       "id": "feimao",
       "name": "肥猫",
       "ok": true,
-      "used_url": "https://6296.kstore.vip/facat.json",
-      "error": null
+      "used_url": "http://肥猫.net/tv",
+      "error": null,
+      "encrypted": true
     },
     {
       "id": "wangerxiao",
@@ -166,10 +167,10 @@
     {
       "id": "wx18",
       "name": "💨 南风",
-      "ok": false,
-      "used_url": null,
-      "error": "返回内容不是 TVBox 配置（缺少 sites/spiders/lives 或 urls 字段）",
-      "cache_expired": true
+      "ok": true,
+      "used_url": "https://cdn.521986.xyz/gh/yoursmile66/TVBox/main/XC.json",
+      "error": null,
+      "encrypted": true
     },
     {
       "id": "wx19",
