@@ -4,7 +4,7 @@
 影视仓 / TVBox 配置自动更新脚本
 =================================
 功能：
-  1. 从自建 Worker 订阅接口同步新源到 config/sources.json（可关闭）
+  1. 以自建 Worker 订阅清单为准同步 wxNN 源到 config/sources.json：新增缺失、删除已消失（可关闭）
   2. 读取 config/sources.json 中的配置源列表
   3. 对每个源依次尝试"主线 + 备用"多个地址，自动做中文域名 punycode 转换
   4. 校验返回内容是否为合法的 TVBox/影视仓 单仓配置（包含 sites/spiders/lives 等字段）
@@ -47,6 +47,16 @@ SOURCE_INTERVAL = 2  # 每个源之间的间隔秒数（降低被限流概率）
 # 设为 0 / false / none 可关闭自动同步
 WORKER_SUB_URL = "https://box.521986.xyz/sub?all=1"
 MAX_SOURCES = 60  # 源数量上限，防止误导入把工作流跑爆
+# Worker 同步：允许删除 Worker 清单里已消失的 wxNN 源（原有上游源与手动添加的源永不删除）
+# 可用环境变量 WORKER_SYNC_DELETE=0/false/none 关闭删除（退回只加不删）
+WORKER_SYNC_DELETE = True
+# 安全阀：Worker 返回的 URL 少于此数视为异常，跳过删除，防止 Worker 故障导致清空
+MIN_WORKER_URLS = 5
+# 安全阀：单次删除数超过现存 wxNN 源的此比例视为异常，跳过删除
+MAX_DELETE_RATIO = 0.5
+# 自引用标记：本仓库 output/ 下的订阅地址，Worker 会把它们同步进 KV，
+# 若不拦截会被再次导入为新源，形成无限循环（自己的 output 当自己的源抓）
+SELF_OUTPUT_MARKERS = ("raw.githubusercontent.com", "/output/", "tvbox-ysc-config")
 
 # 判定"像 TVBox 单仓配置"的顶层字段
 TVBOX_KEYS = ("sites", "spiders", "lives", "store", "exts", "parses", "flags")
@@ -288,24 +298,32 @@ def _next_worker_id(existing_ids, start=1):
         start += 1
 
 
-def sync_worker_sources(cfg):
-    """从自建 Worker 订阅接口拉取清单，把新 URL 合并进 sources.json 并写回。
+def _is_self_output_url(url: str) -> bool:
+    """判断 URL 是否为本仓库 output/ 下的自引用订阅地址。
 
-    只追加不覆盖：已有源的 name/urls 保持不变；Worker 不可用时静默跳过，
-    不影响后续抓取。返回更新后的 cfg。
+    Worker 的 syncGithubSources 会把本仓库多仓订阅（output/xxx.json）同步进 KV，
+    若不拦截，这些地址会被再次当作新源导入 GitHub，形成无限循环。
+    """
+    if not isinstance(url, str):
+        return False
+    lower = url.lower()
+    return all(marker in lower for marker in SELF_OUTPUT_MARKERS)
+
+
+def sync_worker_sources(cfg):
+    """以 Worker 订阅清单为准同步 wxNN 源：新增缺失的、删除已消失的。
+
+    规则：
+      - 只管理 id 形如 wxNN 的源；原有上游源与手动添加的源永不增删。
+      - Worker 清单里的新 URL 追加为 wxNN；已不在清单里的 wxNN 源移除。
+      - 自引用 output 地址会被忽略，避免与 Worker 相互同步形成循环。
+      - Worker 不可用 / 清单异常（过少或骤减）时只跳过删除，不影响抓取。
     """
     worker_url = os.environ.get("WORKER_SUB_URL", WORKER_SUB_URL)
     if worker_url.strip().lower() in ("0", "false", "none", ""):
         return cfg
 
     sources = cfg.get("sources", [])
-    existing_urls = {
-        u.strip()
-        for s in sources
-        for u in s.get("urls", [])
-        if isinstance(u, str) and u.strip()
-    }
-    existing_ids = {s.get("id") for s in sources if s.get("id")}
 
     try:
         resp = requests.get(
@@ -327,6 +345,72 @@ def sync_worker_sources(cfg):
         print("[WORKER-SYNC] 返回内容没有 urls 数组，跳过")
         return cfg
 
+    # 1) 汇总 Worker 清单里的有效 URL，同时过滤自引用地址
+    worker_urls = set()
+    for item in incoming:
+        if not isinstance(item, dict):
+            continue
+        url = (item.get("url") or "").strip()
+        if not url.startswith(("http://", "https://")):
+            continue
+        if _is_self_output_url(url):
+            continue
+        worker_urls.add(url)
+
+    # 2) 先算删除：只考察同步前就存在的 wxNN 源，避免新增源稀释比例、绕过安全阀
+    delete_enabled = os.environ.get(
+        "WORKER_SYNC_DELETE", "1" if WORKER_SYNC_DELETE else "0"
+    ).strip().lower() not in ("0", "false", "none", "")
+    removed = []
+    remove_ids = set()
+    if delete_enabled:
+        wx_sources = [
+            s for s in sources
+            if isinstance(s.get("id"), str) and s["id"].startswith("wx") and s["id"][2:].isdigit()
+        ]
+        candidates = [
+            s for s in wx_sources
+            if not any(
+                isinstance(u, str) and u.strip() in worker_urls
+                for u in s.get("urls", [])
+            )
+        ]
+        # 安全阀 1：Worker 清单异常过少，可能是接口故障/清空，拒绝删除
+        if len(worker_urls) < MIN_WORKER_URLS:
+            print(
+                f"[WORKER-SYNC] Worker 有效 URL 仅 {len(worker_urls)} 个 "
+                f"(< {MIN_WORKER_URLS})，疑似异常，跳过删除"
+            )
+        # 安全阀 2：删除比例过高，拒绝删除
+        elif candidates and wx_sources and len(candidates) > len(wx_sources) * MAX_DELETE_RATIO:
+            print(
+                f"[WORKER-SYNC] 待删除 {len(candidates)}/{len(wx_sources)} 个 wx 源 "
+                f"超过 {MAX_DELETE_RATIO:.0%}，疑似异常，跳过删除"
+            )
+        elif candidates:
+            remove_ids = {s["id"] for s in candidates}
+            removed = [(s["id"], s.get("name", "")) for s in candidates]
+
+    # 3) 新增：Worker 有、sources.json 没有的 URL（已有源保持 name/urls 不变）
+    sources = [s for s in sources if s.get("id") not in remove_ids]
+    existing_urls = {
+        u.strip()
+        for s in sources
+        for u in s.get("urls", [])
+        if isinstance(u, str) and u.strip()
+    }
+    # 已删除的 id 及 output/ 里残留的 wxNN.json 都视为占用，避免跨运行复用已删编号
+    # （output 文件是上一次抓取的产物，扫它可推断历史用过的最大编号）
+    used_ids = {s.get("id") for s in sources if s.get("id")} | remove_ids
+    try:
+        for fn in os.listdir(OUTPUT_DIR):
+            stem = os.path.splitext(fn)[0]
+            if stem.startswith("wx") and stem[2:].isdigit():
+                used_ids.add(stem)
+    except OSError:
+        pass  # output 目录不存在时忽略
+    existing_ids = used_ids
+
     added = []
     for item in incoming:
         if len(sources) >= MAX_SOURCES:
@@ -335,7 +419,7 @@ def sync_worker_sources(cfg):
         if not isinstance(item, dict):
             continue
         url = (item.get("url") or "").strip()
-        if not url.startswith(("http://", "https://")):
+        if not url.startswith(("http://", "https://")) or _is_self_output_url(url):
             continue
         if url in existing_urls:
             continue
@@ -346,8 +430,10 @@ def sync_worker_sources(cfg):
         existing_urls.add(url)
         added.append((sid, name, url))
 
-    if not added:
-        print("[WORKER-SYNC] 没有新源")
+    cfg["sources"] = sources
+
+    if not added and not removed:
+        print("[WORKER-SYNC] 没有新源，也没有需要删除的源")
         return cfg
 
     with open(CONFIG_FILE, "w", encoding="utf-8") as f:
@@ -355,7 +441,12 @@ def sync_worker_sources(cfg):
         f.write("\n")
     for sid, name, url in added:
         print(f"[WORKER-SYNC] 新增 {sid} {name} <- {url}")
-    print(f"[WORKER-SYNC] 已写入 {len(added)} 个新源到 sources.json")
+    for sid, name in removed:
+        print(f"[WORKER-SYNC] 删除 {sid} {name}（Worker 清单中已不存在）")
+    print(
+        f"[WORKER-SYNC] 已写入 sources.json：新增 {len(added)} 个，"
+        f"删除 {len(removed)} 个"
+    )
     return cfg
 
 
