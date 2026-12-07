@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07 12:50:26",
+  "updated_at": "2026-12-07 16:11:09",
   "repo": "jxyang2025/tvbox-ysc-config",
   "sources": [
     {
@@ -109,25 +109,11 @@
       "error": null
     },
     {
-      "id": "wx06",
-      "name": "💨 南风",
-      "ok": false,
-      "used_url": null,
-      "error": "返回内容不是 TVBox 配置（缺少 sites/spiders/lives 或 urls 字段）"
-    },
-    {
       "id": "wx07",
       "name": "宝盒",
       "ok": true,
       "used_url": "https://gh-proxy.com/https://raw.githubusercontent.com/guot55/yg/main/pg/bh.json",
       "error": null
-    },
-    {
-      "id": "wx08",
-      "name": "月光宝盒",
-      "ok": false,
-      "used_url": null,
-      "error": "返回内容不是 TVBox 配置（缺少 sites/spiders/lives 或 urls 字段）"
     },
     {
       "id": "wx09",
@@ -190,6 +176,20 @@
       "name": "嗷呜",
       "ok": true,
       "used_url": "https://0.wudaozhe.net/tvbox/嗷呜.json",
+      "error": null
+    },
+    {
+      "id": "wx18",
+      "name": "💨 南风",
+      "ok": false,
+      "used_url": null,
+      "error": "返回内容不是 TVBox 配置（缺少 sites/spiders/lives 或 urls 字段）"
+    },
+    {
+      "id": "wx19",
+      "name": "🐱 肥猫",
+      "ok": true,
+      "used_url": "https://cdn.521986.xyz/gh/jxyang2025/tvbox-ysc-config/main/output/feimao.json",
       "error": null
     }
   ]

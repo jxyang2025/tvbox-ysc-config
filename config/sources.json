@@ -116,24 +116,10 @@
       ]
     },
     {
-      "id": "wx06",
-      "name": "💨 南风",
-      "urls": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json"
-      ]
-    },
-    {
       "id": "wx07",
       "name": "宝盒",
       "urls": [
         "https://gh-proxy.com/https://raw.githubusercontent.com/guot55/yg/main/pg/bh.json"
-      ]
-    },
-    {
-      "id": "wx08",
-      "name": "月光宝盒",
-      "urls": [
-        "https://3043.kstore.space/bhvip/bh/box.json"
       ]
     },
     {
@@ -197,6 +183,20 @@
       "name": "嗷呜",
       "urls": [
         "https://0.wudaozhe.net/tvbox/嗷呜.json"
+      ]
+    },
+    {
+      "id": "wx18",
+      "name": "💨 南风",
+      "urls": [
+        "https://cdn.521986.xyz/gh/yoursmile66/TVBox/main/XC.json"
+      ]
+    },
+    {
+      "id": "wx19",
+      "name": "🐱 肥猫",
+      "urls": [
+        "https://cdn.521986.xyz/gh/jxyang2025/tvbox-ysc-config/main/output/feimao.json"
       ]
     }
   ]

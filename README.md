@@ -12,7 +12,7 @@
 ## 一、源可用性状态
 
 <!-- STATUS_START -->
-> 🔄 最近更新：2026-12-07 12:50:26（北京时间） · 成功 **24/27** 个源
+> 🔄 最近更新：2026-12-07 16:11:09（北京时间） · 成功 **25/27** 个源
 
 | 配置源 | 状态 | 使用地址 |
 | --- | --- | --- |
@@ -31,9 +31,7 @@
 | 潇洒 | ✅ 成功 | `https://cdn.521986.xyz/gh/qist/tvbox/master/xiaosa/api.json` |
 | 真心 | ✅ 成功 | `https://www.252035.xyz/z/FongMi.json` |
 | PG | ✅ 成功 | `https://www.252035.xyz/p/jsm.json` |
-| 💨 南风 | ❌ 失败 | 返回内容不是 TVBox 配置（缺少 sites/spiders/lives 或 urls 字段） |
 | 宝盒 | ✅ 成功 | `https://gh-proxy.com/https://raw.githubusercontent.com/guot55/yg/main/pg/bh.json` |
-| 月光宝盒 | ❌ 失败 | 返回内容不是 TVBox 配置（缺少 sites/spiders/lives 或 urls 字段） |
 | 盒子迷 | ✅ 成功 | `https://盒子迷.top/禁止贩卖` |
 | ppinx | ✅ 成功 | `https://cdn.521986.xyz/gh/jxyang2025/tvbox-deps/main/ppinx.json` |
 | 荐片 | ✅ 成功 | `https://tv.203511.xyz/0821.json` |
@@ -43,6 +41,8 @@
 | 大肥猫 | ✅ 成功 | `https://0.wudaozhe.net/tvbox/%E8%82%A5%E7%8C%AB.json` |
 | 健康家用 | ✅ 成功 | `https://gitlab.com/noimank/tvbox/-/raw/main/tvbox1.json` |
 | 嗷呜 | ✅ 成功 | `https://0.wudaozhe.net/tvbox/嗷呜.json` |
+| 💨 南风 | ❌ 失败 | 返回内容不是 TVBox 配置（缺少 sites/spiders/lives 或 urls 字段） |
+| 🐱 肥猫 | ✅ 成功 | `https://cdn.521986.xyz/gh/jxyang2025/tvbox-ysc-config/main/output/feimao.json` |
 <!-- STATUS_END -->
 
 ## 二、仓库结构
