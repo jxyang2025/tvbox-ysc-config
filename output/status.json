@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07 16:11:09",
+  "updated_at": "2026-12-07 16:21:58",
   "repo": "jxyang2025/tvbox-ysc-config",
   "sources": [
     {
@@ -8,13 +8,6 @@
       "ok": true,
       "used_url": "https://6296.kstore.vip/facat.json",
       "error": null
-    },
-    {
-      "id": "fantaiying",
-      "name": "饭太硬",
-      "ok": false,
-      "used_url": null,
-      "error": "HTTPConnectionPool(host='www.xn--sss604efuw.xyz', port=80): Max retries exceeded with url: /tv (Caused by NameResolutionError(\"HTTPConnection(host='www.xn--sss604efuw.xyz', port=80): Failed to resolve 'www.xn--sss604efuw.xyz' ([Errno -2] Name or service not known)\"))"
     },
     {
       "id": "wangerxiao",
@@ -36,14 +29,6 @@
       "ok": true,
       "used_url": "https://szyyds.cn/tv/x.json",
       "error": null
-    },
-    {
-      "id": "ouge",
-      "name": "讴歌",
-      "ok": true,
-      "used_url": "(缓存)",
-      "error": "HTTPSConnectionPool(host='xn--dkw0c.v.nxog.top', port=443): Max retries exceeded with url: /m/ (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'xn--dkw0c.v.nxog.top'. (_ssl.c:1018)\")))",
-      "cached": true
     },
     {
       "id": "4k",
@@ -183,7 +168,8 @@
       "name": "💨 南风",
       "ok": false,
       "used_url": null,
-      "error": "返回内容不是 TVBox 配置（缺少 sites/spiders/lives 或 urls 字段）"
+      "error": "返回内容不是 TVBox 配置（缺少 sites/spiders/lives 或 urls 字段）",
+      "cache_expired": true
     },
     {
       "id": "wx19",
