@@ -1,5 +1,5 @@
 {
-  "description": "影视仓 / TVBox 配置源列表：原有 10 个公开源 + 从自建 Cloudflare Worker 订阅合并的源，主地址在前、备用在后",
+  "description": "影视仓 / TVBox 配置源列表：上游公开源 + 从自建 Cloudflare Worker 同步的源；已移除停止服务的讴歌与失效的饭太硬原始源（饭太硬由 wx01 替代）",
   "update_interval_hours": 12,
   "sources": [
     {
@@ -9,15 +9,6 @@
         "http://肥猫.net/tv",
         "http://肥猫.com/",
         "https://6296.kstore.vip/facat.json"
-      ]
-    },
-    {
-      "id": "fantaiying",
-      "name": "饭太硬",
-      "urls": [
-        "http://www.饭太硬.net/tv",
-        "http://www.饭太硬.cc/tv",
-        "http://www.饭太硬.xyz/tv"
       ]
     },
     {
@@ -41,14 +32,6 @@
       "name": "小马",
       "urls": [
         "https://szyyds.cn/tv/x.json"
-      ]
-    },
-    {
-      "id": "ouge",
-      "name": "讴歌",
-      "urls": [
-        "http://tv.nxog.top/m/",
-        "https://欧歌.v.nxog.top/m/"
       ]
     },
     {

@@ -132,6 +132,7 @@ REPO=jxyang2025/tvbox-ysc-config python scripts/update.py
 - **聚合单仓**：把所有成功源的 `sites` 按 key 去重合并（重复 key 自动加源前缀），`lives/parses` 等列表合并去重。
 - **状态可视化**：每次更新自动刷新 README 状态表与 shields.io 徽章。
 - **部分成功可用**：只要有一个源成功就产出可用订阅，失败源记录在 `status.json` 与 README 状态表。
+- **缓存 TTL**：源全部地址失败时允许沿用上次缓存，但缓存超过 **7 天**（或无成功时间戳）即判定失效、不再顶替，避免源停服后永远显示"缓存成功"的僵尸源。最后成功日期保存在 `output/.cache-meta.json` 并随仓库提交（GitHub Actions 每次全新 checkout，不能用文件 mtime 判断年龄）。设环境变量 `CACHE_TTL_DAYS=0` 可关闭此机制、退回缓存永久有效。
 
 ## 八、常见问题
 

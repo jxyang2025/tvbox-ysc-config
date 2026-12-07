@@ -58,6 +58,14 @@ MAX_DELETE_RATIO = 0.5
 # 若不拦截会被再次导入为新源，形成无限循环（自己的 output 当自己的源抓）
 SELF_OUTPUT_MARKERS = ("raw.githubusercontent.com", "/output/", "tvbox-ysc-config")
 
+# 缓存有效期（天）：源抓取全部失败时，若上次成功时间超过此天数，不再用旧缓存顶替，
+# 直接判失败，避免"源已停服却永远显示缓存成功"的僵尸源。
+# 设环境变量 CACHE_TTL_DAYS=0 可关闭（退回旧行为：缓存永久有效）。
+CACHE_TTL_DAYS = 7
+# 缓存时间戳持久化文件：GitHub Actions 每次全新 checkout，文件 mtime 不可靠，
+# 因此单独记录每个源"最后成功抓取"的日期，随仓库一起提交。
+CACHE_META_FILE = os.path.join(OUTPUT_DIR, ".cache-meta.json")
+
 # 判定"像 TVBox 单仓配置"的顶层字段
 TVBOX_KEYS = ("sites", "spiders", "lives", "store", "exts", "parses", "flags")
 # 多仓订阅格式：顶层为 urls 数组
@@ -253,7 +261,9 @@ def update_readme(status, ok_count, total):
     lines.append("| 配置源 | 状态 | 使用地址 |")
     lines.append("| --- | --- | --- |")
     for s in status["sources"]:
-        if s.get("cached"):
+        if s.get("cache_expired"):
+            lines.append(f"| {s['name']} | ⏰ 缓存过期 | 源可能已停服，缓存超过 {CACHE_TTL_DAYS} 天，已停止使用 |")
+        elif s.get("cached"):
             lines.append(f"| {s['name']} | 📦 缓存 | 上次成功配置（本次更新未抓到，沿用缓存） |")
         elif s["ok"]:
             lines.append(f"| {s['name']} | ✅ 成功 | `{s['used_url']}` |")
@@ -308,6 +318,55 @@ def _is_self_output_url(url: str) -> bool:
         return False
     lower = url.lower()
     return all(marker in lower for marker in SELF_OUTPUT_MARKERS)
+
+
+def load_cache_meta():
+    """读取每个源『最后成功抓取』的日期映射 {sid: 'YYYY-MM-DD'}。
+
+    GitHub Actions 每次都是全新 checkout，output/*.json 的 mtime 会变成
+    checkout 时间，不能用来判断缓存年龄，因此单独持久化这个映射文件。
+    文件不存在或损坏时返回空字典（视为所有缓存都没有时间戳）。
+    """
+    try:
+        with open(CACHE_META_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def save_cache_meta(meta):
+    """写回缓存时间戳映射，随仓库提交，跨运行持久化。"""
+    try:
+        with open(CACHE_META_FILE, "w", encoding="utf-8") as f:
+            json.dump(meta, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+    except Exception as e:  # noqa: BLE001
+        print(f"[CACHE-META] 写入时间戳失败：{e}")
+
+
+def cache_is_expired(sid, meta, today):
+    """判断某源缓存是否已过期。
+
+    返回 (是否过期, 缓存天数)。没有时间戳记录时按『已过期』处理——
+    这样 fork 继承来的历史缓存（如讴歌）首次就会失效，不会继续冒充成功。
+    """
+    ttl_raw = os.environ.get("CACHE_TTL_DAYS", str(CACHE_TTL_DAYS))
+    try:
+        ttl = int(ttl_raw)
+    except ValueError:
+        ttl = CACHE_TTL_DAYS
+    if ttl <= 0:
+        return False, None  # 关闭 TTL，退回旧行为
+    day_str = meta.get(sid)
+    if not day_str:
+        return True, None  # 无时间戳：视为过期
+    try:
+        cached_date = datetime.datetime.strptime(day_str, "%Y-%m-%d").date()
+        age = (today - cached_date).days
+        return age > ttl, age
+    except (ValueError, TypeError):
+        return True, None
 
 
 def sync_worker_sources(cfg):
@@ -475,6 +534,11 @@ def main() -> int:
     subscriptions = []
     fetched = []  # [(sid, name, data_dict), ...] 用于聚合单仓
 
+    # 缓存时间戳：用于判断旧缓存是否已超过 TTL（跨运行持久化）
+    cache_meta = load_cache_meta()
+    today = datetime.datetime.now(tz).date()
+    today_str = today.strftime("%Y-%m-%d")
+
     ok_count = 0
     for src in cfg.get("sources", []):
         name = src.get("name", "未知")
@@ -499,6 +563,8 @@ def main() -> int:
                 fetched.append((sid, name, data))
                 ok_count += 1
                 saved = True
+                # 更新最后成功抓取日期，供 TTL 判断
+                cache_meta[sid] = today_str
                 print(f"[OK]   {name} <- {url}")
                 break
             except Exception as e:  # noqa: BLE001
@@ -509,9 +575,15 @@ def main() -> int:
             time.sleep(URL_INTERVAL)
 
         if not saved:
-            # 所有地址都失败：尝试使用上一次成功抓取的缓存文件
+            # 所有地址都失败：尝试使用上一次成功抓取的缓存文件，
+            # 但缓存超过 TTL（或从未记录成功时间）则视为失效，不再顶替。
+            expired, age = cache_is_expired(sid, cache_meta, today)
             cache_path = os.path.join(OUTPUT_DIR, f"{sid}.json")
-            if os.path.exists(cache_path):
+            if expired:
+                age_txt = f"{age} 天前" if age is not None else "无成功时间戳"
+                entry["cache_expired"] = True
+                print(f"[CACHE-EXPIRED] {name}  缓存已过期（{age_txt}），停止使用")
+            elif os.path.exists(cache_path):
                 try:
                     with open(cache_path, "r", encoding="utf-8") as f:
                         cached = json.load(f)
@@ -525,12 +597,17 @@ def main() -> int:
                         entry["used_url"] = "(缓存)"
                         ok_count += 1
                         saved = True
-                        print(f"[CACHE] {name}  使用上次缓存配置")
+                        print(f"[CACHE] {name}  使用上次缓存配置（{age} 天前）")
                 except Exception:
                     pass
             if not saved:
-                entry["error"] = entry["error"] or "所有地址均失败"
-                print(f"[FAIL] {name}  全部地址失败")
+                if expired:
+                    entry["error"] = (
+                        entry["error"] or f"缓存已超过 {CACHE_TTL_DAYS} 天，源可能已停服"
+                    )
+                else:
+                    entry["error"] = entry["error"] or "所有地址均失败"
+                print(f"[FAIL] {name}  全部地址失败（缓存不可用）")
         status["sources"].append(entry)
 
         # 源之间稍作间隔，避免集中请求被限流
@@ -553,6 +630,9 @@ def main() -> int:
     status["updated_at"] = datetime.datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S")
     with open(os.path.join(OUTPUT_DIR, "status.json"), "w", encoding="utf-8") as f:
         json.dump(status, f, ensure_ascii=False, indent=2)
+
+    # 写回缓存时间戳，随仓库提交，跨运行持久化
+    save_cache_meta(cache_meta)
 
     # 生成 shields 徽章并更新 README 状态表
     total = len(cfg.get("sources", []))
