@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07 16:28:52",
+  "updated_at": "2026-12-08 11:27:43",
   "repo": "jxyang2025/tvbox-ysc-config",
   "sources": [
     {
@@ -177,7 +177,8 @@
       "name": "🐱 肥猫",
       "ok": true,
       "used_url": "https://cdn.521986.xyz/gh/jxyang2025/tvbox-ysc-config/main/output/feimao.json",
-      "error": null
+      "error": null,
+      "encrypted": true
     }
   ]
 }
