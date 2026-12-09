@@ -5830,7 +5830,7 @@
     },
     {
       "key": "点我切源",
-      "name": "片单┃ <修复嘟嘟>",
+      "name": "片单┃ <二修嘟嘟>",
       "type": 3,
       "api": "csp_DouDouGuard",
       "indexs": 1,
@@ -6463,8 +6463,7 @@
       "key": "wx02_drpy_js_豆瓣",
       "name": "搜索 • 豆瓣",
       "type": 3,
-      "api": "./lib/drpy2.min.js",
-      "ext": "./js/drpy.js",
+      "api": "./js/豆瓣.dual.js",
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0
@@ -6499,8 +6498,7 @@
       "key": "新闪雷",
       "name": "新闪雷 • MP4",
       "type": 3,
-      "api": "./lib/drpy2.min.js",
-      "ext": "./js/新闪雷.js",
+      "api": "./js/新闪雷.dual.js",
       "header": {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36 Edg/136.0.0.0"
       }
@@ -7399,7 +7397,6 @@
       "type": 3,
       "ext": {
         "site": [
-          "https://www.whhyn.com",
           "https://www.zxfmj.com"
         ]
       }
@@ -7739,19 +7736,6 @@
       }
     },
     {
-      "key": "童趣",
-      "name": "童趣 • 儿童",
-      "type": 3,
-      "api": "csp_TongQu",
-      "searchable": 1,
-      "quickSearch": 0,
-      "changeable": 0,
-      "style": {
-        "type": "rect",
-        "ratio": 1.618
-      }
-    },
-    {
       "key": "兔小贝",
       "name": "兔小贝 • 儿童",
       "type": 3,
@@ -7967,6 +7951,23 @@
       "filterable": 1,
       "changeable": 1,
       "playerType": 2
+    },
+    {
+      "key": "xkyk_4k_pan",
+      "name": "影视 • 星光4K[直连]",
+      "type": 1,
+      "api": "https://xkykmovie.com/api/maccms",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "categories": [
+        "电影",
+        "电视剧",
+        "动漫",
+        "综艺",
+        "纪录片"
+      ]
     },
     {
       "key": "wx02_天涯采集",
@@ -8327,8 +8328,7 @@
       "key": "wx02_drpy_js_360影视",
       "name": "官源 • 360",
       "type": 3,
-      "api": "./lib/drpy2.min.js",
-      "ext": "./js/360影视.js"
+      "api": "./js/360影视.dual.js"
     },
     {
       "key": "drpy_js_百忙无果",
@@ -9343,7 +9343,6 @@
       "type": 3,
       "ext": {
         "site": [
-          "https://www.whhyn.com",
           "https://www.zxfmj.com"
         ]
       }
@@ -9680,19 +9679,6 @@
       "changeable": 0,
       "style": {
         "type": "list"
-      }
-    },
-    {
-      "key": "wx03_童趣",
-      "name": "童趣 • 儿童",
-      "type": 3,
-      "api": "csp_TongQu",
-      "searchable": 1,
-      "quickSearch": 0,
-      "changeable": 0,
-      "style": {
-        "type": "rect",
-        "ratio": 1.618
       }
     },
     {
@@ -12526,7 +12512,7 @@
       "quickSearch": 0
     },
     {
-      "key": "wx09_童趣",
+      "key": "童趣",
       "name": "📚童趣｜教育",
       "type": 3,
       "api": "csp_TongQu",
