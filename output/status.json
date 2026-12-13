@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 00:46:56",
+  "updated_at": "2026-12-13 23:51:00",
   "repo": "jxyang2025/tvbox-ysc-config",
   "sources": [
     {
@@ -133,9 +133,8 @@
       "id": "wx13",
       "name": "心魔",
       "ok": true,
-      "used_url": "(缓存)",
-      "error": "429 Client Error: Too Many Requests for url: https://cdn.521986.xyz/yw88075/tvbox/main/yw.json",
-      "cached": true
+      "used_url": "https://cdn.521986.xyz/yw88075/tvbox/main/yw.json",
+      "error": null
     },
     {
       "id": "wx14",
