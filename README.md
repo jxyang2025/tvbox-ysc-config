@@ -12,11 +12,11 @@
 ## 一、源可用性状态
 
 <!-- STATUS_START -->
-> 🔄 最近更新：2026-12-15 01:09:48（北京时间） · 成功 **25/25** 个源
+> 🔄 最近更新：2026-12-16 05:30:25（北京时间） · 成功 **25/25** 个源
 
 | 配置源 | 状态 | 使用地址 |
 | --- | --- | --- |
-| 肥猫 | 🔒 加密直通 | `http://肥猫.net/tv` · TVBox 端解密 |
+| 肥猫 | ✅ 成功 | `http://肥猫.net/tv` |
 | 王二小 | ✅ 成功 | `https://d.kstore.dev/download/9280/wex.json` |
 | 老刘备 | ✅ 成功 | `https://raw.liucn.cc/box/m.json` |
 | 小马 | ✅ 成功 | `https://szyyds.cn/tv/x.json` |
@@ -36,7 +36,7 @@
 | 俊于 | ✅ 成功 | `http://home.jundie.top:81/top98.json` |
 | 心魔 | ✅ 成功 | `https://cdn.521986.xyz/yw88075/tvbox/main/yw.json` |
 | 菜妮丝 | ✅ 成功 | `https://0.wudaozhe.net/tvbox/菜妮丝.json` |
-| 大肥猫 | ✅ 成功 | `https://0.wudaozhe.net/tvbox/%E8%82%A5%E7%8C%AB.json` |
+| 大肥猫 | 📦 缓存 | 上次成功配置（本次更新未抓到，沿用缓存） |
 | 健康家用 | ✅ 成功 | `https://gitlab.com/noimank/tvbox/-/raw/main/tvbox1.json` |
 | 嗷呜 | ✅ 成功 | `https://0.wudaozhe.net/tvbox/嗷呜.json` |
 | 💨 南风 | 🔒 加密直通 | `https://cdn.521986.xyz/gh/yoursmile66/TVBox/main/XC.json` · TVBox 端解密 |
