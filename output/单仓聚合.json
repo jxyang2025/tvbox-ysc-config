@@ -6346,7 +6346,7 @@
     },
     {
       "key": "点我切源",
-      "name": "片单┃ <修复所有>",
+      "name": "片单┃ <Fix夸父 AI 瓜子>",
       "type": 3,
       "api": "csp_DouDouGuard",
       "indexs": 1,
@@ -6381,15 +6381,6 @@
       "ext": {
         "Cloud-drive": "tvfan/Cloud-drive.txt"
       }
-    },
-    {
-      "key": "wx01_YGP",
-      "name": "🚀荐影┃预告片",
-      "type": 3,
-      "api": "csp_YGPGuard",
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0
     },
     {
       "key": "wx01_alllive",
@@ -6434,6 +6425,15 @@
         "ratio": 1.597
       },
       "ext": {}
+    },
+    {
+      "key": "AiDj",
+      "name": "❤️AI剧┃弹幕",
+      "type": 3,
+      "api": "csp_AiDjGuard",
+      "quickSearch": 0,
+      "searchable": 1,
+      "changeable": 0
     },
     {
       "key": "seed",
@@ -6620,21 +6620,6 @@
       "changeable": 1
     },
     {
-      "key": "AiDj",
-      "name": "❤️AI剧┃弹幕",
-      "type": 3,
-      "api": "csp_AiDjGuard",
-      "ext": {
-        "type": "video",
-        "name": "短剧",
-        "danMu": false
-      },
-      "indexs": 0,
-      "quickSearch": 1,
-      "searchable": 1,
-      "changeable": 0
-    },
-    {
       "key": "wx01_新6V",
       "name": "🧲新6V┃磁力",
       "type": 3,
@@ -6656,10 +6641,10 @@
       "changeable": 1
     },
     {
-      "key": "wx01_看球",
-      "name": "⚽八八┃看球",
+      "key": "九五",
+      "name": "⚽九五┃看球",
       "type": 3,
-      "api": "csp_KanqiuGuard",
+      "api": "csp_K9580Guard",
       "timeout": 10,
       "searchable": 0,
       "changeable": 0,
@@ -7124,6 +7109,36 @@
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "dongpiandi",
+      "name": "懂片帝 • AI",
+      "type": 3,
+      "api": "./py/懂片帝.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1
+    },
+    {
+      "key": "厂长影视",
+      "name": "厂长 • 影视",
+      "type": 3,
+      "api": "./js/厂长资源.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1
+    },
+    {
+      "key": "ikanpp",
+      "name": "iKanPP • 外",
+      "type": 3,
+      "api": "./py/ikanpp.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
       "changeable": 1
     },
     {
@@ -7788,12 +7803,6 @@
       "api": "csp_KanJuAI"
     },
     {
-      "key": "懂片",
-      "name": "懂片 • 影视",
-      "type": 3,
-      "api": "csp_DongPian"
-    },
-    {
       "key": "星辰影视",
       "name": "星辰 • 影视",
       "type": 3,
@@ -7830,16 +7839,6 @@
           "https://gzapi.unggfd5u.com"
         ]
       }
-    },
-    {
-      "key": "厂长影视",
-      "name": "厂长 • 影视",
-      "type": 3,
-      "api": "csp_Czsapp",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "https://www.4kcz.com"
     },
     {
       "key": "金牌影视",
@@ -9631,7 +9630,7 @@
       "api": "csp_KanJuAI"
     },
     {
-      "key": "wx03_懂片",
+      "key": "懂片",
       "name": "懂片 • 影视",
       "type": 3,
       "api": "csp_DongPian"
@@ -18968,10 +18967,9 @@
       "logo": "https://epg.112114.xyz/logo/{name}.png"
     },
     {
-      "name": "综合",
+      "name": "Supprise0901",
       "type": 0,
-      "url": "http://193.123.86.190:14888/TV/iptv.php",
-      "ua": "bingcha/1.1 (mianfeifenxiang)",
+      "url": "http://gh-proxy.org/raw.githubusercontent.com/Supprise0901/TVBox_live/main/live.txt",
       "playerType": 2
     },
     {
@@ -19274,6 +19272,13 @@
     {
       "name": "直播名字自定义",
       "url": "直播链接自定义"
+    },
+    {
+      "name": "综合",
+      "type": 0,
+      "url": "http://193.123.86.190:14888/TV/iptv.php",
+      "ua": "bingcha/1.1 (mianfeifenxiang)",
+      "playerType": 2
     },
     {
       "name": "24live",
