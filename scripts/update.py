@@ -116,6 +116,34 @@ def idn_encode(url: str) -> str:
     )
 
 
+def absolutize_spider(data, base_url: str):
+    """把配置里的相对路径 spider 补全为绝对 URL，避免搬运到 output/ 后 jar 404。
+
+    TVBox 按『配置文件所在目录』解析 spider 里的相对路径（如 ./jar/fan.txt）。
+    原始源在 cdn.521986.xyz/gh/qist/tvbox/master/fty.json 时，./jar/fan.txt
+    指向 .../master/jar/fan.txt（存在）；搬到本仓库 output/wx01.json 后却指向
+    .../output/jar/fan.txt（404），导致该源所有 type=3 爬虫站点失效、首页空白。
+
+    因此在写出前按实际抓取地址补全为绝对 URL，保留 ';md5;...' 校验段。
+    已经是 http(s) 开头的绝对地址原样不动；非 dict 或空 spider 直接返回。
+    """
+    if not isinstance(data, dict):
+        return data
+    spider = data.get("spider")
+    if not isinstance(spider, str) or not spider.strip():
+        return data
+    parts = spider.strip().split(";")
+    first = parts[0].strip()
+    if not first or first.startswith(("http://", "https://")):
+        return data
+    resolved = urllib.parse.urljoin(idn_encode(base_url), first)
+    if not resolved.startswith(("http://", "https://")):
+        return data
+    parts[0] = resolved
+    data["spider"] = ";".join(parts)
+    return data
+
+
 def is_valid_tvbox_config(data) -> bool:
     """粗略校验：返回内容是否像 TVBox/影视仓 配置（单仓或多仓订阅）。"""
     if not isinstance(data, dict):
@@ -593,6 +621,7 @@ def main() -> int:
                         f.write(data.strip())
                     entry["encrypted"] = True
                 else:
+                    data = absolutize_spider(data, url)
                     with open(out_path, "w", encoding="utf-8") as f:
                         json.dump(data, f, ensure_ascii=False, indent=2)
                     fetched.append((sid, name, data))
