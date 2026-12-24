@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24 03:53:03",
+  "updated_at": "2026-12-24 16:37:34",
   "repo": "jxyang2025/tvbox-ysc-config",
   "sources": [
     {
@@ -125,8 +125,9 @@
       "id": "wx12",
       "name": "俊于",
       "ok": true,
-      "used_url": "http://home.jundie.top:81/top98.json",
-      "error": null
+      "used_url": "(缓存)",
+      "error": "500 Server Error: Internal Server Error for url: http://home.jundie.top:81/top98.json",
+      "cached": true
     },
     {
       "id": "wx13",

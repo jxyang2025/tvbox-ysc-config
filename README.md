@@ -12,7 +12,7 @@
 ## 一、源可用性状态
 
 <!-- STATUS_START -->
-> 🔄 最近更新：2026-12-24 03:53:03（北京时间） · 成功 **25/25** 个源
+> 🔄 最近更新：2026-12-24 16:37:34（北京时间） · 成功 **25/25** 个源
 
 | 配置源 | 状态 | 使用地址 |
 | --- | --- | --- |
@@ -33,7 +33,7 @@
 | 盒子迷 | ✅ 成功 | `https://盒子迷.top/禁止贩卖` |
 | ppinx | ✅ 成功 | `https://cdn.521986.xyz/gh/jxyang2025/tvbox-deps/main/ppinx.json` |
 | 荐片 | ✅ 成功 | `https://tv.203511.xyz/0821.json` |
-| 俊于 | ✅ 成功 | `http://home.jundie.top:81/top98.json` |
+| 俊于 | 📦 缓存 | 上次成功配置（本次更新未抓到，沿用缓存） |
 | 心魔 | ✅ 成功 | `https://cdn.521986.xyz/yw88075/tvbox/main/yw.json` |
 | 菜妮丝 | ✅ 成功 | `https://0.wudaozhe.net/tvbox/菜妮丝.json` |
 | 大肥猫 | ✅ 成功 | `https://0.wudaozhe.net/tvbox/%E8%82%A5%E7%8C%AB.json` |
