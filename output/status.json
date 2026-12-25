@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 03:53:48",
+  "updated_at": "2026-12-25 16:51:51",
   "repo": "jxyang2025/tvbox-ysc-config",
   "sources": [
     {
@@ -104,8 +104,9 @@
       "id": "wx09",
       "name": "盒子迷",
       "ok": true,
-      "used_url": "https://盒子迷.top/禁止贩卖",
-      "error": null
+      "used_url": "(缓存)",
+      "error": "HTTPSConnectionPool(host='xn--i8sz35d1yr.top', port=443): Max retries exceeded with url: /%E7%A6%81%E6%AD%A2%E8%B4%A9%E5%8D%96 (Caused by ConnectTimeoutError(<HTTPSConnection(host='xn--i8sz35d1yr.top', port=443) at 0x7f08344b4e10>, 'Connection to xn--i8sz35d1yr.top timed out. (connect timeout=15)'))",
+      "cached": true
     },
     {
       "id": "wx10",
@@ -126,7 +127,7 @@
       "name": "俊于",
       "ok": true,
       "used_url": "(缓存)",
-      "error": "500 Server Error: Internal Server Error for url: http://home.jundie.top:81/top98.json",
+      "error": "HTTPConnectionPool(host='home.jundie.top', port=81): Max retries exceeded with url: /top98.json (Caused by ConnectTimeoutError(<HTTPConnection(host='home.jundie.top', port=81) at 0x7f0834509ed0>, 'Connection to home.jundie.top timed out. (connect timeout=15)'))",
       "cached": true
     },
     {

@@ -12,7 +12,7 @@
 ## 一、源可用性状态
 
 <!-- STATUS_START -->
-> 🔄 最近更新：2026-12-25 03:53:48（北京时间） · 成功 **25/25** 个源
+> 🔄 最近更新：2026-12-25 16:51:51（北京时间） · 成功 **25/25** 个源
 
 | 配置源 | 状态 | 使用地址 |
 | --- | --- | --- |
@@ -30,7 +30,7 @@
 | 真心 | ✅ 成功 | `https://www.252035.xyz/z/FongMi.json` |
 | PG | ✅ 成功 | `https://www.252035.xyz/p/jsm.json` |
 | 宝盒 | ✅ 成功 | `https://gh-proxy.com/https://raw.githubusercontent.com/guot55/yg/main/pg/bh.json` |
-| 盒子迷 | ✅ 成功 | `https://盒子迷.top/禁止贩卖` |
+| 盒子迷 | 📦 缓存 | 上次成功配置（本次更新未抓到，沿用缓存） |
 | ppinx | ✅ 成功 | `https://cdn.521986.xyz/gh/jxyang2025/tvbox-deps/main/ppinx.json` |
 | 荐片 | ✅ 成功 | `https://tv.203511.xyz/0821.json` |
 | 俊于 | 📦 缓存 | 上次成功配置（本次更新未抓到，沿用缓存） |
