@@ -12,7 +12,7 @@
 ## 一、源可用性状态
 
 <!-- STATUS_START -->
-> 🔄 最近更新：2026-12-28 02:47:22（北京时间） · 成功 **25/25** 个源
+> 🔄 最近更新：2026-12-28 17:37:19（北京时间） · 成功 **26/26** 个源
 
 | 配置源 | 状态 | 使用地址 |
 | --- | --- | --- |
@@ -41,6 +41,7 @@
 | 嗷呜 | ✅ 成功 | `https://0.wudaozhe.net/tvbox/嗷呜.json` |
 | 💨 南风 | 🔒 加密直通 | `https://cdn.521986.xyz/gh/yoursmile66/TVBox/main/XC.json` · TVBox 端解密 |
 | 🐱 肥猫 | ✅ 成功 | `https://cdn.521986.xyz/gh/jxyang2025/tvbox-ysc-config/main/output/feimao.json` |
+| 独家 | ✅ 成功 | `https://jxyang2025.github.io/oktv/oktv-subscription.json` |
 <!-- STATUS_END -->
 
 ## 二、仓库结构

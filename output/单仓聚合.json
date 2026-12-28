@@ -37,7 +37,7 @@
     "cache.ott.fifalive.itv.cmvideo.cn=cache.ott.fifalive.itv.cmvideo.cn.e.cdn.chinamobile.com",
     "studentlive.migucloud.com=base-v4v6-miguvideo.e.cdn.chinamobile.com"
   ],
-  "warningText": "本配置由 24 个公开源自动聚合（含肥猫等），仅供学习交流，请勿商用",
+  "warningText": "本配置由 25 个公开源自动聚合（含肥猫等），仅供学习交流，请勿商用",
   "sites": [
     {
       "key": "豆瓣",
@@ -19719,6 +19719,58 @@
       "playerType": "1",
       "searchable": 0,
       "ext": ".json/txt/ken.txt"
+    },
+    {
+      "key": "juchangtv",
+      "name": "剧场tv",
+      "type": 3,
+      "api": "https://jxyang2025.github.io/oktv/juchangtv-spider.js",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "timeout": 30,
+      "header": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+      }
+    },
+    {
+      "key": "ppnix",
+      "name": "PPnix",
+      "type": 3,
+      "api": "https://jxyang2025.github.io/oktv/ppnix-spider.js",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "timeout": 30,
+      "header": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+      }
+    },
+    {
+      "key": "addtv",
+      "name": "TV剧场之家",
+      "type": 3,
+      "api": "https://jxyang2025.github.io/oktv/addtv-spider.js",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "timeout": 30,
+      "header": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+      }
+    },
+    {
+      "key": "mtyy9",
+      "name": "麦田影院",
+      "type": 3,
+      "api": "https://jxyang2025.github.io/oktv/mtyy9-spider.js",
+      "searchable": 0,
+      "changeable": 0,
+      "quickSearch": 0,
+      "timeout": 30,
+      "header": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+      }
     }
   ],
   "lives": [

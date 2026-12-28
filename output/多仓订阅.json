@@ -99,6 +99,10 @@
     {
       "name": "🐱 肥猫",
       "url": "https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/wx19.json"
+    },
+    {
+      "name": "独家",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/wx06.json"
     }
   ]
 }

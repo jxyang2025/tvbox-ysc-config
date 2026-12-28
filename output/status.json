@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28 02:47:22",
+  "updated_at": "2026-12-28 17:37:19",
   "repo": "jxyang2025/tvbox-ysc-config",
   "sources": [
     {
@@ -176,6 +176,13 @@
       "name": "🐱 肥猫",
       "ok": true,
       "used_url": "https://cdn.521986.xyz/gh/jxyang2025/tvbox-ysc-config/main/output/feimao.json",
+      "error": null
+    },
+    {
+      "id": "wx06",
+      "name": "独家",
+      "ok": true,
+      "used_url": "https://jxyang2025.github.io/oktv/oktv-subscription.json",
       "error": null
     }
   ]

@@ -181,6 +181,13 @@
       "urls": [
         "https://cdn.521986.xyz/gh/jxyang2025/tvbox-ysc-config/main/output/feimao.json"
       ]
+    },
+    {
+      "id": "wx06",
+      "name": "独家",
+      "urls": [
+        "https://jxyang2025.github.io/oktv/oktv-subscription.json"
+      ]
     }
   ]
 }
