@@ -103,6 +103,18 @@
     {
       "name": "独家",
       "url": "https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/wx06.json"
+    },
+    {
+      "name": "mino影视",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/auto01.json"
+    },
+    {
+      "name": "001",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/auto02.json"
+    },
+    {
+      "name": "tvbox",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/auto03.json"
     }
   ]
 }

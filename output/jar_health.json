@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-29 12:01:40",
+  "updated_at": "2026-12-29 13:36:53",
   "summary": {
-    "total": 19,
-    "ok": 17,
+    "total": 22,
+    "ok": 20,
     "dead": 2
   },
   "jars": {
@@ -14,7 +14,10 @@
     "https://cdn.521986.xyz/gh/qist/tvbox/master/jar/spider.jar": true,
     "https://cdn.521986.xyz/gh/qist/tvbox/master/xiaosa/spider.jar": true,
     "https://cdn.521986.xyz/yw88075/tvbox/main/HeChengChaXiu.jar": true,
+    "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg": true,
+    "https://d.kstore.dev/download/4127/Jar/分享者0.zip": true,
     "https://fs-im-kefu.7moor-fs1.com/29397395/4d2c3f00-7d4c-11e5-af15-41bf63ae4ea0/1707044072121/fan.txt": false,
+    "https://gh-proxy.com/https://raw.githubusercontent.com/youhunwl/TVBox/master/jar/饭太硬.jar": true,
     "https://gh-proxy.com/raw.githubusercontent.com/CandyMuj/ResourceInterface/main/TVBox/candymuj.jar": true,
     "https://img2.gelonghui.com/library/2e31d-a1b808f2-ce56-45fc-9747-9dc825f41d63.png": true,
     "https://lz.qaiu.top/parser?url=https://souluoshou.lanzouc.com/ijHi64f1682h": true,
