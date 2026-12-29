@@ -1,6 +1,6 @@
 {
   "_说明": "由 scripts/update.py 自动维护的采源池：via=harvest 聚合页采集 / discover 自动发现 / promote 多仓子线晋升。采集与发现源实测解析通过才入库，连续失败 3 次淘汰；子线连续可用 3 轮晋升、连续失败 5 次淘汰。人工源请写 config/sources.json。",
-  "updated_at": "2026-12-29 13:36:53",
+  "updated_at": "2026-12-29 14:24:42",
   "entries": [
     {
       "id": "auto01",
@@ -9,7 +9,7 @@
       "via": "discover",
       "first_seen": "2026-12-29",
       "last_ok": "2026-12-29",
-      "ok": 2,
+      "ok": 3,
       "fail": 0,
       "sites": 172
     },
@@ -20,7 +20,7 @@
       "via": "discover",
       "first_seen": "2026-12-29",
       "last_ok": "2026-12-29",
-      "ok": 2,
+      "ok": 3,
       "fail": 0,
       "sites": 168
     },
@@ -31,9 +31,53 @@
       "via": "discover",
       "first_seen": "2026-12-29",
       "last_ok": "2026-12-29",
-      "ok": 2,
+      "ok": 3,
       "fail": 0,
       "sites": 55
+    },
+    {
+      "id": "auto04",
+      "name": "js",
+      "url": "https://ghproxy.net/raw.githubusercontent.com/gaotianliuyun/gao/master/js.json",
+      "via": "discover",
+      "first_seen": "2026-12-29",
+      "last_ok": "2026-12-29",
+      "ok": 2,
+      "fail": 0,
+      "sites": 298
+    },
+    {
+      "id": "auto05",
+      "name": "api",
+      "url": "https://raw.githubusercontent.com/chitue/dongliTV/main/api.json",
+      "via": "discover",
+      "first_seen": "2026-12-29",
+      "last_ok": "2026-12-29",
+      "ok": 2,
+      "fail": 0,
+      "sites": 93
+    },
+    {
+      "id": "auto06",
+      "name": "index",
+      "url": "https://android.lushunming.qzz.io/json/index.json",
+      "via": "discover",
+      "first_seen": "2026-12-29",
+      "last_ok": "2026-12-29",
+      "ok": 2,
+      "fail": 0,
+      "sites": 46
+    },
+    {
+      "id": "auto07",
+      "name": "jsm",
+      "url": "https://g.3344550.xyz/https://raw.githubusercontent.com/jigedos/1024/master/jsm.json",
+      "via": "discover",
+      "first_seen": "2026-12-29",
+      "last_ok": "2026-12-29",
+      "ok": 2,
+      "fail": 0,
+      "sites": 46
     },
     {
       "id": null,
@@ -46,7 +90,7 @@
       "ok": 0,
       "fail": 0,
       "sites": 246,
-      "ok_streak": 1,
+      "ok_streak": 2,
       "fail_streak": 0,
       "promoted": false
     },
@@ -61,7 +105,7 @@
       "ok": 0,
       "fail": 0,
       "sites": 246,
-      "ok_streak": 1,
+      "ok_streak": 2,
       "fail_streak": 0,
       "promoted": false
     },
@@ -76,7 +120,7 @@
       "ok": 0,
       "fail": 0,
       "sites": 27,
-      "ok_streak": 1,
+      "ok_streak": 2,
       "fail_streak": 0,
       "promoted": false
     },
@@ -91,7 +135,7 @@
       "ok": 0,
       "fail": 0,
       "sites": 110,
-      "ok_streak": 1,
+      "ok_streak": 2,
       "fail_streak": 0,
       "promoted": false
     },
@@ -106,7 +150,7 @@
       "ok": 0,
       "fail": 0,
       "sites": 151,
-      "ok_streak": 1,
+      "ok_streak": 2,
       "fail_streak": 0,
       "promoted": false
     },
@@ -121,7 +165,7 @@
       "ok": 0,
       "fail": 0,
       "sites": 48,
-      "ok_streak": 1,
+      "ok_streak": 2,
       "fail_streak": 0,
       "promoted": false
     },
@@ -136,7 +180,7 @@
       "ok": 0,
       "fail": 0,
       "sites": 12,
-      "ok_streak": 1,
+      "ok_streak": 2,
       "fail_streak": 0,
       "promoted": false
     },
@@ -151,6 +195,51 @@
       "ok": 0,
       "fail": 0,
       "sites": 298,
+      "ok_streak": 2,
+      "fail_streak": 0,
+      "promoted": false
+    },
+    {
+      "id": null,
+      "name": "mino影视",
+      "url": "https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/auto01.json",
+      "via": "promote",
+      "parent": "wx08",
+      "first_seen": "2026-12-29",
+      "last_ok": "2026-12-29",
+      "ok": 0,
+      "fail": 0,
+      "sites": 172,
+      "ok_streak": 1,
+      "fail_streak": 0,
+      "promoted": false
+    },
+    {
+      "id": null,
+      "name": "001",
+      "url": "https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/auto02.json",
+      "via": "promote",
+      "parent": "wx08",
+      "first_seen": "2026-12-29",
+      "last_ok": "2026-12-29",
+      "ok": 0,
+      "fail": 0,
+      "sites": 168,
+      "ok_streak": 1,
+      "fail_streak": 0,
+      "promoted": false
+    },
+    {
+      "id": null,
+      "name": "tvbox",
+      "url": "https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/auto03.json",
+      "via": "promote",
+      "parent": "wx08",
+      "first_seen": "2026-12-29",
+      "last_ok": "2026-12-29",
+      "ok": 0,
+      "fail": 0,
+      "sites": 55,
       "ok_streak": 1,
       "fail_streak": 0,
       "promoted": false

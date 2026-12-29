@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29 13:40:01",
+  "updated_at": "2026-12-29 14:27:39",
   "repo": "jxyang2025/tvbox-ysc-config",
   "sources": [
     {
@@ -19,7 +19,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 444,
+      "fetch_ms": 491,
       "self_contained": true,
       "score": 86.3
     },
@@ -40,9 +40,9 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 1403,
+      "fetch_ms": 509,
       "self_contained": true,
-      "score": 89.0
+      "score": 91.9
     },
     {
       "id": "laoliubei",
@@ -59,9 +59,9 @@
         "sampled": 4,
         "passed": 3,
         "pass_rate": 0.75,
-        "avg_ms": 866
+        "avg_ms": 282
       },
-      "fetch_ms": 247,
+      "fetch_ms": 418,
       "self_contained": false,
       "score": 92.5
     },
@@ -80,11 +80,11 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 6797
+        "avg_ms": 779
       },
-      "fetch_ms": 2138,
+      "fetch_ms": 2380,
       "self_contained": true,
-      "score": 97.4
+      "score": 96.3
     },
     {
       "id": "4k",
@@ -99,13 +99,13 @@
       },
       "l2": {
         "sampled": 4,
-        "passed": 4,
-        "pass_rate": 1.0,
-        "avg_ms": 501
+        "passed": 3,
+        "pass_rate": 0.75,
+        "avg_ms": 215
       },
-      "fetch_ms": 197,
+      "fetch_ms": 47,
       "self_contained": false,
-      "score": 95.3
+      "score": 87.8
     },
     {
       "id": "xiaohezi",
@@ -124,7 +124,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 383,
+      "fetch_ms": 93,
       "self_contained": false,
       "score": 82.0
     },
@@ -145,7 +145,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 465,
+      "fetch_ms": 361,
       "self_contained": false,
       "score": 72.0
     },
@@ -166,9 +166,9 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 1678,
+      "fetch_ms": 1235,
       "self_contained": false,
-      "score": 66.3
+      "score": 71.4
     },
     {
       "id": "wx01",
@@ -187,7 +187,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 243,
+      "fetch_ms": 332,
       "self_contained": true,
       "score": 86.9
     },
@@ -206,9 +206,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 592
+        "avg_ms": 530
       },
-      "fetch_ms": 118,
+      "fetch_ms": 170,
       "self_contained": true,
       "score": 110.0
     },
@@ -229,7 +229,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 120,
+      "fetch_ms": 186,
       "self_contained": true,
       "score": 92.0
     },
@@ -248,9 +248,9 @@
         "sampled": 4,
         "passed": 3,
         "pass_rate": 0.75,
-        "avg_ms": 3941
+        "avg_ms": 3053
       },
-      "fetch_ms": 520,
+      "fetch_ms": 480,
       "self_contained": true,
       "score": 96.8
     },
@@ -269,11 +269,11 @@
         "sampled": 1,
         "passed": 1,
         "pass_rate": 1.0,
-        "avg_ms": 404
+        "avg_ms": 298
       },
-      "fetch_ms": 4484,
+      "fetch_ms": 437,
       "self_contained": true,
-      "score": 92.8
+      "score": 107.4
     },
     {
       "id": "wx07",
@@ -292,7 +292,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 177,
+      "fetch_ms": 217,
       "self_contained": false,
       "score": 79.7
     },
@@ -313,7 +313,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 700,
+      "fetch_ms": 433,
       "self_contained": true,
       "score": 84.9
     },
@@ -334,7 +334,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 140,
+      "fetch_ms": 190,
       "self_contained": false,
       "score": 72.0
     },
@@ -353,9 +353,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 852
+        "avg_ms": 422
       },
-      "fetch_ms": 180,
+      "fetch_ms": 204,
       "self_contained": true,
       "score": 103.6
     },
@@ -376,7 +376,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 787,
+      "fetch_ms": 676,
       "self_contained": false,
       "score": 74.4
     },
@@ -395,9 +395,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 369
+        "avg_ms": 191
       },
-      "fetch_ms": 173,
+      "fetch_ms": 357,
       "self_contained": true,
       "score": 110.0
     },
@@ -416,9 +416,9 @@
         "sampled": 1,
         "passed": 1,
         "pass_rate": 1.0,
-        "avg_ms": 506
+        "avg_ms": 138
       },
-      "fetch_ms": 252,
+      "fetch_ms": 185,
       "self_contained": true,
       "score": 103.7
     },
@@ -439,7 +439,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 80,
+      "fetch_ms": 62,
       "self_contained": true,
       "score": 86.3
     },
@@ -460,7 +460,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 187,
+      "fetch_ms": 379,
       "self_contained": true,
       "score": 88.4
     },
@@ -481,7 +481,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 141,
+      "fetch_ms": 61,
       "self_contained": true,
       "score": 90.8
     },
@@ -510,7 +510,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 176,
+      "fetch_ms": 135,
       "self_contained": true,
       "score": 86.3
     },
@@ -531,9 +531,30 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 124,
+      "fetch_ms": 120,
       "self_contained": false,
       "score": 72.9
+    },
+    {
+      "id": "wx08",
+      "name": "🌟自动",
+      "ok": true,
+      "used_url": "https://box.521986.xyz/cfg?u=https%3A%2F%2Fcdn.521986.xyz%2Fjxyang2025%2Ftvbox-ysc-config%2Fmain%2Fconfig%2Fauto.json",
+      "error": null,
+      "jar": {
+        "url": null,
+        "ok": null,
+        "size": null
+      },
+      "l2": {
+        "sampled": 0,
+        "passed": 0,
+        "pass_rate": null,
+        "avg_ms": null
+      },
+      "fetch_ms": 264,
+      "self_contained": false,
+      "score": 72.0
     },
     {
       "id": "auto01",
@@ -552,9 +573,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 879
+        "avg_ms": 716
       },
-      "fetch_ms": 122,
+      "fetch_ms": 113,
       "self_contained": false,
       "score": 100.0
     },
@@ -575,9 +596,9 @@
         "sampled": 4,
         "passed": 1,
         "pass_rate": 0.25,
-        "avg_ms": 2053
+        "avg_ms": 5096
       },
-      "fetch_ms": 512,
+      "fetch_ms": 671,
       "self_contained": false,
       "score": 77.5
     },
@@ -600,9 +621,101 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 97,
+      "fetch_ms": 152,
       "self_contained": true,
       "score": 87.5
+    },
+    {
+      "id": "auto04",
+      "name": "js",
+      "ok": true,
+      "used_url": "https://ghproxy.net/raw.githubusercontent.com/gaotianliuyun/gao/master/js.json",
+      "error": null,
+      "auto": true,
+      "via": "discover",
+      "jar": {
+        "url": "https://ghproxy.net/raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar",
+        "ok": true,
+        "size": 2684075
+      },
+      "l2": {
+        "sampled": 0,
+        "passed": 0,
+        "pass_rate": null,
+        "avg_ms": null
+      },
+      "fetch_ms": 1767,
+      "self_contained": true,
+      "score": 85.6
+    },
+    {
+      "id": "auto05",
+      "name": "api",
+      "ok": true,
+      "used_url": "https://raw.githubusercontent.com/chitue/dongliTV/main/api.json",
+      "error": null,
+      "auto": true,
+      "via": "discover",
+      "jar": {
+        "url": "https://raw.githubusercontent.com/chitue/dongliTV/main/jar/dongli-spider.jar",
+        "ok": true,
+        "size": 1133745
+      },
+      "l2": {
+        "sampled": 4,
+        "passed": 4,
+        "pass_rate": 1.0,
+        "avg_ms": 2490
+      },
+      "fetch_ms": 39,
+      "self_contained": true,
+      "score": 109.3
+    },
+    {
+      "id": "auto06",
+      "name": "index",
+      "ok": true,
+      "used_url": "https://android.lushunming.qzz.io/json/index.json",
+      "error": null,
+      "auto": true,
+      "via": "discover",
+      "jar": {
+        "url": "https://android.lushunming.qzz.io/jar/custom_spider.jar",
+        "ok": true,
+        "size": 511971
+      },
+      "l2": {
+        "sampled": 0,
+        "passed": 0,
+        "pass_rate": null,
+        "avg_ms": null
+      },
+      "fetch_ms": 960,
+      "self_contained": true,
+      "score": 86.6
+    },
+    {
+      "id": "auto07",
+      "name": "jsm",
+      "ok": true,
+      "used_url": "https://g.3344550.xyz/https://raw.githubusercontent.com/jigedos/1024/master/jsm.json",
+      "error": null,
+      "auto": true,
+      "via": "discover",
+      "jar": {
+        "url": "https://g.3344550.xyz/https:/raw.githubusercontent.com/jigedos/1024/master/spider2.jar",
+        "ok": true,
+        "size": 1024270
+      },
+      "l2": {
+        "sampled": 4,
+        "passed": 4,
+        "pass_rate": 1.0,
+        "avg_ms": 3489
+      },
+      "fetch_ms": 61,
+      "self_contained": false,
+      "score": 94.6
     }
   ]
 }

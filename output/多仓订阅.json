@@ -105,6 +105,10 @@
       "url": "https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/wx06.json"
     },
     {
+      "name": "🌟自动",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/wx08.json"
+    },
+    {
       "name": "mino影视",
       "url": "https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/auto01.json"
     },
@@ -115,6 +119,22 @@
     {
       "name": "tvbox",
       "url": "https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/auto03.json"
+    },
+    {
+      "name": "js",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/auto04.json"
+    },
+    {
+      "name": "api",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/auto05.json"
+    },
+    {
+      "name": "index",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/auto06.json"
+    },
+    {
+      "name": "jsm",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/auto07.json"
     }
   ]
 }

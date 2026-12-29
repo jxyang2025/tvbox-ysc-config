@@ -1,0 +1,16 @@
+{
+  "urls": [
+    {
+      "name": "mino影视",
+      "url": "https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/auto01.json"
+    },
+    {
+      "name": "001",
+      "url": "https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/auto02.json"
+    },
+    {
+      "name": "tvbox",
+      "url": "https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/auto03.json"
+    }
+  ]
+}
