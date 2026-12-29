@@ -1,6 +1,6 @@
 {
   "_说明": "推荐单源的评分、体检与候选元数据；可直接使用的完整配置见 output/best.json",
-  "updated_at": "2026-12-29 17:20:52",
+  "updated_at": "2026-12-30 05:07:45",
   "repo": "jxyang2025/tvbox-ysc-config",
   "id": "wx02",
   "name": "自用",
@@ -16,7 +16,7 @@
     "sampled": 4,
     "passed": 4,
     "pass_rate": 1.0,
-    "avg_ms": 244
+    "avg_ms": 345
   },
   "candidates": [
     {
@@ -34,6 +34,13 @@
       "url": "https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/wx13.json"
     },
     {
+      "id": "auto14",
+      "name": "心魔📚在线",
+      "score": 110.0,
+      "self_contained": true,
+      "url": "https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/auto14.json"
+    },
+    {
       "id": "auto05",
       "name": "api",
       "score": 109.3,
@@ -46,13 +53,6 @@
       "score": 107.4,
       "self_contained": true,
       "url": "https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/wx05.json"
-    },
-    {
-      "id": "wx14",
-      "name": "菜妮丝",
-      "score": 103.7,
-      "self_contained": true,
-      "url": "https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/wx14.json"
     }
   ]
 }

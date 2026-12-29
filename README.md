@@ -14,9 +14,9 @@
 ### 🩺 体检面板与推荐单源
 
 <!-- HEALTH_START -->
-> 🩺 **体检面板** · 更新于 2026-12-29 17:24:07（北京时间）
+> 🩺 **体检面板** · 更新于 2026-12-30 05:12:04（北京时间）
 >
-> 抓取成功 **37/37** ｜ spider jar 可达 **25/28** ｜ L2 站点抽样 **14 个源**（44/50 通过 · 88%）｜ 自洽单仓 **21** 个 ｜ 自动源 **9/9**（发现 9 · 晋升 0）
+> 抓取成功 **48/48** ｜ spider jar 可达 **34/37** ｜ L2 站点抽样 **20 个源**（61/71 通过 · 86%）｜ 自洽单仓 **29** 个 ｜ 自动源 **20/20**（发现 14 · 晋升 6）
 
 **⭐ 推荐单源：自用（`wx02`）** — 评分 **110.0** ｜ 自洽单仓 ✅ ｜ jar ✅ 1.7MB ｜ L2 4/4（100%）
 
@@ -26,9 +26,9 @@
 | --- | --- | --- | --- | --- |
 | ⭐ | 自用（`wx02`） | 110.0 | ✅ | `https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/wx02.json` |
 | 2 | 心魔（`wx13`） | 110.0 | ✅ | `https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/wx13.json` |
-| 3 | api（`auto05`） | 109.3 | ✅ | `https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/auto05.json` |
-| 4 | PG（`wx05`） | 107.4 | ✅ | `https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/wx05.json` |
-| 5 | 菜妮丝（`wx14`） | 103.7 | ✅ | `https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/wx14.json` |
+| 3 | 心魔📚在线（`auto14`） | 110.0 | ✅ | `https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/auto14.json` |
+| 4 | api（`auto05`） | 109.3 | ✅ | `https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/auto05.json` |
+| 5 | PG（`wx05`） | 107.4 | ✅ | `https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/wx05.json` |
 
 **❌ spider jar 不可达（3）**：`http://550.3vcn.work/lib/fan.txt`、`http://home.jundie.top:81/jar/top98_1.jar`、`https://fs-im-kefu.7moor-fs1.com/29397395/4d2c3f00-7d4c-11e5-af15-41bf63ae4ea0/1707044072121/fan.txt`
 
@@ -38,18 +38,18 @@
 ### 📋 各源抓取状态
 
 <!-- STATUS_START -->
-> 🔄 最近更新：2026-12-29 17:24:07（北京时间） · 主源成功 **28/28** · 自动源 **9/9**
+> 🔄 最近更新：2026-12-30 05:12:04（北京时间） · 主源成功 **28/28** · 自动源 **20/20**
 
 | 配置源 | 状态 | spider jar | 站点抽样 | 评分 | 使用地址 |
 | --- | --- | --- | --- | --- | --- |
 | 肥猫 | ✅ 成功 | ✅ 618KB | — | 86.3 | `http://肥猫.net/tv` |
-| 王二小 | ✅ 成功 | ✅ 1.1MB | — | 91.9 | `https://d.kstore.dev/download/9280/wex.json` |
+| 王二小 | ✅ 成功 | ✅ 1.1MB | — | 86.3 | `https://d.kstore.dev/download/9280/wex.json` |
 | 老刘备 | ✅ 成功 | ✅ 670KB | 3/4（75%） | 92.5 | `https://raw.liucn.cc/box/m.json` |
-| 小马 | ✅ 成功 | ✅ | 4/4（100%） | 96.7 | `https://szyyds.cn/tv/x.json` |
-| 4K小盒子 | ✅ 成功 | ❌ 不可达 | 3/4（75%） | 87.8 | `http://xhztv.top/4k.json` |
+| 小马 | ✅ 成功 | ✅ | 4/4（100%） | 90.2 | `https://szyyds.cn/tv/x.json` |
+| 4K小盒子 | ✅ 成功 | ❌ 不可达 | 4/4（100%） | 95.3 | `http://xhztv.top/4k.json` |
 | 小盒子单仓 | ✅ 成功 | ✅ 1.9MB | — | 82.0 | `http://xhztv.top/xhz` |
 | 拾光多仓 | ✅ 成功 | — | — | 72.0 | `http://xmbjm.fh4u.org/dc.txt` |
-| 挺好分享多仓 | ✅ 成功 | — | — | 68.4 | `http://ztha.top/TVBox/GYCK.json` |
+| 挺好分享多仓 | ✅ 成功 | — | — | 67.6 | `http://ztha.top/TVBox/GYCK.json` |
 | 🌟 饭太硬 | ✅ 成功 | ✅ 1.3MB | — | 86.9 | `https://cdn.521986.xyz/gh/qist/tvbox/master/fty.json` |
 | 自用 | ✅ 成功 | ✅ 1.7MB | 4/4（100%） | 110.0 | `https://cdn.521986.xyz/gh/qist/tvbox/master/jsm.json` |
 | 潇洒 | ✅ 成功 | ✅ 1.7MB | — | 92.0 | `https://cdn.521986.xyz/gh/qist/tvbox/master/xiaosa/api.json` |
@@ -71,7 +71,7 @@
 | 🌟自动 | ✅ 成功 | — | — | 72.0 | `https://box.521986.xyz/cfg?u=https%3A%2F%2Fcdn.521986.xyz%2Fjxyang2025%2Ftvbox-ysc-config%2Fmain%2Fconfig%2Fauto.json` |
 | 自动 | ✅ 成功 | — | — | 72.0 | `https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/config/auto.json` |
 
-**🆕 自动采源（9 个，机器维护于 `config/auto.json`，实测通过才收录、连续失败自动淘汰）**
+**🆕 自动采源（20 个，机器维护于 `config/auto.json`，实测通过才收录、连续失败自动淘汰）**
 
 | 配置源 | 来源 | 状态 | spider jar | 站点抽样 | 评分 | 使用地址 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -80,10 +80,21 @@
 | tvbox（`auto03`） | 自动发现 | ✅ 成功 | ✅ 1.1MB | — | 87.5 | `https://gh-proxy.com/https://raw.githubusercontent.com/youhunwl/TVBox/master/tvbox.json` |
 | js（`auto04`） | 自动发现 | ✅ 成功 | ✅ 2.6MB | — | 92.0 | `https://ghproxy.net/raw.githubusercontent.com/gaotianliuyun/gao/master/js.json` |
 | api（`auto05`） | 自动发现 | ✅ 成功 | ✅ 1.1MB | 4/4（100%） | 109.3 | `https://raw.githubusercontent.com/chitue/dongliTV/main/api.json` |
-| index（`auto06`） | 自动发现 | ✅ 成功 | ✅ 502KB | — | 77.4 | `https://android.lushunming.qzz.io/json/index.json` |
+| index（`auto06`） | 自动发现 | ✅ 成功 | ✅ 502KB | — | 75.9 | `https://android.lushunming.qzz.io/json/index.json` |
 | jsm（`auto07`） | 自动发现 | ✅ 成功 | ✅ 1000KB | 4/4（100%） | 94.6 | `https://g.3344550.xyz/https://raw.githubusercontent.com/jigedos/1024/master/jsm.json` |
 | js（`auto08`） | 自动发现 | ✅ 成功 | ✅ 156KB | — | 92.0 | `https://leezn.eu.org/TVBox/js.json` |
-| wdjyys（`auto09`） | 自动发现 | ✅ 成功 | ❌ 不可达 | 4/4（100%） | 87.3 | `http://550.3vcn.work/wdjyys.json` |
+| wdjyys（`auto09`） | 自动发现 | ✅ 成功 | ❌ 不可达 | 4/4（100%） | 93.2 | `http://550.3vcn.work/wdjyys.json` |
+| 000（`auto18`） | 自动发现 | ✅ 成功 | ✅ 776KB | 2/4（50%） | 85.0 | `https://raw.githubusercontent.com/maoystv/6/main/000.json` |
+| aowu（`auto19`） | 自动发现 | ✅ 成功 | ✅ 22KB | — | 90.8 | `https://9763.kstore.vip/aowu.json` |
+| XYQTVBox（`auto20`） | 自动发现 | ✅ 成功 | ✅ 482KB | 1/1（100%） | 104.8 | `https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json` |
+| py（`auto21`） | 自动发现 | ✅ 成功 | — | — | 74.3 | `https://raw.githubusercontent.com/UndCover/PyramidStore/main/py.json` |
+| 111（`auto22`） | 聚合页采集 | ✅ 成功 | ✅ 1.1MB | — | 73.2 | `http://tv.nxog.top/m/111.php?ou=%E6%AC%A7%E6%AD%8C&mz=index2&xl=&jar=index2` |
+| 🚀高天流云（`auto17`） | 子线晋升 | ✅ 成功 | ✅ 2.6MB | — | 92.0 | `https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json` |
+| SVIP📚在线（`auto10`） | 子线晋升 | ✅ 成功 | ✅ 1.8MB | 3/4（75%） | 102.5 | `https://gh-proxy.com/https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.json` |
+| VIP📚在线（`auto11`） | 子线晋升 | ✅ 成功 | ✅ | 3/4（75%） | 102.5 | `https://jiekou.netlify.app/svip.json` |
+| 心魔📚在线（`auto14`） | 子线晋升 | ✅ 成功 | ✅ 1.1MB | 4/4（100%） | 110.0 | `https://gh-proxy.com/raw.githubusercontent.com/yw88075/tvbox/main/yw.json` |
+| Clun📚在线（`auto13`） | 子线晋升 | ✅ 成功 | ✅ 4.5MB | 3/4（75%） | 102.5 | `https://clun.top/box.json` |
+| 挺好📚在线（`auto15`） | 子线晋升 | ✅ 成功 | ✅ 1.3MB | — | 86.8 | `https://ztha.top/TVBox/thdjk.json` |
 <!-- STATUS_END -->
 
 ## 二、仓库结构
