@@ -23,6 +23,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     concurrency:
       group: auto-update
       cancel-in-progress: false
@@ -40,6 +41,9 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+
+      - name: Self-check (offline)
+        run: python scripts/update.py --selftest
 
       - name: Run update script
         run: python scripts/update.py

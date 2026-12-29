@@ -11,8 +11,9 @@
      或 多仓订阅（顶层含 urls 数组）；hex 加密配置（$#...#$ 魔数头）判为在线并原样透传
   5. 将每个源的最新配置保存到 output/<id>.json
   6. 生成多仓订阅文件 output/多仓订阅.json（可直接填进影视仓的"订阅"或"多仓"）
-  7. 生成聚合单仓 output/单仓聚合.json（所有源 sites/lives/parses 合并去重）
-  8. 生成 shields 徽章 output/shield.json，并把各源状态写回 README
+  7. 体检：探测每个源的 spider jar 是否可达（jar_health.json）+ L2 站点抽样通过率
+  8. 按自洽性与实测质量评分，生成 output/best.json 推荐单源（不再做大合并）
+  9. 生成 shields 徽章 output/shield.json，并把各源状态写回 README
 兼容：本脚本同时兼容 GitHub Actions 自动运行 与 本地手动运行。
 在 GitHub Actions 中，环境变量 GITHUB_REPOSITORY 会被自动注入（格式 owner/repo），
 用于拼出多仓订阅里指向本仓库 raw 文件的完整 URL。
@@ -26,6 +27,7 @@ import re
 import sys
 import time
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 
 import requests
 
@@ -71,6 +73,16 @@ CACHE_META_FILE = os.path.join(OUTPUT_DIR, ".cache-meta.json")
 TVBOX_KEYS = ("sites", "spiders", "lives", "store", "exts", "parses", "flags")
 # 多仓订阅格式：顶层为 urls 数组
 MULTI_KEYS = ("urls", "订阅")
+
+# ---------- 体检参数（借鉴 tvbox-hub：jar 可达性检查 / L2 站点抽样 / 评分） ----------
+MAX_BODY_BYTES = 8 * 1024 * 1024  # 单次响应体上限（8MB），防超大流
+JAR_CHECK_TIMEOUT = 8  # 探测 jar 超时（秒）
+JAR_PROBE_BYTES = 2048  # 只读 jar 前 2KB，不下载整个包
+JAR_MIN_BYTES = 20 * 1024  # 自洽判定：jar 体积需 > 20KB
+L2_SAMPLE_N = 4  # 每个源抽样探测的站点数（type 0/1 CMS API）
+L2_TIMEOUT = 8  # 单个站点探测超时（秒）
+JAR_HEALTH_FILE = os.path.join(OUTPUT_DIR, "jar_health.json")
+BEST_FILE = os.path.join(OUTPUT_DIR, "best.json")
 
 
 def _strip_js_comments(text: str) -> str:
@@ -216,6 +228,8 @@ def fetch_config(url: str) -> tuple:
                 allow_redirects=True,
             )
             resp.raise_for_status()
+            if len(resp.content or b"") > MAX_BODY_BYTES:
+                raise ValueError(f"响应体过大（{len(resp.content)} 字节），已跳过")
             text = resp.text or ""
             # 加密源直通：原样透传 hex 文本，不当 JSON 解析
             if is_encrypted_tvbox_config(text):
@@ -236,74 +250,266 @@ def fetch_config(url: str) -> tuple:
     raise last_err
 
 
-def _merge_list(fetched, field):
-    """合并各源中的列表字段（lives/parses/doh 等），按 name/url 去重。"""
-    seen = set()
-    out = []
-    for _sid, _name, data in fetched:
-        for item in data.get(field, []) or []:
-            if isinstance(item, dict):
-                ident = item.get("name") or item.get("url") or json.dumps(
-                    item, ensure_ascii=False, sort_keys=True
-                )
-            else:
-                ident = str(item)
-            if ident in seen:
-                continue
-            seen.add(ident)
-            out.append(item)
-    return out
+def _extract_jar_url(spider):
+    """从 spider 字段提取可下载的 jar URL；类名引用（csp_/py_/js_）或空返回 ""。
 
-
-def merge_configs(fetched):
-    """把多个单仓配置合并成一个聚合单仓：
-    - 以第一个成功源为基底（保留 spider/logo/wallpaper 等）
-    - sites 按 key 去重，重复 key 加源 id 前缀
-    - lives/parses/doh/rules/flags/exts 等列表合并去重
-    fetched: [(sid, name, data_dict), ...]
+    形如 `https://.../fan.txt;md5;xxx`、`img+https://.../a.png;md5;xxx`。
     """
-    if not fetched:
+    if not isinstance(spider, str) or not spider.strip():
+        return ""
+    u = spider.strip().split(";")[0].strip()
+    if u.startswith("img+"):
+        u = u[4:].strip()
+    if not u.startswith(("http://", "https://")):
+        return ""
+    return u
+
+
+def check_jar(spider):
+    """探测 spider jar 是否可达（只读前 2KB，不下载整包）。
+
+    返回 {"url": 可下载地址, "ok": True/False/None, "size": 字节数或 None}。
+    ok=None 表示非 URL 型 spider（类名引用/空），无需探测。
+    """
+    url = _extract_jar_url(spider)
+    if not url:
+        return {"url": None, "ok": None, "size": None}
+    target = idn_encode(url)
+    size = None
+    try:
+        with requests.get(
+            target,
+            headers={"User-Agent": USER_AGENT},
+            timeout=JAR_CHECK_TIMEOUT,
+            stream=True,
+            allow_redirects=True,
+        ) as resp:
+            ok = resp.status_code < 400
+            size_hdr = resp.headers.get("Content-Length")
+            if size_hdr and size_hdr.isdigit():
+                size = int(size_hdr)
+            got = 0
+            if ok:
+                for chunk in resp.iter_content(1024):
+                    got += len(chunk)
+                    if got >= JAR_PROBE_BYTES:
+                        break
+                ok = got > 0
+            if size is None and got:
+                size = None  # 无 Content-Length，体积未知（按可达处理）
+            print(f"    [JAR] {'OK ' if ok else 'ERR'} {url[:90]}" + (f" ({size} B)" if size else ""))
+            return {"url": url, "ok": ok, "size": size}
+    except Exception as e:  # noqa: BLE001
+        print(f"    [JAR] ERR {url[:90]} -> {e}")
+        return {"url": url, "ok": False, "size": None}
+
+
+def _site_probe_url(api: str) -> str:
+    """拼出 CMS API 探测地址（优先使用已有 ac 参数，否则补 ac=videolist）。"""
+    base = api.strip()
+    if "ac=" in base:
+        return base
+    sep = "&" if "?" in base else "?"
+    return f"{base}{sep}ac=videolist"
+
+
+def _probe_site_api(api: str):
+    """探测单个 CMS 站点 API 是否可用，返回 (ok, 耗时毫秒)。"""
+    target = idn_encode(_site_probe_url(api))
+    t0 = time.time()
+    try:
+        resp = requests.get(
+            target,
+            headers={"User-Agent": USER_AGENT, "Accept": "*/*"},
+            timeout=L2_TIMEOUT,
+            allow_redirects=True,
+        )
+        ms = int((time.time() - t0) * 1000)
+        if resp.status_code >= 400:
+            return False, ms
+        text = (resp.text or "").strip()
+        if not text:
+            return False, ms
+        if text[0] in "{[":
+            try:
+                obj = json.loads(text)
+            except Exception:  # noqa: BLE001
+                return False, ms
+            if isinstance(obj, dict) and ("list" in obj or "class" in obj):
+                return True, ms
+            return False, ms
+        low = text.lower()
+        if any(tok in low for tok in ("<rss", "<list", "<video", "<xml", "<!doctype")):
+            return True, ms
+        return False, ms
+    except Exception:  # noqa: BLE001
+        return False, int((time.time() - t0) * 1000)
+
+
+def _is_local_api(api: str) -> bool:
+    """判断 API 是否指向本机/内网地址（配置作者写的本地代理，服务端访问不到，跳过抽样）。"""
+    try:
+        host = (urllib.parse.urlsplit(api).hostname or "").lower()
+    except Exception:  # noqa: BLE001
+        return True
+    if not host:
+        return True
+    return host in ("localhost", "0.0.0.0", "::1") or host.startswith("127.") or host.endswith(".local")
+
+
+def sample_sites(data, max_samples=L2_SAMPLE_N):
+    """L2 站点抽样：挑 type 0/1（CMS API）站点并发探测，算出通过率。
+
+    只对 CMS 类站点有效；type:3 爬虫站点需要客户端加载 jar 才能验，不在抽样范围。
+    返回 {"sampled": n, "passed": k, "pass_rate": 0~1 或 None, "avg_ms": ...}；
+    没有可抽样站点时 sampled=0、pass_rate=None。
+    """
+    if not isinstance(data, dict):
         return None
-    _base_sid, base_name, base = fetched[0]
-    merged = {}
-    skip = {"sites", "lives", "parses", "doh", "rules", "flags", "exts", "ads"}
-    for k, v in base.items():
-        if k not in skip:
-            merged[k] = v
-    merged["warningText"] = (
-        f"本配置由 {len(fetched)} 个公开源自动聚合（含{base_name}等），仅供学习交流，请勿商用"
+    candidates = []
+    for s in data.get("sites", []) or []:
+        if not isinstance(s, dict):
+            continue
+        if s.get("type") not in (0, 1):
+            continue
+        api = s.get("api")
+        if not isinstance(api, str) or not api.startswith(("http://", "https://")):
+            continue
+        if _is_local_api(api):
+            continue
+        candidates.append(s)
+    if not candidates:
+        return {"sampled": 0, "passed": 0, "pass_rate": None, "avg_ms": None}
+    # 优先可搜索站点（更能代表真实使用体验）
+    candidates.sort(key=lambda s: 0 if s.get("searchable") == 1 else 1)
+    picks = candidates[:max_samples]
+    with ThreadPoolExecutor(max_workers=len(picks)) as ex:
+        results = list(ex.map(lambda s: _probe_site_api(s.get("api")), picks))
+    passed = sum(1 for ok, _ in results if ok)
+    times = [ms for ok, ms in results if ok]
+    return {
+        "sampled": len(picks),
+        "passed": passed,
+        "pass_rate": round(passed / len(picks), 3),
+        "avg_ms": round(sum(times) / len(times)) if times else None,
+    }
+
+
+def is_self_contained(data, jar) -> bool:
+    """自洽单仓判定（借鉴 tvbox-hub）：一个配置+一个 jar 由同一作者配套。
+
+    条件：1) 有全局 spider；2) jar 实测可达且体积 >20KB（体积未知时按可达计）；
+    3) ≥90% 的 type:3 站点不带自己的 jar（全靠全局 spider）。
+    """
+    if not isinstance(data, dict):
+        return False
+    spider = data.get("spider")
+    if not isinstance(spider, str) or not spider.strip():
+        return False
+    if not isinstance(jar, dict) or jar.get("ok") is not True:
+        return False
+    size = jar.get("size")
+    if isinstance(size, int) and size < JAR_MIN_BYTES:
+        return False
+    sites = [s for s in data.get("sites", []) or [] if isinstance(s, dict)]
+    t3 = [s for s in sites if s.get("type") == 3]
+    if not t3:
+        return True
+    no_own_jar = sum(1 for s in t3 if not s.get("jar"))
+    return (no_own_jar / len(t3)) >= 0.9
+
+
+def score_source(entry, data):
+    """综合评分（0~110）：40 基础 + L2 通过率×30（未抽样给中性 12）
+    + 速度≤20 + 站点数≤10 + 自洽加分 10。非成功源返回 None。"""
+    if not isinstance(entry, dict) or not entry.get("ok"):
+        return None
+    score = 40.0
+    l2 = entry.get("l2") or {}
+    pr = l2.get("pass_rate") if isinstance(l2, dict) else None
+    score += 30.0 * pr if isinstance(pr, (int, float)) else 12.0
+    ms = entry.get("fetch_ms")
+    if isinstance(ms, (int, float)) and ms > 0:
+        score += min(20.0, 20.0 * 1200 / max(ms, 200))
+    sites = data.get("sites") if isinstance(data, dict) else None
+    n_sites = len(sites) if isinstance(sites, list) else 0
+    score += min(10.0, n_sites / 10.0)
+    sc = is_self_contained(data, entry.get("jar") or {})
+    entry["self_contained"] = sc
+    if sc:
+        score += 10.0
+    return round(score, 1)
+
+
+def _fill_health(entry, data, jar_health, l2_enabled):
+    """为单个源填充 jar 可达性、L2 抽样结果，并登记到 jar_health 汇总。"""
+    jar = check_jar(data.get("spider") if isinstance(data, dict) else "")
+    entry["jar"] = jar
+    if jar.get("url"):
+        jar_health[jar["url"]] = bool(jar.get("ok"))
+    entry["l2"] = sample_sites(data) if l2_enabled else None
+
+
+def run_selftest():
+    """离线自检（不联网）：验证解析与评分辅助函数，CI 在正式更新前运行。"""
+    d = absolutize_spider(
+        {"spider": "./jar/fan.txt;md5;abc"}, "https://cdn.example.com/master/fty.json"
     )
-
-    seen_keys = set()
-    sites = []
-    for sid, _name, data in fetched:
-        for s in data.get("sites", []) or []:
-            if not isinstance(s, dict):
-                continue
-            key = s.get("key")
-            if key is None:
-                key = json.dumps(s, ensure_ascii=False, sort_keys=True)
-            new_key = key
-            if key in seen_keys:
-                new_key = f"{sid}_{key}"
-            if new_key in seen_keys:
-                continue
-            seen_keys.add(new_key)
-            if new_key != key:
-                s = dict(s)
-                s["key"] = new_key
-            sites.append(s)
-    merged["sites"] = sites
-
-    for field in ("lives", "parses", "doh", "rules", "flags", "exts"):
-        merged[field] = _merge_list(fetched, field)
-
-    return merged
+    assert d["spider"] == "https://cdn.example.com/master/jar/fan.txt;md5;abc", d["spider"]
+    assert absolutize_spider({"spider": "https://a.com/x.jar;md5;1"}, "https://b.com/c.json")[
+        "spider"
+    ] == "https://a.com/x.jar;md5;1"
+    assert parse_json_lenient('// 注释\n{"sites": []}') == {"sites": []}
+    hexs = b"$#lnezm72swa9qa#$".hex() + "00" * 40
+    assert is_encrypted_tvbox_config(hexs) is True
+    assert is_encrypted_tvbox_config('{"sites":[]}') is False
+    assert _extract_jar_url("https://a.com/j.jar;md5;xx") == "https://a.com/j.jar"
+    assert _extract_jar_url("img+https://a.com/j.png;md5;xx") == "https://a.com/j.png"
+    assert _extract_jar_url("csp_SomeSpider") == ""
+    assert _extract_jar_url("./jar/a.jar") == ""
+    assert _is_local_api("http://127.0.0.1:10079/p/0/proxy/https://x.com/api") is True
+    assert _is_local_api("https://suoniapi.com/api.php/provide/vod/") is False
+    cfg = {"spider": "https://a.com/j.jar",
+           "sites": [{"key": f"s{i}", "type": 3} for i in range(9)]
+                    + [{"key": "s9", "type": 3, "jar": "x"}]}
+    assert is_self_contained(cfg, {"ok": True, "size": 30000}) is True
+    assert is_self_contained(
+        {"spider": "https://a.com/j.jar", "sites": [{"key": "a", "type": 3, "jar": "x"}]},
+        {"ok": True, "size": 30000},
+    ) is False
+    assert is_self_contained(cfg, {"ok": False}) is False
+    e = {"ok": True, "l2": {"sampled": 4, "passed": 3, "pass_rate": 0.75},
+         "fetch_ms": 800, "jar": {"ok": True, "size": 50000}}
+    sc = score_source(e, cfg)
+    assert isinstance(sc, float) and 40 <= sc <= 110, sc
+    assert e.get("self_contained") is True
+    print("[SELFTEST] 全部通过")
 
 
 README_PATH = os.path.join(ROOT, "README.md")
 STATUS_START = "<!-- STATUS_START -->"
 STATUS_END = "<!-- STATUS_END -->"
+
+
+def _fmt_jar(jar):
+    """README 里 jar 列的展示文本。"""
+    if not isinstance(jar, dict) or jar.get("ok") is None:
+        return "—"
+    if jar.get("ok"):
+        size = jar.get("size")
+        if isinstance(size, int) and size > 0:
+            kb = size / 1024
+            return f"✅ {kb / 1024:.1f}MB" if kb >= 1024 else f"✅ {kb:.0f}KB"
+        return "✅"
+    return "❌ 不可达"
+
+
+def _fmt_l2(l2):
+    """README 里 L2 站点抽样列的展示文本。"""
+    if not isinstance(l2, dict) or not l2.get("sampled"):
+        return "—"
+    rate = l2.get("pass_rate") or 0
+    return f"{l2.get('passed', 0)}/{l2['sampled']}（{rate:.0%}）"
 
 
 def update_readme(status, ok_count, total):
@@ -318,23 +524,35 @@ def update_readme(status, ok_count, total):
     lines = []
     lines.append(f"> 🔄 最近更新：{status['updated_at']}（北京时间） · 成功 **{ok_count}/{total}** 个源")
     lines.append("")
-    lines.append("| 配置源 | 状态 | 使用地址 |")
-    lines.append("| --- | --- | --- |")
+    lines.append("| 配置源 | 状态 | spider jar | 站点抽样 | 评分 | 使用地址 |")
+    lines.append("| --- | --- | --- | --- | --- | --- |")
     for s in status["sources"]:
+        jar_txt = _fmt_jar(s.get("jar"))
+        l2_txt = _fmt_l2(s.get("l2"))
+        score = s.get("score")
+        score_txt = f"{score:.1f}" if isinstance(score, (int, float)) else "—"
         if s.get("cache_expired"):
-            lines.append(f"| {s['name']} | ⏰ 缓存过期 | 源可能已停服，缓存超过 {CACHE_TTL_DAYS} 天，已停止使用 |")
+            state_cell = "⏰ 缓存过期"
+            addr_cell = f"源可能已停服，缓存超过 {CACHE_TTL_DAYS} 天，已停止使用"
         elif s.get("encrypted"):
             suffix = "（缓存）" if s.get("cached") else ""
-            lines.append(f"| {s['name']} | 🔒 加密直通{suffix} | `{s['used_url']}` · TVBox 端解密 |")
+            state_cell = f"🔒 加密直通{suffix}"
+            addr_cell = f"`{s['used_url']}` · TVBox 端解密"
         elif s.get("cached"):
-            lines.append(f"| {s['name']} | 📦 缓存 | 上次成功配置（本次更新未抓到，沿用缓存） |")
+            state_cell = "📦 缓存"
+            addr_cell = "上次成功配置（本次更新未抓到，沿用缓存）"
         elif s["ok"]:
-            lines.append(f"| {s['name']} | ✅ 成功 | `{s['used_url']}` |")
+            state_cell = "✅ 成功"
+            addr_cell = f"`{s['used_url']}`"
         else:
+            state_cell = "❌ 失败"
             err = (s.get("error") or "").replace("|", "/")
             if len(err) > 60:
                 err = err[:57] + "..."
-            lines.append(f"| {s['name']} | ❌ 失败 | {err} |")
+            addr_cell = err
+        lines.append(
+            f"| {s['name']} | {state_cell} | {jar_txt} | {l2_txt} | {score_txt} | {addr_cell} |"
+        )
     block = "\n".join(lines)
 
     prefix = readme.split(STATUS_START, 1)[0]
@@ -573,6 +791,11 @@ def sync_worker_sources(cfg):
 
 
 def main() -> int:
+    # 离线自检模式：CI 在正式更新前先跑一次，验证辅助函数没被改坏
+    if "--selftest" in sys.argv:
+        run_selftest()
+        return 0
+
     with open(CONFIG_FILE, "r", encoding="utf-8") as f:
         cfg = json.load(f)
 
@@ -595,12 +818,15 @@ def main() -> int:
 
     status = {"updated_at": now_str, "repo": repo, "sources": []}
     subscriptions = []
-    fetched = []  # [(sid, name, data_dict), ...] 用于聚合单仓
+    jar_health = {}  # jar_url -> bool
+    scored = []  # [(score, sid, name, entry)]
 
     # 缓存时间戳：用于判断旧缓存是否已超过 TTL（跨运行持久化）
     cache_meta = load_cache_meta()
     today = datetime.datetime.now(tz).date()
     today_str = today.strftime("%Y-%m-%d")
+    # L2 站点抽样开关：环境变量 L2_SAMPLE=0/false/none 可关闭（省时间）
+    l2_enabled = os.environ.get("L2_SAMPLE", "1").strip().lower() not in ("0", "false", "none", "")
 
     ok_count = 0
     for src in cfg.get("sources", []):
@@ -613,10 +839,12 @@ def main() -> int:
 
         for url in urls:
             try:
+                t0 = time.time()
                 data, encrypted = fetch_config(url)
+                fetch_ms = int((time.time() - t0) * 1000)
                 out_path = os.path.join(OUTPUT_DIR, f"{sid}.json")
                 if encrypted:
-                    # 加密源：原样写回 hex 文本（TVBox 端解密），不参与单仓聚合
+                    # 加密源：原样写回 hex 文本（TVBox 端解密），无法解析做体检
                     with open(out_path, "w", encoding="utf-8") as f:
                         f.write(data.strip())
                     entry["encrypted"] = True
@@ -624,10 +852,13 @@ def main() -> int:
                     data = absolutize_spider(data, url)
                     with open(out_path, "w", encoding="utf-8") as f:
                         json.dump(data, f, ensure_ascii=False, indent=2)
-                    fetched.append((sid, name, data))
+                    _fill_health(entry, data, jar_health, l2_enabled)
+                    entry["fetch_ms"] = fetch_ms
                 entry["ok"] = True
                 entry["used_url"] = url
                 entry["error"] = None
+                if not encrypted:
+                    entry["score"] = score_source(entry, data)
                 subscriptions.append(
                     {"name": name, "url": f"{raw_base}/{sid}.json"}
                 )
@@ -659,7 +890,7 @@ def main() -> int:
                     with open(cache_path, "r", encoding="utf-8") as f:
                         cached_text = f.read().strip()
                     if is_encrypted_tvbox_config(cached_text):
-                        # 加密源缓存：hex 文本，直接沿用，不参与聚合
+                        # 加密源缓存：hex 文本，直接沿用，无法解析做体检
                         subscriptions.append(
                             {"name": name, "url": f"{raw_base}/{sid}.json"}
                         )
@@ -676,10 +907,11 @@ def main() -> int:
                             subscriptions.append(
                                 {"name": name, "url": f"{raw_base}/{sid}.json"}
                             )
-                            fetched.append((sid, name, cached))
                             entry["ok"] = True
                             entry["cached"] = True
                             entry["used_url"] = "(缓存)"
+                            _fill_health(entry, cached, jar_health, l2_enabled)
+                            entry["score"] = score_source(entry, cached)
                             ok_count += 1
                             saved = True
                             print(f"[CACHE] {name}  使用上次缓存配置（{age} 天前）")
@@ -693,6 +925,8 @@ def main() -> int:
                 else:
                     entry["error"] = entry["error"] or "所有地址均失败"
                 print(f"[FAIL] {name}  全部地址失败（缓存不可用）")
+        if isinstance(entry.get("score"), (int, float)):
+            scored.append((entry["score"], sid, name, entry))
         status["sources"].append(entry)
 
         # 源之间稍作间隔，避免集中请求被限流
@@ -703,13 +937,57 @@ def main() -> int:
     with open(sub_path, "w", encoding="utf-8") as f:
         json.dump({"urls": subscriptions}, f, ensure_ascii=False, indent=2)
 
-    # 生成聚合单仓文件（把所有成功源的 sites/lives/parses 合并成一个单仓）
-    merged = merge_configs(fetched)
-    merged_path = os.path.join(OUTPUT_DIR, "单仓聚合.json")
-    if merged is not None:
-        with open(merged_path, "w", encoding="utf-8") as f:
-            json.dump(merged, f, ensure_ascii=False, indent=2)
-        print(f"聚合单仓：{merged_path}（共 {len(merged.get('sites', []))} 个站点）")
+    # 清理已下线的"聚合单仓"产物：大合并实测播放体验差（per-site jar 客户端支持不一、
+    # 不同源的爬虫站混用同一全局 spider），改为推荐单源 + 多仓订阅
+    legacy_merged = os.path.join(OUTPUT_DIR, "单仓聚合.json")
+    if os.path.exists(legacy_merged):
+        try:
+            os.remove(legacy_merged)
+            print("[CLEANUP] 已移除旧的大合并产物 单仓聚合.json")
+        except OSError as e:
+            print(f"[CLEANUP] 移除 单仓聚合.json 失败：{e}")
+
+    # 生成 jar 健康检查报告（只记录可达性与体积，不存内容）
+    jar_ok = sum(1 for v in jar_health.values() if v)
+    jar_report = {
+        "updated_at": now_str,
+        "summary": {"total": len(jar_health), "ok": jar_ok, "dead": len(jar_health) - jar_ok},
+        "jars": dict(sorted(jar_health.items())),
+    }
+    with open(JAR_HEALTH_FILE, "w", encoding="utf-8") as f:
+        json.dump(jar_report, f, ensure_ascii=False, indent=2)
+
+    # 生成推荐单源 best.json：优先自洽单仓（一个配置+一个jar配套），其次总分最高
+    scored.sort(key=lambda x: x[0], reverse=True)
+    best = {
+        "_说明": "按自洽性与实测质量自动推荐的单仓源，把 url 填进 TVBox/FongMi 配置地址即可；候选见 candidates",
+        "updated_at": now_str,
+        "repo": repo,
+    }
+    if scored:
+        self_list = [x for x in scored if x[3].get("self_contained")]
+        sc, b_sid, b_name, b_entry = self_list[0] if self_list else scored[0]
+        best.update({
+            "id": b_sid,
+            "name": b_name,
+            "url": f"{raw_base}/{b_sid}.json",
+            "score": sc,
+            "self_contained": bool(b_entry.get("self_contained")),
+            "jar": b_entry.get("jar"),
+            "l2": b_entry.get("l2"),
+            "candidates": [
+                {
+                    "id": s2,
+                    "name": n2,
+                    "score": c2,
+                    "self_contained": bool(e2.get("self_contained")),
+                    "url": f"{raw_base}/{s2}.json",
+                }
+                for c2, s2, n2, e2 in scored[:5]
+            ],
+        })
+    with open(BEST_FILE, "w", encoding="utf-8") as f:
+        json.dump(best, f, ensure_ascii=False, indent=2)
 
     # 生成更新状态文件（时间取全部抓取完成之后）
     status["updated_at"] = datetime.datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S")
@@ -726,6 +1004,9 @@ def main() -> int:
 
     print("\n" + "=" * 50)
     print(f"本次更新：{ok_count}/{total} 个源成功")
+    print(f"Jar 健康：{jar_ok}/{len(jar_health)} 可达")
+    if scored:
+        print(f"推荐单源：{best.get('id')} {best.get('name')}（评分 {best.get('score')}）")
     print(f"多仓订阅：{sub_path}")
     if ok_count == 0:
         print("没有任何源更新成功，返回非 0 退出码。")

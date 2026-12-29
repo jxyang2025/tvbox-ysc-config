@@ -50,12 +50,13 @@
 tvbox-ysc-config/
 ├── .github/workflows/update.yml   # GitHub Actions 自动更新工作流
 ├── config/sources.json            # 配置源列表（主地址 + 备用地址），可自行增删改
-├── scripts/update.py              # 核心更新脚本（下载→校验→合并→落盘→更新状态）
+├── scripts/update.py              # 核心更新脚本（下载→校验→体检→评分→落盘→更新状态）
 ├── output/                        # 更新产物（由脚本自动生成并提交）
 │   ├── 多仓订阅.json               # 多仓聚合订阅（推荐，App 内可切换各源）
-│   ├── 单仓聚合.json               # 单仓聚合（所有源 sites 合并成一个，开箱即用）
+│   ├── best.json                  # 推荐单源（自洽性 + 评分最高的一个，含候选列表）
+│   ├── jar_health.json            # 各源 spider jar 可达性检查报告
 │   ├── shield.json                # shields.io 状态徽章数据
-│   ├── status.json                # 各源更新状态（机器可读）
+│   ├── status.json                # 各源更新状态（含 jar / 抽样 / 评分，机器可读）
 │   ├── feimao.json / fantaiying.json / ...  # 各源独立配置
 │   └── ...
 ├── requirements.txt
@@ -69,13 +70,12 @@ tvbox-ysc-config/
 | 类型 | 地址 | 说明 |
 | --- | --- | --- |
 | **多仓订阅（推荐）** | `https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/多仓订阅.json` | App 内可在各源之间切换 |
-| **单仓聚合** | `https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/单仓聚合.json` | 所有源站点合并成一个，无需切换 |
+| **推荐单源** | `https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/best.json` | 打开看 `url` 字段：按自洽性与实测评分自动挑出的单仓源 |
 | 单仓 · 肥猫 | `https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/feimao.json` | 单独使用某一个源 |
 | 单仓 · 饭太硬 | `https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/fantaiying.json` | |
 | 单仓 · 王二小 | `https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/wangerxiao.json` | |
 | 单仓 · 老刘备 | `https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/laoliubei.json` | |
 | 单仓 · 小马 | `https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/xiaoma.json` | |
-| 单仓 · 讴歌 | `https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/ouge.json` | |
 | 单仓 · 4K小盒子 | `https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/4k.json` | |
 | 单仓 · 小盒子单仓 | `https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/xiaohezi.json` | |
 | 单仓 · 拾光多仓 | `https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/shiguang.json` | |
@@ -124,12 +124,15 @@ REPO=jxyang2025/tvbox-ysc-config python scripts/update.py
 
 - **Worker 订阅自动同步**：以 Worker 清单为准管理 `wxNN` 源——新增缺失、删除已消失，其他源不动；过滤自引用地址防循环；Worker 不可用或清单异常时跳过删除，不影响抓取；源数量上限 60。
 - **中文域名自动转 punycode**：`饭太硬.com` → `xn--sss604efuw.com`，避免 DNS 解析失败。
-- **hex 加密源直通**：纯 hex 且解码后带 `$#...#$` 魔数头的配置（如肥猫、南风）不再被误判为"非 TVBox 配置"；判为在线后原样透传 hex 文本到 `output/<id>.json`，由 TVBox 端解密，且不参与单仓聚合。状态表显示 `🔒 加密直通`。
+- **hex 加密源直通**：纯 hex 且解码后带 `$#...#$` 魔数头的配置（如肥猫、南风）不再被误判为"非 TVBox 配置"；判为在线后原样透传 hex 文本到 `output/<id>.json`，由 TVBox 端解密，且不参与站点抽样/评分。状态表显示 `🔒 加密直通`。
 - **多地址回退**：每个源按顺序尝试主/备用地址，单个地址失败不影响其他源。
 - **智能重试**：仅对超时、连接错误、空响应等瞬态问题退避重试；4xx/5xx 等确定性失败直接跳过。
 - **兼容多仓订阅**：既支持单仓（含 sites 字段），也支持多仓订阅（顶层 urls 数组）格式。
 - **反爬兼容**：使用简洁 UA（部分接口对完整浏览器 UA 下发挑战页），自动剔除 JSON 内嵌的 `//` 注释，兼容未转义控制字符。
-- **聚合单仓**：把所有成功源的 `sites` 按 key 去重合并（重复 key 自动加源前缀），`lives/parses` 等列表合并去重。
+- **spider jar 可达性检查**：每个源解析出 `spider` 的可下载地址（去 `;md5;` 后缀、支持 `img+` 前缀），只读前 2KB 探测是否可达，结果写入 `output/jar_health.json` 并在状态表标出 `✅/❌`。解决"配置能下但 jar 404 导致首页空白"的隐蔽故障。
+- **L2 站点抽样**：对每个单仓源挑最多 4 个 type 0/1（CMS API）站点并发探测 `ac=videolist`，算出抽样通过率与平均耗时，写进 `status.json`；`L2_SAMPLE=0` 可关闭省时间。
+- **评分与推荐单源**：`40 基础 + L2 通过率×30（未抽样给中性 12）+ 速度≤20 + 站点数≤10 + 自洽加分 10`，按分排序生成 `output/best.json`（优先选"自洽单仓"：有全局 spider、≥90% 的 type:3 站点不带自有 jar、jar 可达且 >20KB），并附前 5 候选。
+- **不再做大合并**：已下线 `单仓聚合.json`。实测大合并把不同源的爬虫站混用同一个全局 spider（1600+ 站点里 90% 的 type:3 站点没有自己的 jar），且 per-site `jar` 并非所有客户端都支持，播放体验远差于单一自洽源；改为「多仓订阅 + 推荐单源」。
 - **状态可视化**：每次更新自动刷新 README 状态表与 shields.io 徽章。
 - **部分成功可用**：只要有一个源成功就产出可用订阅，失败源记录在 `status.json` 与 README 状态表。
 - **缓存 TTL**：源全部地址失败时允许沿用上次缓存，但缓存超过 **7 天**（或无成功时间戳）即判定失效、不再顶替，避免源停服后永远显示"缓存成功"的僵尸源。最后成功日期保存在 `output/.cache-meta.json` 并随仓库提交（GitHub Actions 每次全新 checkout，不能用文件 mtime 判断年龄）。设环境变量 `CACHE_TTL_DAYS=0` 可关闭此机制、退回缓存永久有效。
