@@ -12,36 +12,36 @@
 ## 一、源可用性状态
 
 <!-- STATUS_START -->
-> 🔄 最近更新：2026-12-29 07:43:52（北京时间） · 成功 **26/26** 个源
+> 🔄 最近更新：2026-12-29 11:59:05（北京时间） · 成功 **26/26** 个源
 
-| 配置源 | 状态 | 使用地址 |
-| --- | --- | --- |
-| 肥猫 | ✅ 成功 | `http://肥猫.net/tv` |
-| 王二小 | ✅ 成功 | `https://d.kstore.dev/download/9280/wex.json` |
-| 老刘备 | ✅ 成功 | `https://raw.liucn.cc/box/m.json` |
-| 小马 | ✅ 成功 | `https://szyyds.cn/tv/x.json` |
-| 4K小盒子 | ✅ 成功 | `http://xhztv.top/4k.json` |
-| 小盒子单仓 | ✅ 成功 | `http://xhztv.top/xhz` |
-| 拾光多仓 | ✅ 成功 | `http://xmbjm.fh4u.org/dc.txt` |
-| 挺好分享多仓 | ✅ 成功 | `http://ztha.top/TVBox/GYCK.json` |
-| 🌟 饭太硬 | ✅ 成功 | `https://cdn.521986.xyz/gh/qist/tvbox/master/fty.json` |
-| 自用 | ✅ 成功 | `https://cdn.521986.xyz/gh/qist/tvbox/master/jsm.json` |
-| 潇洒 | ✅ 成功 | `https://cdn.521986.xyz/gh/qist/tvbox/master/xiaosa/api.json` |
-| 真心 | ✅ 成功 | `https://www.252035.xyz/z/FongMi.json` |
-| PG | ✅ 成功 | `https://www.252035.xyz/p/jsm.json` |
-| 宝盒 | ✅ 成功 | `https://gh-proxy.com/https://raw.githubusercontent.com/guot55/yg/main/pg/bh.json` |
-| 盒子迷 | ✅ 成功 | `https://盒子迷.top/禁止贩卖` |
-| ppinx | ✅ 成功 | `https://cdn.521986.xyz/gh/jxyang2025/tvbox-deps/main/ppinx.json` |
-| 荐片 | ✅ 成功 | `https://tv.203511.xyz/0821.json` |
-| 俊于 | ✅ 成功 | `http://home.jundie.top:81/top98.json` |
-| 心魔 | ✅ 成功 | `https://cdn.521986.xyz/yw88075/tvbox/main/yw.json` |
-| 菜妮丝 | ✅ 成功 | `https://0.wudaozhe.net/tvbox/菜妮丝.json` |
-| 大肥猫 | ✅ 成功 | `https://0.wudaozhe.net/tvbox/%E8%82%A5%E7%8C%AB.json` |
-| 健康家用 | ✅ 成功 | `https://gitlab.com/noimank/tvbox/-/raw/main/tvbox1.json` |
-| 嗷呜 | ✅ 成功 | `https://0.wudaozhe.net/tvbox/嗷呜.json` |
-| 💨 南风 | 🔒 加密直通 | `https://cdn.521986.xyz/gh/yoursmile66/TVBox/main/XC.json` · TVBox 端解密 |
-| 🐱 肥猫 | ✅ 成功 | `https://cdn.521986.xyz/gh/jxyang2025/tvbox-ysc-config/main/output/feimao.json` |
-| 独家 | ✅ 成功 | `https://jxyang2025.github.io/oktv/oktv-subscription.json` |
+| 配置源 | 状态 | spider jar | 站点抽样 | 评分 | 使用地址 |
+| --- | --- | --- | --- | --- | --- |
+| 肥猫 | ✅ 成功 | ✅ 618KB | — | 86.3 | `http://肥猫.net/tv` |
+| 王二小 | ✅ 成功 | ✅ 1.1MB | — | 91.9 | `https://d.kstore.dev/download/9280/wex.json` |
+| 老刘备 | ✅ 成功 | ✅ 670KB | 3/4（75%） | 92.5 | `https://raw.liucn.cc/box/m.json` |
+| 小马 | ✅ 成功 | ✅ | 4/4（100%） | 106.2 | `https://szyyds.cn/tv/x.json` |
+| 4K小盒子 | ✅ 成功 | ❌ 不可达 | 3/4（75%） | 87.8 | `http://xhztv.top/4k.json` |
+| 小盒子单仓 | ✅ 成功 | ✅ 1.9MB | — | 82.0 | `http://xhztv.top/xhz` |
+| 拾光多仓 | ✅ 成功 | — | — | 72.0 | `http://xmbjm.fh4u.org/dc.txt` |
+| 挺好分享多仓 | ✅ 成功 | — | — | 69.0 | `http://ztha.top/TVBox/GYCK.json` |
+| 🌟 饭太硬 | ✅ 成功 | ✅ 1.3MB | — | 86.9 | `https://cdn.521986.xyz/gh/qist/tvbox/master/fty.json` |
+| 自用 | ✅ 成功 | ✅ 1.7MB | 4/4（100%） | 110.0 | `https://cdn.521986.xyz/gh/qist/tvbox/master/jsm.json` |
+| 潇洒 | ✅ 成功 | ✅ 1.7MB | — | 92.0 | `https://cdn.521986.xyz/gh/qist/tvbox/master/xiaosa/api.json` |
+| 真心 | ✅ 成功 | ✅ 1.9MB | 3/4（75%） | 96.8 | `https://www.252035.xyz/z/FongMi.json` |
+| PG | ✅ 成功 | ✅ 4.2MB | 1/1（100%） | 107.4 | `https://www.252035.xyz/p/jsm.json` |
+| 宝盒 | ✅ 成功 | ✅ 855KB | — | 79.7 | `https://gh-proxy.com/https://raw.githubusercontent.com/guot55/yg/main/pg/bh.json` |
+| 盒子迷 | ✅ 成功 | ✅ 2.3MB | — | 84.9 | `https://盒子迷.top/禁止贩卖` |
+| ppinx | ✅ 成功 | — | — | 72.0 | `https://cdn.521986.xyz/gh/jxyang2025/tvbox-deps/main/ppinx.json` |
+| 荐片 | ✅ 成功 | ✅ 1.3MB | 4/4（100%） | 103.6 | `https://tv.203511.xyz/0821.json` |
+| 俊于 | ✅ 成功 | ❌ 不可达 | — | 74.4 | `http://home.jundie.top:81/top98.json` |
+| 心魔 | ✅ 成功 | ✅ 1.1MB | 4/4（100%） | 110.0 | `https://cdn.521986.xyz/yw88075/tvbox/main/yw.json` |
+| 菜妮丝 | ✅ 成功 | ✅ 1.2MB | 1/1（100%） | 103.7 | `https://0.wudaozhe.net/tvbox/菜妮丝.json` |
+| 大肥猫 | ✅ 成功 | ✅ 618KB | — | 86.3 | `https://0.wudaozhe.net/tvbox/%E8%82%A5%E7%8C%AB.json` |
+| 健康家用 | ✅ 成功 | ✅ 670KB | — | 88.4 | `https://gitlab.com/noimank/tvbox/-/raw/main/tvbox1.json` |
+| 嗷呜 | ✅ 成功 | ✅ 22KB | — | 90.8 | `https://0.wudaozhe.net/tvbox/嗷呜.json` |
+| 💨 南风 | 🔒 加密直通 | — | — | — | `https://cdn.521986.xyz/gh/yoursmile66/TVBox/main/XC.json` · TVBox 端解密 |
+| 🐱 肥猫 | ✅ 成功 | ✅ 618KB | — | 86.3 | `https://cdn.521986.xyz/gh/jxyang2025/tvbox-ysc-config/main/output/feimao.json` |
+| 独家 | ✅ 成功 | — | — | 72.9 | `https://jxyang2025.github.io/oktv/oktv-subscription.json` |
 <!-- STATUS_END -->
 
 ## 二、仓库结构

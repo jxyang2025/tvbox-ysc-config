@@ -3,7 +3,7 @@
   "sites": [
     {
       "key": "juchangtv",
-      "name": "剧场tv",
+      "name": "剧场",
       "type": 3,
       "api": "https://jxyang2025.github.io/oktv/juchangtv-spider.js",
       "searchable": 1,
@@ -16,7 +16,7 @@
     },
     {
       "key": "ppnix",
-      "name": "PPnix",
+      "name": "PP",
       "type": 3,
       "api": "https://jxyang2025.github.io/oktv/ppnix-spider.js",
       "searchable": 1,
@@ -29,7 +29,7 @@
     },
     {
       "key": "addtv",
-      "name": "TV剧场之家",
+      "name": "之家",
       "type": 3,
       "api": "https://jxyang2025.github.io/oktv/addtv-spider.js",
       "searchable": 1,
@@ -42,7 +42,7 @@
     },
     {
       "key": "mtyy9",
-      "name": "麦田影院",
+      "name": "麦田",
       "type": 3,
       "api": "https://jxyang2025.github.io/oktv/mtyy9-spider.js",
       "searchable": 0,
@@ -58,6 +58,58 @@
       "name": "追影",
       "type": 3,
       "api": "https://jxyang2025.github.io/oktv/zhuiying-spider.js",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "timeout": 30,
+      "header": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+      }
+    },
+    {
+      "key": "iqiyizy",
+      "name": "奇艺",
+      "type": 3,
+      "api": "https://jxyang2025.github.io/oktv/iqiyizy-spider.js",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "timeout": 30,
+      "header": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+      }
+    },
+    {
+      "key": "jinying",
+      "name": "金鹰",
+      "type": 3,
+      "api": "https://jxyang2025.github.io/oktv/jinying-spider.js",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "timeout": 30,
+      "header": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+      }
+    },
+    {
+      "key": "shenma",
+      "name": "神马",
+      "type": 3,
+      "api": "https://jxyang2025.github.io/oktv/shenma-spider.js",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "timeout": 30,
+      "header": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+      }
+    },
+    {
+      "key": "liangzi",
+      "name": "量子",
+      "type": 3,
+      "api": "https://jxyang2025.github.io/oktv/liangzi-spider.js",
       "searchable": 1,
       "changeable": 1,
       "quickSearch": 1,

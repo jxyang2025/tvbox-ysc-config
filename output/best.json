@@ -1,0 +1,58 @@
+{
+  "_说明": "按自洽性与实测质量自动推荐的单仓源，把 url 填进 TVBox/FongMi 配置地址即可；候选见 candidates",
+  "updated_at": "2026-12-29 11:57:40",
+  "repo": "jxyang2025/tvbox-ysc-config",
+  "id": "wx02",
+  "name": "自用",
+  "url": "https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/wx02.json",
+  "score": 110.0,
+  "self_contained": true,
+  "jar": {
+    "url": "https://cdn.521986.xyz/gh/qist/tvbox/master/jar/spider.jar",
+    "ok": true,
+    "size": 1769748
+  },
+  "l2": {
+    "sampled": 4,
+    "passed": 4,
+    "pass_rate": 1.0,
+    "avg_ms": 587
+  },
+  "candidates": [
+    {
+      "id": "wx02",
+      "name": "自用",
+      "score": 110.0,
+      "self_contained": true,
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/wx02.json"
+    },
+    {
+      "id": "wx13",
+      "name": "心魔",
+      "score": 110.0,
+      "self_contained": true,
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/wx13.json"
+    },
+    {
+      "id": "wx05",
+      "name": "PG",
+      "score": 107.4,
+      "self_contained": true,
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/wx05.json"
+    },
+    {
+      "id": "xiaoma",
+      "name": "小马",
+      "score": 106.2,
+      "self_contained": true,
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/xiaoma.json"
+    },
+    {
+      "id": "wx14",
+      "name": "菜妮丝",
+      "score": 103.7,
+      "self_contained": true,
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/wx14.json"
+    }
+  ]
+}

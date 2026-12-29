@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29 07:43:52",
+  "updated_at": "2026-12-29 11:59:05",
   "repo": "jxyang2025/tvbox-ysc-config",
   "sources": [
     {
@@ -7,161 +7,483 @@
       "name": "肥猫",
       "ok": true,
       "used_url": "http://肥猫.net/tv",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": "https://img2.gelonghui.com/library/2e31d-a1b808f2-ce56-45fc-9747-9dc825f41d63.png",
+        "ok": true,
+        "size": 632453
+      },
+      "l2": {
+        "sampled": 0,
+        "passed": 0,
+        "pass_rate": null,
+        "avg_ms": null
+      },
+      "fetch_ms": 492,
+      "self_contained": true,
+      "score": 86.3
     },
     {
       "id": "wangerxiao",
       "name": "王二小",
       "ok": true,
       "used_url": "https://d.kstore.dev/download/9280/wex.json",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg",
+        "ok": true,
+        "size": 1117932
+      },
+      "l2": {
+        "sampled": 0,
+        "passed": 0,
+        "pass_rate": null,
+        "avg_ms": null
+      },
+      "fetch_ms": 229,
+      "self_contained": true,
+      "score": 91.9
     },
     {
       "id": "laoliubei",
       "name": "老刘备",
       "ok": true,
       "used_url": "https://raw.liucn.cc/box/m.json",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": "https://raw.liucn.cc/box/fty.jar",
+        "ok": true,
+        "size": 685819
+      },
+      "l2": {
+        "sampled": 4,
+        "passed": 3,
+        "pass_rate": 0.75,
+        "avg_ms": 390
+      },
+      "fetch_ms": 28,
+      "self_contained": false,
+      "score": 92.5
     },
     {
       "id": "xiaoma",
       "name": "小马",
       "ok": true,
       "used_url": "https://szyyds.cn/tv/x.json",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": "https://szyyds.cn/tv/x.jpg",
+        "ok": true,
+        "size": null
+      },
+      "l2": {
+        "sampled": 4,
+        "passed": 4,
+        "pass_rate": 1.0,
+        "avg_ms": 932
+      },
+      "fetch_ms": 1098,
+      "self_contained": true,
+      "score": 106.2
     },
     {
       "id": "4k",
       "name": "4K小盒子",
       "ok": true,
       "used_url": "http://xhztv.top/4k.json",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": "https://fs-im-kefu.7moor-fs1.com/29397395/4d2c3f00-7d4c-11e5-af15-41bf63ae4ea0/1707044072121/fan.txt",
+        "ok": false,
+        "size": 146
+      },
+      "l2": {
+        "sampled": 4,
+        "passed": 3,
+        "pass_rate": 0.75,
+        "avg_ms": 282
+      },
+      "fetch_ms": 159,
+      "self_contained": false,
+      "score": 87.8
     },
     {
       "id": "xiaohezi",
       "name": "小盒子单仓",
       "ok": true,
       "used_url": "http://xhztv.top/xhz",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": "http://150.158.52.248/tgyg/spider.jar",
+        "ok": true,
+        "size": 2011412
+      },
+      "l2": {
+        "sampled": 0,
+        "passed": 0,
+        "pass_rate": null,
+        "avg_ms": null
+      },
+      "fetch_ms": 294,
+      "self_contained": false,
+      "score": 82.0
     },
     {
       "id": "shiguang",
       "name": "拾光多仓",
       "ok": true,
       "used_url": "http://xmbjm.fh4u.org/dc.txt",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": null,
+        "ok": null,
+        "size": null
+      },
+      "l2": {
+        "sampled": 0,
+        "passed": 0,
+        "pass_rate": null,
+        "avg_ms": null
+      },
+      "fetch_ms": 218,
+      "self_contained": false,
+      "score": 72.0
     },
     {
       "id": "tinghao",
       "name": "挺好分享多仓",
       "ok": true,
       "used_url": "http://ztha.top/TVBox/GYCK.json",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": null,
+        "ok": null,
+        "size": null
+      },
+      "l2": {
+        "sampled": 0,
+        "passed": 0,
+        "pass_rate": null,
+        "avg_ms": null
+      },
+      "fetch_ms": 1409,
+      "self_contained": false,
+      "score": 69.0
     },
     {
       "id": "wx01",
       "name": "🌟 饭太硬",
       "ok": true,
       "used_url": "https://cdn.521986.xyz/gh/qist/tvbox/master/fty.json",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": "https://cdn.521986.xyz/gh/qist/tvbox/master/jar/fan.txt",
+        "ok": true,
+        "size": 1407551
+      },
+      "l2": {
+        "sampled": 0,
+        "passed": 0,
+        "pass_rate": null,
+        "avg_ms": null
+      },
+      "fetch_ms": 152,
+      "self_contained": true,
+      "score": 86.9
     },
     {
       "id": "wx02",
       "name": "自用",
       "ok": true,
       "used_url": "https://cdn.521986.xyz/gh/qist/tvbox/master/jsm.json",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": "https://cdn.521986.xyz/gh/qist/tvbox/master/jar/spider.jar",
+        "ok": true,
+        "size": 1769748
+      },
+      "l2": {
+        "sampled": 4,
+        "passed": 4,
+        "pass_rate": 1.0,
+        "avg_ms": 587
+      },
+      "fetch_ms": 132,
+      "self_contained": true,
+      "score": 110.0
     },
     {
       "id": "wx03",
       "name": "潇洒",
       "ok": true,
       "used_url": "https://cdn.521986.xyz/gh/qist/tvbox/master/xiaosa/api.json",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": "https://cdn.521986.xyz/gh/qist/tvbox/master/xiaosa/spider.jar",
+        "ok": true,
+        "size": 1769748
+      },
+      "l2": {
+        "sampled": 0,
+        "passed": 0,
+        "pass_rate": null,
+        "avg_ms": null
+      },
+      "fetch_ms": 129,
+      "self_contained": true,
+      "score": 92.0
     },
     {
       "id": "wx04",
       "name": "真心",
       "ok": true,
       "used_url": "https://www.252035.xyz/z/FongMi.json",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": "https://www.252035.xyz/z/custom_spider.jar",
+        "ok": true,
+        "size": 1949378
+      },
+      "l2": {
+        "sampled": 4,
+        "passed": 3,
+        "pass_rate": 0.75,
+        "avg_ms": 2043
+      },
+      "fetch_ms": 656,
+      "self_contained": true,
+      "score": 96.8
     },
     {
       "id": "wx05",
       "name": "PG",
       "ok": true,
       "used_url": "https://www.252035.xyz/p/jsm.json",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": "https://www.252035.xyz/p/pg.jar",
+        "ok": true,
+        "size": 4455794
+      },
+      "l2": {
+        "sampled": 1,
+        "passed": 1,
+        "pass_rate": 1.0,
+        "avg_ms": 461
+      },
+      "fetch_ms": 649,
+      "self_contained": true,
+      "score": 107.4
     },
     {
       "id": "wx07",
       "name": "宝盒",
       "ok": true,
       "used_url": "https://gh-proxy.com/https://raw.githubusercontent.com/guot55/yg/main/pg/bh.json",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": "https://bitbucket.org/guot55/ygbh/raw/main/pro/jar/vox.jar",
+        "ok": true,
+        "size": 875104
+      },
+      "l2": {
+        "sampled": 0,
+        "passed": 0,
+        "pass_rate": null,
+        "avg_ms": null
+      },
+      "fetch_ms": 61,
+      "self_contained": false,
+      "score": 79.7
     },
     {
       "id": "wx09",
       "name": "盒子迷",
       "ok": true,
       "used_url": "https://盒子迷.top/禁止贩卖",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": "https://lz.qaiu.top/parser?url=https://souluoshou.lanzouc.com/ijHi64f1682h",
+        "ok": true,
+        "size": 2367746
+      },
+      "l2": {
+        "sampled": 0,
+        "passed": 0,
+        "pass_rate": null,
+        "avg_ms": null
+      },
+      "fetch_ms": 525,
+      "self_contained": true,
+      "score": 84.9
     },
     {
       "id": "wx10",
       "name": "ppinx",
       "ok": true,
       "used_url": "https://cdn.521986.xyz/gh/jxyang2025/tvbox-deps/main/ppinx.json",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": null,
+        "ok": null,
+        "size": null
+      },
+      "l2": {
+        "sampled": 0,
+        "passed": 0,
+        "pass_rate": null,
+        "avg_ms": null
+      },
+      "fetch_ms": 189,
+      "self_contained": false,
+      "score": 72.0
     },
     {
       "id": "wx11",
       "name": "荐片",
       "ok": true,
       "used_url": "https://tv.203511.xyz/0821.json",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": "https://tv.203511.xyz/jar/fan.txt",
+        "ok": true,
+        "size": 1392604
+      },
+      "l2": {
+        "sampled": 4,
+        "passed": 4,
+        "pass_rate": 1.0,
+        "avg_ms": 1050
+      },
+      "fetch_ms": 81,
+      "self_contained": true,
+      "score": 103.6
     },
     {
       "id": "wx12",
       "name": "俊于",
       "ok": true,
       "used_url": "http://home.jundie.top:81/top98.json",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": "http://home.jundie.top:81/jar/top98_1.jar",
+        "ok": false,
+        "size": 146
+      },
+      "l2": {
+        "sampled": 0,
+        "passed": 0,
+        "pass_rate": null,
+        "avg_ms": null
+      },
+      "fetch_ms": 785,
+      "self_contained": false,
+      "score": 74.4
     },
     {
       "id": "wx13",
       "name": "心魔",
       "ok": true,
       "used_url": "https://cdn.521986.xyz/yw88075/tvbox/main/yw.json",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": "https://cdn.521986.xyz/yw88075/tvbox/main/HeChengChaXiu.jar",
+        "ok": true,
+        "size": 1107247
+      },
+      "l2": {
+        "sampled": 4,
+        "passed": 4,
+        "pass_rate": 1.0,
+        "avg_ms": 500
+      },
+      "fetch_ms": 126,
+      "self_contained": true,
+      "score": 110.0
     },
     {
       "id": "wx14",
       "name": "菜妮丝",
       "ok": true,
       "used_url": "https://0.wudaozhe.net/tvbox/菜妮丝.json",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": "https://tv.菜妮丝.top/jar/fty1016.jar",
+        "ok": true,
+        "size": 1281099
+      },
+      "l2": {
+        "sampled": 1,
+        "passed": 1,
+        "pass_rate": 1.0,
+        "avg_ms": 382
+      },
+      "fetch_ms": 326,
+      "self_contained": true,
+      "score": 103.7
     },
     {
       "id": "wx15",
       "name": "大肥猫",
       "ok": true,
       "used_url": "https://0.wudaozhe.net/tvbox/%E8%82%A5%E7%8C%AB.json",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": "https://img2.gelonghui.com/library/2e31d-a1b808f2-ce56-45fc-9747-9dc825f41d63.png",
+        "ok": true,
+        "size": 632453
+      },
+      "l2": {
+        "sampled": 0,
+        "passed": 0,
+        "pass_rate": null,
+        "avg_ms": null
+      },
+      "fetch_ms": 96,
+      "self_contained": true,
+      "score": 86.3
     },
     {
       "id": "wx16",
       "name": "健康家用",
       "ok": true,
       "used_url": "https://gitlab.com/noimank/tvbox/-/raw/main/tvbox1.json",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": "https://gh-proxy.com/raw.githubusercontent.com/CandyMuj/ResourceInterface/main/TVBox/candymuj.jar",
+        "ok": true,
+        "size": 685892
+      },
+      "l2": {
+        "sampled": 0,
+        "passed": 0,
+        "pass_rate": null,
+        "avg_ms": null
+      },
+      "fetch_ms": 90,
+      "self_contained": true,
+      "score": 88.4
     },
     {
       "id": "wx17",
       "name": "嗷呜",
       "ok": true,
       "used_url": "https://0.wudaozhe.net/tvbox/嗷呜.json",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": "https://nos.netease.com/vcloud-statistic/nrtc/e9f0b09b-f21d-4da7-935d-5c23f864a50b.png",
+        "ok": true,
+        "size": 22979
+      },
+      "l2": {
+        "sampled": 0,
+        "passed": 0,
+        "pass_rate": null,
+        "avg_ms": null
+      },
+      "fetch_ms": 70,
+      "self_contained": true,
+      "score": 90.8
     },
     {
       "id": "wx18",
@@ -176,14 +498,42 @@
       "name": "🐱 肥猫",
       "ok": true,
       "used_url": "https://cdn.521986.xyz/gh/jxyang2025/tvbox-ysc-config/main/output/feimao.json",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": "https://img2.gelonghui.com/library/2e31d-a1b808f2-ce56-45fc-9747-9dc825f41d63.png",
+        "ok": true,
+        "size": 632453
+      },
+      "l2": {
+        "sampled": 0,
+        "passed": 0,
+        "pass_rate": null,
+        "avg_ms": null
+      },
+      "fetch_ms": 132,
+      "self_contained": true,
+      "score": 86.3
     },
     {
       "id": "wx06",
       "name": "独家",
       "ok": true,
       "used_url": "https://jxyang2025.github.io/oktv/oktv-subscription.json",
-      "error": null
+      "error": null,
+      "jar": {
+        "url": null,
+        "ok": null,
+        "size": null
+      },
+      "l2": {
+        "sampled": 0,
+        "passed": 0,
+        "pass_rate": null,
+        "avg_ms": null
+      },
+      "fetch_ms": 55,
+      "self_contained": false,
+      "score": 72.9
     }
   ]
 }
