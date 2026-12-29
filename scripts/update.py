@@ -84,13 +84,16 @@ JAR_MIN_BYTES = 20 * 1024  # 自洽判定：jar 体积需 > 20KB
 L2_SAMPLE_N = 4  # 每个源抽样探测的站点数（type 0/1 CMS API）
 L2_TIMEOUT = 8  # 单个站点探测超时（秒）
 JAR_HEALTH_FILE = os.path.join(OUTPUT_DIR, "jar_health.json")
-BEST_FILE = os.path.join(OUTPUT_DIR, "best.json")
+BEST_FILE = os.path.join(OUTPUT_DIR, "best.json")              # 推荐单源完整 TVBox 配置（直接可用）
+BEST_META_FILE = os.path.join(OUTPUT_DIR, "best-meta.json")    # 评分/候选元数据（README 体检面板用）
 
 # ---------- 自动采源参数（借鉴 tvbox-hub：聚合页采集 / 自动发现 / 多仓子线晋升） ----------
-# 自动来源写入独立文件 config/auto.json，绝不改动人工/Worker 维护的 config/sources.json
+# 机器维护的采源池状态独立存 config/auto-pool.json；config/auto.json 输出可直接使用的自动源多仓订阅
+# 绝不改动人工/Worker 维护的 config/sources.json
 DISCOVERY_CONFIG_FILE = os.path.join(ROOT, "config", "discovery.json")
 AUTO_FILE = os.path.join(ROOT, "config", "auto.json")
-AUTO_MAX_ENTRIES = 300       # auto.json 最多保留条目
+AUTO_POOL_FILE = os.path.join(ROOT, "config", "auto-pool.json")
+AUTO_MAX_ENTRIES = 300       # auto-pool.json 最多保留条目
 AUTO_MAX_ACTIVE = 20         # 每轮最多启用多少个自动源参与抓取与订阅
 AUTO_NEW_PER_ROUND = 8       # 每轮最多新收录多少个自动源（防一次性灌爆）
 AUTO_PRUNE_FAILS = 3         # 采集/发现源连续失败达到此次数即淘汰
@@ -750,7 +753,11 @@ def render_health_block(best, jar_report, status):
             f" ｜ jar {_fmt_jar(jar)} ｜ L2 {_fmt_l2(l2)}"
         )
         lines.append("")
-        lines.append(f"直接填入 TVBox / 影视仓配置地址：`{best.get('url')}`")
+        lines.append(
+            "直接填入 TVBox / 影视仓配置地址："
+            "`https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/best.json`"
+            f"（当前 `{best.get('id')}`，自动跟随评分更新；固定地址 `{best.get('url')}`）"
+        )
         lines.append("")
         lines.append("| 候选 | 配置源 | 评分 | 自洽 | 配置地址 |")
         lines.append("| --- | --- | --- | --- | --- |")
@@ -775,7 +782,7 @@ def render_health_block(best, jar_report, status):
         lines.append("**✅ 全部 spider jar 可达**")
     lines.append("")
     lines.append(
-        "原始数据：[`best.json`](output/best.json) · [`jar_health.json`](output/jar_health.json)"
+        "原始数据：[`best-meta.json`](output/best-meta.json) · [`jar_health.json`](output/jar_health.json)"
         " · [`status.json`](output/status.json)"
     )
     return "\n".join(lines)
@@ -1171,18 +1178,21 @@ def load_discovery_config():
 
 
 def load_auto_entries():
-    """读取自动采源池 config/auto.json；不存在或损坏时返回空列表。"""
-    try:
-        with open(AUTO_FILE, "r", encoding="utf-8") as f:
-            data = json.load(f)
-    except Exception:  # noqa: BLE001
-        return []
-    entries = data.get("entries") if isinstance(data, dict) else None
-    return entries if isinstance(entries, list) else []
+    """读取机器维护的采源池 config/auto-pool.json；兼容旧版 config/auto.json 的 entries 一次性迁移。"""
+    for path in (AUTO_POOL_FILE, AUTO_FILE):
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+        except Exception:  # noqa: BLE001
+            continue
+        entries = data.get("entries") if isinstance(data, dict) else None
+        if isinstance(entries, list):
+            return entries
+    return []
 
 
 def save_auto_entries(entries, now_str: str):
-    """写回自动采源池（机器维护，与人工 sources.json 严格隔离）。"""
+    """写回自动采源池 config/auto-pool.json（机器维护，与人工 sources.json 严格隔离）。"""
     clean = [e for e in entries if isinstance(e, dict) and e.get("url")]
     clean.sort(
         key=lambda e: (
@@ -1203,9 +1213,25 @@ def save_auto_entries(entries, now_str: str):
         "updated_at": now_str,
         "entries": clean,
     }
-    with open(AUTO_FILE, "w", encoding="utf-8") as f:
+    with open(AUTO_POOL_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
         f.write("\n")
+
+
+def write_auto_subscription(active_auto, raw_base: str):
+    """把本轮启用的自动源写成标准多仓订阅 config/auto.json，可直接填进 TVBox/Worker。"""
+    urls = []
+    for e in active_auto:
+        if not isinstance(e, dict) or not e.get("id"):
+            continue
+        sid = e["id"]
+        if not os.path.exists(os.path.join(OUTPUT_DIR, f"{sid}.json")):
+            continue
+        urls.append({"name": e.get("name") or sid, "url": f"{raw_base}/{sid}.json"})
+    with open(AUTO_FILE, "w", encoding="utf-8") as f:
+        json.dump({"urls": urls}, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    return len(urls)
 
 
 def _auto_id(existing_ids, start: int = 1) -> str:
@@ -1641,6 +1667,8 @@ def main() -> int:
         or DEFAULT_REPO
     )
     raw_base = f"https://gh-proxy.org/https://raw.githubusercontent.com/{repo}/main/output"
+    # 自建 CDN 直连，避开 gh-proxy.org 的 403/旧缓存，用于直接可填的订阅地址
+    cdn_base = f"https://cdn.521986.xyz/{repo}/main/output"
 
     status = {"updated_at": now_str, "repo": repo, "sources": []}
     subscriptions = []
@@ -1840,6 +1868,8 @@ def main() -> int:
         promote_known = _build_promote_known(cfg, auto_entries)
         expand_sub_lines(multi_sources, auto_entries, auto_ids, promote_known, today_str)
     save_auto_entries(auto_entries, now_str)
+    auto_sub_n = write_auto_subscription(active_auto, cdn_base)
+    print(f"[AUTO] 写出可直接使用的自动源订阅 config/auto.json（{auto_sub_n} 条）")
 
     # 生成多仓订阅文件（影视仓"订阅/多仓"格式）
     sub_path = os.path.join(OUTPUT_DIR, "多仓订阅.json")
@@ -1866,20 +1896,23 @@ def main() -> int:
     with open(JAR_HEALTH_FILE, "w", encoding="utf-8") as f:
         json.dump(jar_report, f, ensure_ascii=False, indent=2)
 
-    # 生成推荐单源 best.json：优先自洽单仓（一个配置+一个jar配套），其次总分最高
+    # 生成推荐单源：优先自洽单仓（一个配置+一个jar配套），其次总分最高
+    # output/best.json 直接写完整 TVBox 配置（可直接填客户端）；评分与候选元数据另存 best-meta.json
     scored.sort(key=lambda x: x[0], reverse=True)
     best = {
-        "_说明": "按自洽性与实测质量自动推荐的单仓源，把 url 填进 TVBox/FongMi 配置地址即可；候选见 candidates",
+        "_说明": "推荐单源的评分、体检与候选元数据；可直接使用的完整配置见 output/best.json",
         "updated_at": now_str,
         "repo": repo,
     }
+    best_id = None
     if scored:
         self_list = [x for x in scored if x[3].get("self_contained")]
         sc, b_sid, b_name, b_entry = self_list[0] if self_list else scored[0]
+        best_id = b_sid
         best.update({
             "id": b_sid,
             "name": b_name,
-            "url": f"{raw_base}/{b_sid}.json",
+            "url": f"{cdn_base}/{b_sid}.json",
             "score": sc,
             "self_contained": bool(b_entry.get("self_contained")),
             "jar": b_entry.get("jar"),
@@ -1890,13 +1923,26 @@ def main() -> int:
                     "name": n2,
                     "score": c2,
                     "self_contained": bool(e2.get("self_contained")),
-                    "url": f"{raw_base}/{s2}.json",
+                    "url": f"{cdn_base}/{s2}.json",
                 }
                 for c2, s2, n2, e2 in scored[:5]
             ],
         })
-    with open(BEST_FILE, "w", encoding="utf-8") as f:
+    with open(BEST_META_FILE, "w", encoding="utf-8") as f:
         json.dump(best, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+    best_cfg_path = os.path.join(OUTPUT_DIR, f"{best_id}.json") if best_id else None
+    if best_cfg_path and os.path.exists(best_cfg_path):
+        with open(best_cfg_path, "r", encoding="utf-8") as f:
+            best_cfg_text = f.read()
+        with open(BEST_FILE, "w", encoding="utf-8") as f:
+            f.write(best_cfg_text)
+    else:
+        # 兜底：无推荐单仓时写出合法多仓订阅，保证 best.json 始终可直接用
+        with open(BEST_FILE, "w", encoding="utf-8") as f:
+            json.dump({"urls": subscriptions}, f, ensure_ascii=False, indent=2)
+            f.write("\n")
 
     # 生成更新状态文件（时间取全部抓取完成之后）
     status["updated_at"] = datetime.datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S")

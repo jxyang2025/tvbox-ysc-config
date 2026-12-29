@@ -32,7 +32,7 @@
 
 **❌ spider jar 不可达（2）**：`http://home.jundie.top:81/jar/top98_1.jar`、`https://fs-im-kefu.7moor-fs1.com/29397395/4d2c3f00-7d4c-11e5-af15-41bf63ae4ea0/1707044072121/fan.txt`
 
-原始数据：[`best.json`](output/best.json) · [`jar_health.json`](output/jar_health.json) · [`status.json`](output/status.json)
+原始数据：[`best-meta.json`](output/best-meta.json) · [`jar_health.json`](output/jar_health.json) · [`status.json`](output/status.json)
 <!-- HEALTH_END -->
 
 ### 📋 各源抓取状态
@@ -85,11 +85,13 @@ tvbox-ysc-config/
 ├── .github/workflows/update.yml   # GitHub Actions 自动更新工作流
 ├── config/sources.json            # 人工 / Worker 维护的配置源列表（主地址 + 备用地址），可自行增删改
 ├── config/discovery.json          # 自动采源配置：聚合页清单、索引页清单、搜索关键词
-├── config/auto.json               # 自动采源池（机器维护：聚合页采集 / 自动发现 / 子线晋升）
+├── config/auto.json               # 自动源多仓订阅（可直接填 TVBox / Worker，脚本自动生成）
+├── config/auto-pool.json          # 自动采源池状态（机器维护：聚合页采集 / 自动发现 / 子线晋升）
 ├── scripts/update.py              # 核心更新脚本（采源→下载→校验→体检→评分→落盘→更新状态）
 ├── output/                        # 更新产物（由脚本自动生成并提交）
 │   ├── 多仓订阅.json               # 多仓聚合订阅（推荐，App 内可切换各源）
-│   ├── best.json                  # 推荐单源（自洽性 + 评分最高的一个，含候选列表）
+│   ├── best.json                  # 推荐单源完整配置（直接可用，自动跟随评分更新）
+│   ├── best-meta.json             # 推荐单源评分、体检与候选元数据（README 面板用）
 │   ├── jar_health.json            # 各源 spider jar 可达性检查报告
 │   ├── shield.json                # shields.io 状态徽章数据
 │   ├── status.json                # 各源更新状态（含 jar / 抽样 / 评分，机器可读）
@@ -106,7 +108,8 @@ tvbox-ysc-config/
 | 类型 | 地址 | 说明 |
 | --- | --- | --- |
 | **多仓订阅（推荐）** | `https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/多仓订阅.json` | App 内可在各源之间切换 |
-| **推荐单源** | `https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/best.json` | 打开看 `url` 字段：按自洽性与实测评分自动挑出的单仓源 |
+| **推荐单源** | `https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/best.json` | 直接可用：按自洽性与实测评分自动挑出的单仓完整配置（评分见 `best-meta.json`） |
+| **自动源订阅** | `https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/config/auto.json` | 直接可用：自动发现的真实源多仓订阅（状态池见 `config/auto-pool.json`） |
 | 单仓 · 肥猫 | `https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/feimao.json` | 单独使用某一个源 |
 | 单仓 · 饭太硬 | `https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/fantaiying.json` | |
 | 单仓 · 王二小 | `https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/wangerxiao.json` | |
@@ -158,7 +161,7 @@ REPO=jxyang2025/tvbox-ysc-config python scripts/update.py
 
 ## 七、自动采源（聚合页 / 自动发现 / 子线晋升）
 
-借鉴 [tvbox-hub](https://github.com/guxia66898/tvbox-hub) 的采源思路，脚本在每轮更新前会自动寻找新源。**自动源单独存放在 `config/auto.json`，绝不改动人工 / Worker 维护的 `config/sources.json`**；只有实测解析通过的单仓才会入库，坏了会自动淘汰。
+借鉴 [tvbox-hub](https://github.com/guxia66898/tvbox-hub) 的采源思路，脚本在每轮更新前会自动寻找新源。**采源池状态存放在 `config/auto-pool.json`，产出可直接使用的自动源订阅 `config/auto.json`，绝不改动人工 / Worker 维护的 `config/sources.json`**；只有实测解析通过的单仓才会入库，坏了会自动淘汰。
 
 | 通道 | 做什么 | 来源配置 |
 | --- | --- | --- |
@@ -170,7 +173,7 @@ REPO=jxyang2025/tvbox-ysc-config python scripts/update.py
 
 - 采集 / 发现候选用 `probe_config` 实测（抓取 + 解析），必须是带 `sites` 的单仓配置才收录；每轮最多收录 8 个、同时启用最多 20 个自动源（`autoNN`）。
 - 采集 / 发现源连续失败 **3** 次淘汰；子线连续可用 **3** 轮晋升、晋升后连续失败 **5** 轮淘汰；淘汰时同步删除其 `output/autoNN.json`。
-- 多仓子线实测通过率会记录在 `config/auto.json`（`ok_streak` / `fail_streak`），未晋升的只是候选，不会出现在订阅里。
+- 多仓子线实测通过率会记录在 `config/auto-pool.json`（`ok_streak` / `fail_streak`），未晋升的只是候选，不会出现在订阅里。
 - 已有源、自引用 `output/` 地址、本机/内网地址都会被判重过滤，不会重复收录。
 - 自动源通过验证后和普通源一起抓取、体检、评分，进入 `多仓订阅.json`、`best.json`，在 README 里单独成表（`🆕 自动采源`）。
 
@@ -184,11 +187,11 @@ REPO=jxyang2025/tvbox-ysc-config python scripts/update.py
 | `PROMOTE` | 开 | 关闭子线晋升：`PROMOTE=0` |
 | `GITHUB_TOKEN` | Actions 自动注入 | 供 GitHub 搜索通道使用，本地跑不设则跳过该通道 |
 
-> 想加新的聚合页或索引页，改 `config/discovery.json` 即可，推送到 `main` 会自动触发一次更新。不想让某个自动源继续用：从 `config/auto.json` 里删掉对应条目即可。
+> 想加新的聚合页或索引页，改 `config/discovery.json` 即可，推送到 `main` 会自动触发一次更新。不想让某个自动源继续用：从 `config/auto-pool.json` 里删掉对应条目即可。
 
 ## 八、脚本特性
 
-- **自动采源（聚合页 / 自动发现 / 子线晋升）**：每轮先从聚合页、索引页、Codeberg/GitHub 搜索里实测收集新源，并把多仓里连续可用的子线晋升为正式自动源；全部写在隔离的 `config/auto.json`，实测通过才收录、连续失败自动淘汰（详见上一节）。
+- **自动采源（聚合页 / 自动发现 / 子线晋升）**：每轮先从聚合页、索引页、Codeberg/GitHub 搜索里实测收集新源，并把多仓里连续可用的子线晋升为正式自动源；状态写在隔离的 `config/auto-pool.json`，产出可直接使用的 `config/auto.json`，实测通过才收录、连续失败自动淘汰（详见上一节）。
 - **Worker 订阅自动同步**：以 Worker 清单为准管理 `wxNN` 源——新增缺失、删除已消失，其他源不动；过滤自引用地址防循环；Worker 不可用或清单异常时跳过删除，不影响抓取；源数量上限 60。
 - **中文域名自动转 punycode**：`饭太硬.com` → `xn--sss604efuw.com`，避免 DNS 解析失败。
 - **hex 加密源直通**：纯 hex 且解码后带 `$#...#$` 魔数头的配置（如肥猫、南风）不再被误判为"非 TVBox 配置"；判为在线后原样透传 hex 文本到 `output/<id>.json`，由 TVBox 端解密，且不参与站点抽样/评分。状态表显示 `🔒 加密直通`。
@@ -198,7 +201,7 @@ REPO=jxyang2025/tvbox-ysc-config python scripts/update.py
 - **反爬兼容**：使用简洁 UA（部分接口对完整浏览器 UA 下发挑战页），自动剔除 JSON 内嵌的 `//` 注释，兼容未转义控制字符。
 - **spider jar 可达性检查**：每个源解析出 `spider` 的可下载地址（去 `;md5;` 后缀、支持 `img+` 前缀），只读前 2KB 探测是否可达，结果写入 `output/jar_health.json` 并在状态表标出 `✅/❌`。解决"配置能下但 jar 404 导致首页空白"的隐蔽故障。
 - **L2 站点抽样**：对每个单仓源挑最多 4 个 type 0/1（CMS API）站点并发探测 `ac=videolist`，算出抽样通过率与平均耗时，写进 `status.json`；`L2_SAMPLE=0` 可关闭省时间。
-- **评分与推荐单源**：`40 基础 + L2 通过率×30（未抽样给中性 12）+ 速度≤20 + 站点数≤10 + 自洽加分 10`，按分排序生成 `output/best.json`（优先选"自洽单仓"：有全局 spider、≥90% 的 type:3 站点不带自有 jar、jar 可达且 >20KB），并附前 5 候选。
+- **评分与推荐单源**：`40 基础 + L2 通过率×30（未抽样给中性 12）+ 速度≤20 + 站点数≤10 + 自洽加分 10`，按分排序（优先选"自洽单仓"：有全局 spider、≥90% 的 type:3 站点不带自有 jar、jar 可达且 >20KB），写出直接可用的 `output/best.json` 完整配置，评分与前 5 候选存 `output/best-meta.json`。
 - **不再做大合并**：已下线 `单仓聚合.json`。实测大合并把不同源的爬虫站混用同一个全局 spider（1600+ 站点里 90% 的 type:3 站点没有自己的 jar），且 per-site `jar` 并非所有客户端都支持，播放体验远差于单一自洽源；改为「多仓订阅 + 推荐单源」。
 - **状态可视化**：每次更新自动刷新 README 的**体检面板**（jar 可达率、L2 抽样通过率、推荐单源与候选 Top5、失效 jar 清单）、各源状态表与 shields.io 徽章。
 - **部分成功可用**：只要有一个源成功就产出可用订阅，失败源记录在 `status.json` 与 README 状态表。
