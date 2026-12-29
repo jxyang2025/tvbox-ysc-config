@@ -75,8 +75,10 @@
 ```
 tvbox-ysc-config/
 ├── .github/workflows/update.yml   # GitHub Actions 自动更新工作流
-├── config/sources.json            # 配置源列表（主地址 + 备用地址），可自行增删改
-├── scripts/update.py              # 核心更新脚本（下载→校验→体检→评分→落盘→更新状态）
+├── config/sources.json            # 人工 / Worker 维护的配置源列表（主地址 + 备用地址），可自行增删改
+├── config/discovery.json          # 自动采源配置：聚合页清单、索引页清单、搜索关键词
+├── config/auto.json               # 自动采源池（机器维护：聚合页采集 / 自动发现 / 子线晋升）
+├── scripts/update.py              # 核心更新脚本（采源→下载→校验→体检→评分→落盘→更新状态）
 ├── output/                        # 更新产物（由脚本自动生成并提交）
 │   ├── 多仓订阅.json               # 多仓聚合订阅（推荐，App 内可切换各源）
 │   ├── best.json                  # 推荐单源（自洽性 + 评分最高的一个，含候选列表）
@@ -146,8 +148,39 @@ pip install -r requirements.txt
 REPO=jxyang2025/tvbox-ysc-config python scripts/update.py
 ```
 
-## 七、脚本特性
+## 七、自动采源（聚合页 / 自动发现 / 子线晋升）
 
+借鉴 [tvbox-hub](https://github.com/guxia66898/tvbox-hub) 的采源思路，脚本在每轮更新前会自动寻找新源。**自动源单独存放在 `config/auto.json`，绝不改动人工 / Worker 维护的 `config/sources.json`**；只有实测解析通过的单仓才会入库，坏了会自动淘汰。
+
+| 通道 | 做什么 | 来源配置 |
+| --- | --- | --- |
+| ① 聚合页采集 `harvest` | 抓聚合页 HTML/Markdown，正则抽 URL + 线路关键词过滤（每页 ≤60 条） | `config/discovery.json` 的 `aggregator_pages` |
+| ② 自动发现 `discover` | 索引页 README 抽链接；Codeberg 公开搜索；GitHub 搜索 + jsDelivr 文件树（需 `GITHUB_TOKEN`） | `index_pages` / `queries` |
+| ③ 子线晋升 `promote` | 展开 `sources.json` 里多仓源的子线，连续 3 轮可用才「转正」为自动源 | 自动（来自多仓 `urls`） |
+
+**入库与淘汰规则**
+
+- 采集 / 发现候选用 `probe_config` 实测（抓取 + 解析），必须是带 `sites` 的单仓配置才收录；每轮最多收录 8 个、同时启用最多 20 个自动源（`autoNN`）。
+- 采集 / 发现源连续失败 **3** 次淘汰；子线连续可用 **3** 轮晋升、晋升后连续失败 **5** 轮淘汰；淘汰时同步删除其 `output/autoNN.json`。
+- 多仓子线实测通过率会记录在 `config/auto.json`（`ok_streak` / `fail_streak`），未晋升的只是候选，不会出现在订阅里。
+- 已有源、自引用 `output/` 地址、本机/内网地址都会被判重过滤，不会重复收录。
+- 自动源通过验证后和普通源一起抓取、体检、评分，进入 `多仓订阅.json`、`best.json`，在 README 里单独成表（`🆕 自动采源`）。
+
+**开关（环境变量）**
+
+| 变量 | 默认 | 作用 |
+| --- | --- | --- |
+| `AUTO_SOURCES` | 开 | 设为 `0` 一键关闭整个自动采源 |
+| `HARVEST` | 开 | 关闭聚合页采集：`HARVEST=0` |
+| `DISCOVER` | 开 | 关闭索引页/Codeberg/GitHub 发现：`DISCOVER=0` |
+| `PROMOTE` | 开 | 关闭子线晋升：`PROMOTE=0` |
+| `GITHUB_TOKEN` | Actions 自动注入 | 供 GitHub 搜索通道使用，本地跑不设则跳过该通道 |
+
+> 想加新的聚合页或索引页，改 `config/discovery.json` 即可，推送到 `main` 会自动触发一次更新。不想让某个自动源继续用：从 `config/auto.json` 里删掉对应条目即可。
+
+## 八、脚本特性
+
+- **自动采源（聚合页 / 自动发现 / 子线晋升）**：每轮先从聚合页、索引页、Codeberg/GitHub 搜索里实测收集新源，并把多仓里连续可用的子线晋升为正式自动源；全部写在隔离的 `config/auto.json`，实测通过才收录、连续失败自动淘汰（详见上一节）。
 - **Worker 订阅自动同步**：以 Worker 清单为准管理 `wxNN` 源——新增缺失、删除已消失，其他源不动；过滤自引用地址防循环；Worker 不可用或清单异常时跳过删除，不影响抓取；源数量上限 60。
 - **中文域名自动转 punycode**：`饭太硬.com` → `xn--sss604efuw.com`，避免 DNS 解析失败。
 - **hex 加密源直通**：纯 hex 且解码后带 `$#...#$` 魔数头的配置（如肥猫、南风）不再被误判为"非 TVBox 配置"；判为在线后原样透传 hex 文本到 `output/<id>.json`，由 TVBox 端解密，且不参与站点抽样/评分。状态表显示 `🔒 加密直通`。
@@ -163,11 +196,11 @@ REPO=jxyang2025/tvbox-ysc-config python scripts/update.py
 - **部分成功可用**：只要有一个源成功就产出可用订阅，失败源记录在 `status.json` 与 README 状态表。
 - **缓存 TTL**：源全部地址失败时允许沿用上次缓存，但缓存超过 **7 天**（或无成功时间戳）即判定失效、不再顶替，避免源停服后永远显示"缓存成功"的僵尸源。最后成功日期保存在 `output/.cache-meta.json` 并随仓库提交（GitHub Actions 每次全新 checkout，不能用文件 mtime 判断年龄）。设环境变量 `CACHE_TTL_DAYS=0` 可关闭此机制、退回缓存永久有效。
 
-## 八、常见问题
+## 九、常见问题
 
 - **某个源一直失败？** 大部分源做了地区/频率限制，GitHub Actions 与本地网络环境不同，可能某个环境能访问、另一个不能。脚本会按 `urls` 顺序自动尝试所有备用地址，只把成功的写入。
 - **自动提交会不会死循环？** 不会。push 触发只监听 `config/`、`scripts/`、`requirements.txt` 的变更，自动提交只改 `output/` 与 README 状态区，不会再次触发。
 
-## 九、免责声明
+## 十、免责声明
 
 本项目仅用于学习、测试与个人使用；聚合的接口资源来自互联网公开分享，版权归原作者所有。若涉及侵权，请联系删除相应内容。

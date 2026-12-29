@@ -46,6 +46,9 @@ jobs:
         run: python scripts/update.py --selftest
 
       - name: Run update script
+        env:
+          # 供自动发现通道搜索 GitHub 仓库（匿名限流严重，用内置 token 提额）
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/update.py
 
       - name: Commit and push changes

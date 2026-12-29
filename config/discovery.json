@@ -1,0 +1,32 @@
+{
+  "_说明": "自动采源配置（借鉴 tvbox-hub）：聚合页采集、索引页发现、搜索关键词。人工维护，改完 push 即生效；可用环境变量 HARVEST=0 / DISCOVER=0 单独关闭。",
+  "aggregator_pages": [
+    "https://m.7xz.com/softs/43518.html",
+    "https://www.9k9k.com/app/52116.html",
+    "https://m.52pk.com/soft/37066zmfvyf.html",
+    "https://m.niucoo.cn/app/14651.html",
+    "https://shouyou.3dmgame.com/ios/532920.html",
+    "https://m.7po.com/rj/11305.html",
+    "https://flowus.cn/ahuage/share/0cee252a-9d5e-44bf-9603-67844b5dda2b",
+    "https://flowus.cn/share/1f2076ff-183f-4263-a0a2-6234fb89dcf1",
+    "https://jihulab.com/ygbh1/box/-/raw/main/dcang/dc2.json",
+    "https://jihulab.com/ygbh1/box/-/raw/main/dcang/ygbh.json",
+    "https://gitlab.com/ygbh1/666/-/raw/main/dcang/ygbh.json",
+    "https://yydsys.top/duo",
+    "https://xhdwc.tk/0",
+    "https://pastebin.com/raw/5NHaxyGR",
+    "https://agit.ai/Yoursmile7/TVBox/raw/branch/master/XC.json",
+    "https://agit.ai/relax/adcc/raw/branch/master/tvbox.json",
+    "https://codeberg.org/AK47/drpy-js/raw/branch/main/js.json",
+    "https://raw.githubusercontent.com/FongMi/CatVodSpider/main/json/config.json"
+  ],
+  "index_pages": [
+    "https://raw.githubusercontent.com/Zhou-Li-Bin/Tvbox-QingNing/main/README.md",
+    "https://raw.githubusercontent.com/laoma528/awesome-zhuiju-free/main/README.md",
+    "https://raw.githubusercontent.com/youhunwl/TVAPP/main/README.md",
+    "https://raw.githubusercontent.com/dongyubin/IPTV/main/README.md",
+    "https://raw.githubusercontent.com/wuxierj/TVBox/main/README.md",
+    "https://raw.githubusercontent.com/youhunwl/TVBox/master/README.md"
+  ],
+  "queries": ["tvbox", "tvbox 接口", "影视仓", "tvbox config"]
+}

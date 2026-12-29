@@ -21,8 +21,10 @@
   python scripts/update.py
 """
 import datetime
+import html as _html
 import json
 import os
+import random
 import re
 import sys
 import time
@@ -83,6 +85,63 @@ L2_SAMPLE_N = 4  # 每个源抽样探测的站点数（type 0/1 CMS API）
 L2_TIMEOUT = 8  # 单个站点探测超时（秒）
 JAR_HEALTH_FILE = os.path.join(OUTPUT_DIR, "jar_health.json")
 BEST_FILE = os.path.join(OUTPUT_DIR, "best.json")
+
+# ---------- 自动采源参数（借鉴 tvbox-hub：聚合页采集 / 自动发现 / 多仓子线晋升） ----------
+# 自动来源写入独立文件 config/auto.json，绝不改动人工/Worker 维护的 config/sources.json
+DISCOVERY_CONFIG_FILE = os.path.join(ROOT, "config", "discovery.json")
+AUTO_FILE = os.path.join(ROOT, "config", "auto.json")
+AUTO_MAX_ENTRIES = 300       # auto.json 最多保留条目
+AUTO_MAX_ACTIVE = 20         # 每轮最多启用多少个自动源参与抓取与订阅
+AUTO_NEW_PER_ROUND = 8       # 每轮最多新收录多少个自动源（防一次性灌爆）
+AUTO_PRUNE_FAILS = 3         # 采集/发现源连续失败达到此次数即淘汰
+PROMOTE_AFTER = 3            # 多仓子线连续可用多少轮晋升为正式自动源
+PROMOTE_PRUNE_FAILS = 5      # 子线（含已晋升）连续失败达到此次数即淘汰
+CHILDREN_LIMIT = 60          # 每轮最多探测多少条多仓子线
+CHILDREN_PER_PARENT = 30     # 单个多仓源每轮最多取多少条子线（避免一个多仓吃满名额）
+VERIFY_MAX = 40              # 每轮最多实测多少条新候选
+PROBE_WORKERS = 8            # 候选/子线实测并发数
+PROBE_TIMEOUT = 8            # 候选/子线实测超时（秒）
+PAGE_TIMEOUT = 8             # 聚合页/索引页抓取超时（秒）
+AUTO_PAGE_MAX_BYTES = 1_500_000  # 聚合页响应体上限
+
+# 自动发现配置默认值（config/discovery.json 缺失时使用）
+DEFAULT_HARVEST_PAGES = [
+    "https://yydsys.top/duo",
+    "https://xhdwc.tk/0",
+    "https://jihulab.com/ygbh1/box/-/raw/main/dcang/dc2.json",
+    "https://raw.githubusercontent.com/FongMi/CatVodSpider/main/json/config.json",
+]
+DEFAULT_INDEX_PAGES = [
+    "https://raw.githubusercontent.com/Zhou-Li-Bin/Tvbox-QingNing/main/README.md",
+    "https://raw.githubusercontent.com/laoma528/awesome-zhuiju-free/main/README.md",
+    "https://raw.githubusercontent.com/youhunwl/TVApp/main/README.md",
+]
+DEFAULT_QUERIES = ["tvbox", "影视仓", "tvbox config"]
+
+# 聚合页抽 URL 的关键词与黑名单（移植自 tvbox-hub harvest）
+_URL_RE = re.compile(r"https?://[^\s\"'<>()\[\]{}]+")
+_URL_TRAIL_RE = re.compile(r"[.,;:，。；：、\)\]\"\}>]+$")
+_SKIP_SUFFIX_RE = re.compile(
+    r"\.(png|jpe?g|gif|webp|svg|ico|css|js|woff2?|ttf|eot|mp4|mp3|zip)(\?|$)", re.I
+)
+_SKIP_HOST_KW = (
+    "github.com/", "gitlab.com/", "gitee.com/", "zhihu.com", "bilibili", "baidu.com",
+    "google.com", "bing.com", "youtube", "douyin", "weibo", "taobao", "jd.com",
+    "xiaomi.com", "360.cn", "sohu", "163.com", "sina.com", "cloudflare",
+    "jsdelivr.net", "unpkg.com", "gravatar", "w3.org", "mozilla.org", "jquery",
+    "bootstrap", "miit.gov.cn", "flowus.cn", "allflow.cn", "staticfile.org",
+    "cdn.staticfile",
+)
+_LINE_KW = (
+    "/tv", "/box", "/api", ".json", ".txt", "/dc", "kstore", "jundie", "catvod",
+    "tvbox", "yingm", "liucn", "nxog", "tspider", "/dm/", "dcang", "仓库", "线路", "接口", "配置",
+)
+# 明确排除的站点主机（徽章/社交/静态资源），避免把 README 里的装饰链接当配置
+_SKIP_HOSTS = (
+    "shields.io", "badgen.net", "forthebadge.com", "visitor-badge.laobi.icu",
+    "t.me", "telegram.org", "twitter.com", "x.com", "facebook.com", "instagram.com",
+    "fonts.googleapis.com", "fonts.gstatic.com",
+)
 
 
 def _strip_js_comments(text: str) -> str:
@@ -500,6 +559,31 @@ def run_selftest():
     jr = {"summary": {"total": 1, "ok": 0, "dead": 1}, "jars": {"https://x/j.jar": False}}
     md = render_health_block(best_d, jr, st)
     assert "推荐单源：A" in md and "1/2 通过 · 50%" in md and "https://x/j.jar" in md, md
+    # 自动采源：代理前缀剥离、判重键、候选抽取
+    assert _unwrap_proxy("https://gh-proxy.com/https://raw.githubusercontent.com/a/b.json") == "https://raw.githubusercontent.com/a/b.json"
+    assert _url_key("https://gh-proxy.com/https://raw.githubusercontent.com/a/b.json/") == _url_key("https://raw.githubusercontent.com/a/b.json")
+    assert _url_key("http://szyyds.cn/tv/x.json") == _url_key("https://szyyds.cn/tv/x.json")
+    assert _is_public_http("http://127.0.0.1:8080/tv") is False
+    assert _is_public_http("https://cdn.example.com/tv.json") is True
+    cand = extract_candidate_urls(
+        '<a href="https://a.com/tv.json?a=1&amp;b=2">x</a> https://b.com/logo.png '
+        'https://www.baidu.com/s?wd=tvbox https://c.com/api/tvbox', limit=10
+    )
+    assert "https://a.com/tv.json?a=1&b=2" in cand and "https://c.com/api/tvbox" in cand, cand
+    assert not any("baidu" in u or "logo.png" in u for u in cand), cand
+    # 子线晋升状态机：连续 3 轮可用才晋升；晋升后连续 5 轮失败才淘汰
+    ents = []
+    ids = set()
+    for i in range(1, 3):
+        _promote_update(ents, [("https://x.com/a.json", "shiguang", "A", True, 12)], ids, f"2026-01-0{i}")
+    assert len(ents) == 1 and not ents[0].get("promoted") and ents[0]["ok_streak"] == 2
+    prom, drops = _promote_update(ents, [("https://x.com/a.json", "shiguang", "A", True, 12)], ids, "2026-01-03")
+    assert len(prom) == 1 and ents[0]["promoted"] is True and ents[0]["id"] == "auto01", ents
+    for i in range(4):
+        p2, d2 = _promote_update(ents, [("https://x.com/a.json", "shiguang", "A", False, 0)], ids, f"2026-01-0{i+4}")
+        assert not p2 and not d2 and ents
+    p3, d3 = _promote_update(ents, [("https://x.com/a.json", "shiguang", "A", False, 0)], ids, "2026-01-08")
+    assert not ents and len(d3) == 1, (ents, d3)
     print("[SELFTEST] 全部通过")
 
 
@@ -531,8 +615,38 @@ def _fmt_l2(l2):
     return f"{l2.get('passed', 0)}/{l2['sampled']}（{rate:.0%}）"
 
 
+def _status_state_cells(s):
+    """状态表中一行的状态列与地址列文本。"""
+    if s.get("cache_expired"):
+        state_cell = "⏰ 缓存过期"
+        addr_cell = f"源可能已停服，缓存超过 {CACHE_TTL_DAYS} 天，已停止使用"
+    elif s.get("encrypted"):
+        suffix = "（缓存）" if s.get("cached") else ""
+        state_cell = f"🔒 加密直通{suffix}"
+        addr_cell = f"`{s['used_url']}` · TVBox 端解密"
+    elif s.get("cached"):
+        state_cell = "📦 缓存"
+        addr_cell = "上次成功配置（本次更新未抓到，沿用缓存）"
+    elif s["ok"]:
+        state_cell = "✅ 成功"
+        addr_cell = f"`{s['used_url']}`"
+    else:
+        state_cell = "❌ 失败"
+        err = (s.get("error") or "").replace("|", "/")
+        if len(err) > 60:
+            err = err[:57] + "..."
+        addr_cell = err
+    return state_cell, addr_cell
+
+
+_VIA_LABEL = {"harvest": "聚合页采集", "discover": "自动发现", "promote": "子线晋升"}
+
+
 def update_readme(status, ok_count, total):
-    """把各源更新状态以表格形式写回 README（在 STATUS_START/END 标记之间）。"""
+    """把各源更新状态以表格形式写回 README（在 STATUS_START/END 标记之间）。
+
+    人工/Worker 源与自动采源分两张表展示，避免自动源淹没主源列表。
+    """
     if not os.path.exists(README_PATH):
         return
     with open(README_PATH, "r", encoding="utf-8") as f:
@@ -540,38 +654,43 @@ def update_readme(status, ok_count, total):
     if STATUS_START not in readme or STATUS_END not in readme:
         return  # 未放置标记则不改动
 
+    main_src = [s for s in status["sources"] if not s.get("auto")]
+    auto_src = [s for s in status["sources"] if s.get("auto")]
+    main_ok = sum(1 for s in main_src if s.get("ok"))
+    main_total = len(main_src)
+
     lines = []
-    lines.append(f"> 🔄 最近更新：{status['updated_at']}（北京时间） · 成功 **{ok_count}/{total}** 个源")
+    lines.append(
+        f"> 🔄 最近更新：{status['updated_at']}（北京时间） · 主源成功 **{main_ok}/{main_total}**"
+        + (
+            f" · 自动源 **{sum(1 for s in auto_src if s.get('ok'))}/{len(auto_src)}**"
+            if auto_src else ""
+        )
+    )
     lines.append("")
     lines.append("| 配置源 | 状态 | spider jar | 站点抽样 | 评分 | 使用地址 |")
     lines.append("| --- | --- | --- | --- | --- | --- |")
-    for s in status["sources"]:
-        jar_txt = _fmt_jar(s.get("jar"))
-        l2_txt = _fmt_l2(s.get("l2"))
-        score = s.get("score")
-        score_txt = f"{score:.1f}" if isinstance(score, (int, float)) else "—"
-        if s.get("cache_expired"):
-            state_cell = "⏰ 缓存过期"
-            addr_cell = f"源可能已停服，缓存超过 {CACHE_TTL_DAYS} 天，已停止使用"
-        elif s.get("encrypted"):
-            suffix = "（缓存）" if s.get("cached") else ""
-            state_cell = f"🔒 加密直通{suffix}"
-            addr_cell = f"`{s['used_url']}` · TVBox 端解密"
-        elif s.get("cached"):
-            state_cell = "📦 缓存"
-            addr_cell = "上次成功配置（本次更新未抓到，沿用缓存）"
-        elif s["ok"]:
-            state_cell = "✅ 成功"
-            addr_cell = f"`{s['used_url']}`"
-        else:
-            state_cell = "❌ 失败"
-            err = (s.get("error") or "").replace("|", "/")
-            if len(err) > 60:
-                err = err[:57] + "..."
-            addr_cell = err
+    for s in main_src:
+        state_cell, addr_cell = _status_state_cells(s)
         lines.append(
-            f"| {s['name']} | {state_cell} | {jar_txt} | {l2_txt} | {score_txt} | {addr_cell} |"
+            f"| {s['name']} | {state_cell} | {_fmt_jar(s.get('jar'))} | {_fmt_l2(s.get('l2'))}"
+            f" | {_fmt_score(s.get('score'))} | {addr_cell} |"
         )
+    if auto_src:
+        lines.append("")
+        lines.append(
+            f"**🆕 自动采源（{len(auto_src)} 个，机器维护于 `config/auto.json`，实测通过才收录、连续失败自动淘汰）**"
+        )
+        lines.append("")
+        lines.append("| 配置源 | 来源 | 状态 | spider jar | 站点抽样 | 评分 | 使用地址 |")
+        lines.append("| --- | --- | --- | --- | --- | --- | --- |")
+        for s in auto_src:
+            state_cell, addr_cell = _status_state_cells(s)
+            via = _VIA_LABEL.get(s.get("via"), s.get("via") or "自动")
+            lines.append(
+                f"| {s['name']}（`{s['id']}`） | {via} | {state_cell} | {_fmt_jar(s.get('jar'))}"
+                f" | {_fmt_l2(s.get('l2'))} | {_fmt_score(s.get('score'))} | {addr_cell} |"
+            )
     block = "\n".join(lines)
 
     prefix = readme.split(STATUS_START, 1)[0]
@@ -604,13 +723,20 @@ def render_health_block(best, jar_report, status):
         if l2_sampled else "—"
     )
     self_n = sum(1 for s in sources if s.get("self_contained"))
+    auto_src = [s for s in sources if s.get("auto")]
+    auto_bit = ""
+    if auto_src:
+        a_ok = sum(1 for s in auto_src if s.get("ok"))
+        a_find = sum(1 for s in auto_src if s.get("via") in ("harvest", "discover"))
+        a_prom = sum(1 for s in auto_src if s.get("via") == "promote")
+        auto_bit = f" ｜ 自动源 **{a_ok}/{len(auto_src)}**（发现 {a_find} · 晋升 {a_prom}）"
 
     lines = []
     lines.append(f"> 🩺 **体检面板** · 更新于 {status.get('updated_at', '—')}（北京时间）")
     lines.append(">")
     lines.append(
         f"> 抓取成功 **{ok_n}/{total}** ｜ spider jar 可达 **{jar_ok}/{jar_total}**"
-        f" ｜ L2 站点抽样 **{len(sampled)} 个源**（{l2_txt}）｜ 自洽单仓 **{self_n}** 个"
+        f" ｜ L2 站点抽样 **{len(sampled)} 个源**（{l2_txt}）｜ 自洽单仓 **{self_n}** 个{auto_bit}"
     )
     lines.append("")
 
@@ -899,6 +1025,597 @@ def sync_worker_sources(cfg):
     return cfg
 
 
+# ===================== 自动采源：聚合页采集 / 自动发现 / 子线晋升 =====================
+
+def _auto_enabled(env_name: str) -> bool:
+    """自动采源开关：环境变量设为 0/false/none 即关闭。"""
+    return os.environ.get(env_name, "1").strip().lower() not in ("0", "false", "none", "")
+
+
+_PROXY_WRAP_RE = re.compile(r"^https?://[^/]+/(https?://.+)$", re.I)
+
+
+def _unwrap_proxy(url: str) -> str:
+    """剥离套在配置地址外的代理前缀（如 gh-proxy.com/https://raw...）。"""
+    u = (url or "").strip()
+    for _ in range(3):
+        m = _PROXY_WRAP_RE.match(u)
+        if not m:
+            break
+        u = m.group(1)
+    return u
+
+
+def _url_key(url: str) -> str:
+    """判重键：剥代理前缀 + 中文域名转 punycode + host 小写 + 去尾斜杠。
+
+    不区分 http / https（同一地址两种写法视为同一源），保留路径与查询串。
+    """
+    u = _unwrap_proxy(url)
+    if not u:
+        return ""
+    try:
+        u = idn_encode(u)
+        p = urllib.parse.urlsplit(u)
+    except Exception:  # noqa: BLE001
+        return u.lower()
+    host = (p.hostname or "").lower()
+    port = f":{p.port}" if p.port and p.port not in (80, 443) else ""
+    path = p.path.rstrip("/")
+    return f"{host}{port}{path}" + (f"?{p.query}" if p.query else "")
+
+
+def _build_promote_known(cfg, auto_entries):
+    """子线展开的已收录集合：正式源 + 采集/发现源 + 已晋升子线（不含尚未晋升的子线候选，
+    否则候选被跳过就永远攒不够连续可用轮数）。"""
+    keys = {
+        _url_key(u)
+        for s in cfg.get("sources", [])
+        for u in s.get("urls", [])
+        if isinstance(u, str) and u.strip()
+    }
+    for e in auto_entries:
+        if not isinstance(e, dict) or not e.get("url"):
+            continue
+        if e.get("via") == "promote" and not e.get("promoted"):
+            continue
+        keys.add(_url_key(e["url"]))
+    return keys
+
+
+def _is_public_http(url) -> bool:
+    """只接受公网 http(s) 地址，过滤 localhost / 内网 IP，避免候选指向本机。"""
+    if not isinstance(url, str):
+        return False
+    u = url.strip()
+    if not u.startswith(("http://", "https://")):
+        return False
+    try:
+        host = (urllib.parse.urlsplit(u).hostname or "").lower()
+    except Exception:  # noqa: BLE001
+        return False
+    if not host or host in ("localhost", "0.0.0.0", "::1") or host.endswith(".local"):
+        return False
+    if host.startswith(("127.", "10.", "192.168.", "169.254.")):
+        return False
+    if host.startswith("172."):
+        try:
+            if 16 <= int(host.split(".")[1]) <= 31:
+                return False
+        except Exception:  # noqa: BLE001
+            pass
+    return True
+
+
+def _name_hint(url: str) -> str:
+    """从 URL 生成可读短名：优先文件名（如 wex.json -> wex），否则用域名。"""
+    try:
+        p = urllib.parse.urlsplit(idn_encode(url))
+        base = os.path.basename(p.path.rstrip("/"))
+        stem = os.path.splitext(base)[0].strip()
+        host = (p.hostname or "").replace("www.", "")
+        if stem and len(stem) <= 12 and all(c.isalnum() or c in "-_" for c in stem):
+            return stem
+        return host[:16] or "自动源"
+    except Exception:  # noqa: BLE001
+        return "自动源"
+
+
+def extract_candidate_urls(text: str, limit: int = 60):
+    """从聚合页/索引页文本中抽取疑似配置地址：先反转义 HTML，再按关键词过滤。"""
+    if not text:
+        return []
+    raw = _html.unescape(text)
+    out = []
+    for m in _URL_RE.findall(raw):
+        u = _URL_TRAIL_RE.sub("", m)
+        low = u.lower()
+        if not low.startswith("http"):
+            continue
+        if _SKIP_SUFFIX_RE.search(low):
+            continue
+        if any(k in low for k in _SKIP_HOST_KW):
+            continue
+        try:
+            host = (urllib.parse.urlsplit(u).hostname or "").lower()
+        except Exception:  # noqa: BLE001
+            continue
+        if any(host == h or host.endswith("." + h) for h in _SKIP_HOSTS):
+            continue
+        if ".html" in low or "/app/" in low or "/soft" in low or "/zt" in low:
+            continue
+        if not any(k in low for k in _LINE_KW):
+            continue
+        if u not in out:
+            out.append(u)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def load_discovery_config():
+    """读取 config/discovery.json（聚合页/索引页/搜索词），缺失时退回内置默认值。"""
+    cfg = {}
+    try:
+        with open(DISCOVERY_CONFIG_FILE, "r", encoding="utf-8") as f:
+            cfg = json.load(f)
+    except Exception:  # noqa: BLE001
+        cfg = {}
+    if not isinstance(cfg, dict):
+        cfg = {}
+    return {
+        "aggregator_pages": cfg.get("aggregator_pages") or DEFAULT_HARVEST_PAGES,
+        "index_pages": cfg.get("index_pages") or DEFAULT_INDEX_PAGES,
+        "queries": cfg.get("queries") or DEFAULT_QUERIES,
+    }
+
+
+def load_auto_entries():
+    """读取自动采源池 config/auto.json；不存在或损坏时返回空列表。"""
+    try:
+        with open(AUTO_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except Exception:  # noqa: BLE001
+        return []
+    entries = data.get("entries") if isinstance(data, dict) else None
+    return entries if isinstance(entries, list) else []
+
+
+def save_auto_entries(entries, now_str: str):
+    """写回自动采源池（机器维护，与人工 sources.json 严格隔离）。"""
+    clean = [e for e in entries if isinstance(e, dict) and e.get("url")]
+    clean.sort(
+        key=lambda e: (
+            1 if e.get("promoted") else 0,
+            e.get("last_ok") or "",
+            int(e.get("ok") or 0),
+        ),
+        reverse=True,
+    )
+    clean = clean[:AUTO_MAX_ENTRIES]
+    data = {
+        "_说明": (
+            "由 scripts/update.py 自动维护的采源池：via=harvest 聚合页采集 / discover 自动发现 / "
+            "promote 多仓子线晋升。采集与发现源实测解析通过才入库，连续失败 "
+            f"{AUTO_PRUNE_FAILS} 次淘汰；子线连续可用 {PROMOTE_AFTER} 轮晋升、连续失败 "
+            f"{PROMOTE_PRUNE_FAILS} 次淘汰。人工源请写 config/sources.json。"
+        ),
+        "updated_at": now_str,
+        "entries": clean,
+    }
+    with open(AUTO_FILE, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def _auto_id(existing_ids, start: int = 1) -> str:
+    """生成下一个未占用的 autoNN 编号。"""
+    while True:
+        sid = f"auto{start:02d}"
+        if sid not in existing_ids:
+            return sid
+        start += 1
+
+
+def _get_text(url: str, timeout: float = PAGE_TIMEOUT, max_bytes: int = AUTO_PAGE_MAX_BYTES):
+    """抓取页面文本（聚合页/README），失败或过大返回 None。"""
+    try:
+        resp = requests.get(
+            idn_encode(url),
+            headers={"User-Agent": USER_AGENT, "Accept": "*/*"},
+            timeout=timeout,
+            allow_redirects=True,
+        )
+        if resp.status_code >= 400:
+            return None
+        if len(resp.content or b"") > max_bytes:
+            return None
+        return resp.text or ""
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def probe_config(url: str):
+    """单次抓取 + 解析（不重试），用于候选/子线实测。失败抛异常；加密源视为不可用。"""
+    resp = requests.get(
+        idn_encode(url),
+        headers={"User-Agent": USER_AGENT, "Accept": "application/json,text/plain,*/*"},
+        timeout=PROBE_TIMEOUT,
+        allow_redirects=True,
+    )
+    resp.raise_for_status()
+    if len(resp.content or b"") > MAX_BODY_BYTES:
+        raise ValueError("响应体过大")
+    text = resp.text or ""
+    if is_encrypted_tvbox_config(text):
+        raise ValueError("加密配置，跳过")
+    data = parse_json_lenient(text)
+    if not is_valid_tvbox_config(data):
+        raise ValueError("不是 TVBox 配置")
+    return data
+
+
+def harvest_candidates(pages):
+    """通道 1：抓聚合页，按关键词抽取候选 URL。返回 [(url, "harvest", name)]。"""
+    pages = [p for p in pages if isinstance(p, str) and p.startswith(("http://", "https://"))]
+    if not pages:
+        return []
+    found = []
+
+    def work(page):
+        text = _get_text(page)
+        return extract_candidate_urls(text, limit=60) if text else []
+
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        for i, (page, urls) in enumerate(zip(pages, ex.map(work, pages)), 1):
+            if urls:
+                print(f"    [HARVEST] {i}/{len(pages)} 页抽出 {len(urls)} 条 <- {page[:70]}")
+                found.extend((u, "harvest", _name_hint(u)) for u in urls)
+    print(f"[HARVEST] 抓取 {len(pages)} 个聚合页，共抽到候选 {len(found)} 条")
+    return found
+
+
+def discover_candidates(dcfg, token: str = ""):
+    """通道 2：索引页 README / Codeberg 搜索 / GitHub 搜索+jsDelivr 文件树。"""
+    out = []
+    # 2a) 索引页（awesome 清单 / 聚合仓库 README）
+    for page in dcfg.get("index_pages") or []:
+        text = _get_text(page, max_bytes=600_000)
+        if not text:
+            continue
+        got = 0
+        for u in extract_candidate_urls(text, limit=80):
+            path = urllib.parse.urlsplit(u).path.rstrip("/").lower()
+            if not (path.endswith((".json", ".txt")) or path.endswith(("/tv", "/box"))):
+                continue
+            out.append((u, "discover", _name_hint(u)))
+            got += 1
+        if got:
+            print(f"    [INDEX] {page[:70]} -> {got} 条")
+    queries = dcfg.get("queries") or DEFAULT_QUERIES
+    # 2b) Codeberg 公开搜索（Gitea API，无需 token）
+    for q in queries:
+        try:
+            r = requests.get(
+                "https://codeberg.org/api/v1/repos/search",
+                params={"q": q, "limit": 10, "sort": "updated"},
+                headers={"User-Agent": USER_AGENT},
+                timeout=5,
+            )
+            repos = r.json().get("data", []) if r.status_code < 400 else []
+        except Exception:  # noqa: BLE001
+            repos = []
+        for repo in (repos or [])[:4]:
+            full = repo.get("full_name") or ""
+            branch = repo.get("default_branch") or "main"
+            if not full:
+                continue
+            try:
+                cr = requests.get(
+                    f"https://codeberg.org/api/v1/repos/{full}/contents",
+                    params={"ref": branch},
+                    headers={"User-Agent": USER_AGENT},
+                    timeout=5,
+                )
+                items = cr.json() if cr.status_code < 400 else []
+            except Exception:  # noqa: BLE001
+                items = []
+            if not isinstance(items, list):
+                continue
+            picked = 0
+            for it in items:
+                if picked >= 2:
+                    break
+                if it.get("type") != "file":
+                    continue
+                name = it.get("name") or ""
+                if not name.lower().endswith((".json", ".txt")):
+                    continue
+                if (it.get("size") or 0) < 2000:
+                    continue
+                u = f"https://codeberg.org/{full}/raw/branch/{branch}/{urllib.parse.quote(name)}"
+                out.append((u, "discover", _name_hint(u)))
+                picked += 1
+    # 2c) GitHub 仓库搜索（需 token）+ jsDelivr 文件树枚举根目录配置
+    if token:
+        for q in queries:
+            try:
+                sr = requests.get(
+                    "https://api.github.com/search/repositories",
+                    params={"q": q, "sort": "updated", "per_page": 10},
+                    headers={
+                        "User-Agent": USER_AGENT,
+                        "Accept": "application/vnd.github+json",
+                        "Authorization": f"Bearer {token}",
+                    },
+                    timeout=PAGE_TIMEOUT,
+                )
+                items = sr.json().get("items", []) if sr.status_code < 400 else []
+            except Exception:  # noqa: BLE001
+                items = []
+            for repo in (items or [])[:5]:
+                full = repo.get("full_name") or ""
+                branch = repo.get("default_branch") or "main"
+                if not full:
+                    continue
+                try:
+                    tr = requests.get(
+                        f"https://data.jsdelivr.com/v1/packages/gh/{full}@{branch}",
+                        headers={"User-Agent": USER_AGENT},
+                        timeout=PAGE_TIMEOUT,
+                    )
+                    files = tr.json().get("files", []) if tr.status_code < 400 else []
+                except Exception:  # noqa: BLE001
+                    files = []
+                picked = 0
+                for f in files or []:
+                    if picked >= 2:
+                        break
+                    if f.get("type") != "file":
+                        continue
+                    name = f.get("name") or ""
+                    if "/" in name or not name.lower().endswith((".json", ".txt")):
+                        continue
+                    if (f.get("size") or 0) < 2000:
+                        continue
+                    u = f"https://raw.githubusercontent.com/{full}/{branch}/{urllib.parse.quote(name)}"
+                    out.append((u, "discover", _name_hint(u)))
+                    picked += 1
+    else:
+        print("[DISCOVER] 未提供 GITHUB_TOKEN，跳过 GitHub 搜索通道（仅索引页 + Codeberg）")
+    print(f"[DISCOVER] 索引页/Codeberg/GitHub 共发现候选 {len(out)} 条")
+    return out
+
+
+def run_discovery(auto_entries, auto_ids, known_keys, today_str):
+    """执行聚合页采集 + 自动发现；候选实测解析通过才写入 auto_entries。"""
+    if not _auto_enabled("AUTO_SOURCES"):
+        print("[DISCOVER] AUTO_SOURCES=0，跳过自动采源")
+        return []
+    dcfg = load_discovery_config()
+    cands = []
+    if _auto_enabled("HARVEST"):
+        cands += harvest_candidates(dcfg.get("aggregator_pages") or [])
+    if _auto_enabled("DISCOVER"):
+        cands += discover_candidates(dcfg, os.environ.get("GITHUB_TOKEN", "") or "")
+    uniq = {}
+    for url, via, name in cands:
+        if not _is_public_http(url) or _is_self_output_url(url):
+            continue
+        k = _url_key(url)
+        if not k or k in known_keys or k in uniq:
+            continue
+        uniq[k] = (url, via, name)
+    pool = list(uniq.values())
+    # 每轮随机抽取一批实测：候选池常大于单轮实测上限，固定顺序会导致总卡在同一批失败候选上
+    random.shuffle(pool)
+    items = pool[:VERIFY_MAX]
+    if not items:
+        print("[DISCOVER] 没有新的候选可实测")
+        return []
+    print(f"[DISCOVER] 去重后新候选 {len(uniq)} 条，随机抽 {len(items)} 条并发实测解析 ...")
+
+    def work(item):
+        url, via, name = item
+        try:
+            data = probe_config(url)
+        except Exception:  # noqa: BLE001
+            return None
+        sites = data.get("sites") if isinstance(data.get("sites"), list) else []
+        if not sites:
+            return None  # 只收单仓（多仓交给子线晋升通道处理）
+        nm = str(data.get("name") or "").strip() or name
+        return {"url": url, "via": via, "name": nm[:20], "sites": len(sites)}
+
+    results = []
+    with ThreadPoolExecutor(max_workers=PROBE_WORKERS) as ex:
+        for r in ex.map(work, items):
+            if r:
+                results.append(r)
+    results.sort(key=lambda r: -(r.get("sites") or 0))
+    added = []
+    for r in results[:AUTO_NEW_PER_ROUND]:
+        sid = _auto_id(auto_ids)
+        auto_ids.add(sid)
+        e = {
+            "id": sid,
+            "name": r["name"] or _name_hint(r["url"]),
+            "url": r["url"],
+            "via": r["via"],
+            "first_seen": today_str,
+            "last_ok": today_str,
+            "ok": 1,
+            "fail": 0,
+            "sites": r["sites"],
+        }
+        auto_entries.append(e)
+        added.append(e)
+        known_keys.add(_url_key(r["url"]))
+        print(
+            f"[DISCOVER] + {sid} {e['name']} [{r['via']}] sites={r['sites']} <- {r['url'][:90]}"
+        )
+    print(f"[DISCOVER] 实测通过 {len(results)} 条，本轮收录 {len(added)} 条")
+    return added
+
+
+def _promote_update(auto_entries, observations, auto_ids, today_str):
+    """根据本轮多仓子线实测结果更新晋升状态（纯状态机，便于离线自检）。
+
+    observations: [(url, parent_sid, name, ok, sites)]
+    返回 (新晋升列表, 被淘汰列表)。
+    """
+    promotions, drops = [], []
+    by_key = {
+        _url_key(e.get("url", "")): e
+        for e in auto_entries
+        if isinstance(e, dict) and e.get("via") == "promote"
+    }
+    for url, parent, name, ok, sites in observations:
+        k = _url_key(url)
+        if not k:
+            continue
+        e = by_key.get(k)
+        if e is None:
+            if not ok:
+                continue  # 新出现的失败子线不值得记录
+            e = {
+                "id": None,
+                "name": (name or _name_hint(url))[:20],
+                "url": url,
+                "via": "promote",
+                "parent": parent,
+                "first_seen": today_str,
+                "last_ok": today_str,
+                "ok": 0,
+                "fail": 0,
+                "sites": int(sites or 0),
+                "ok_streak": 1,
+                "fail_streak": 0,
+                "promoted": False,
+            }
+            auto_entries.append(e)
+            by_key[k] = e
+            continue
+        if ok:
+            e["ok_streak"] = int(e.get("ok_streak") or 0) + 1
+            e["fail_streak"] = 0
+            e["last_ok"] = today_str
+            e["sites"] = max(int(e.get("sites") or 0), int(sites or 0))
+            if not e.get("promoted") and e["ok_streak"] >= PROMOTE_AFTER:
+                e["promoted"] = True
+                e["promoted_at"] = today_str
+                if not e.get("id"):
+                    sid = _auto_id(auto_ids)
+                    auto_ids.add(sid)
+                    e["id"] = sid
+                promotions.append(e)
+        else:
+            e["fail_streak"] = int(e.get("fail_streak") or 0) + 1
+            e["ok_streak"] = 0
+    for e in list(auto_entries):
+        if isinstance(e, dict) and e.get("via") == "promote":
+            if int(e.get("fail_streak") or 0) >= PROMOTE_PRUNE_FAILS:
+                auto_entries.remove(e)
+                drops.append(e)
+    return promotions, drops
+
+
+def expand_sub_lines(multi_sources, auto_entries, auto_ids, known_keys, today_str):
+    """展开本轮多仓源的子线，连续可用达 PROMOTE_AFTER 轮的子线晋升为自动源。"""
+    if not _auto_enabled("PROMOTE"):
+        print("[PROMOTE] PROMOTE=0，跳过子线展开")
+        return [], []
+    children = []
+    seen = set()
+    per_parent = {}
+    for sid, data in multi_sources:
+        for item in data.get("urls") or []:
+            if isinstance(item, dict):
+                u = str(item.get("url") or "").strip()
+                nm = str(item.get("name") or "").strip()
+            elif isinstance(item, str):
+                u = item.strip()
+                nm = ""
+            else:
+                continue
+            if not _is_public_http(u) or _is_self_output_url(u):
+                continue
+            k = _url_key(u)
+            if not k or k in known_keys or k in seen:
+                continue
+            if per_parent.get(sid, 0) >= CHILDREN_PER_PARENT:
+                continue
+            seen.add(k)
+            per_parent[sid] = per_parent.get(sid, 0) + 1
+            children.append((u, sid, nm))
+    total = len(children)
+    children = children[:CHILDREN_LIMIT]
+    if not children:
+        print("[PROMOTE] 多仓里没有新的可探测子线")
+        return [], []
+    print(f"[PROMOTE] 多仓子线 {total} 条，取前 {len(children)} 条并发实测 ...")
+
+    def work(child):
+        u, parent, nm = child
+        try:
+            data = probe_config(u)
+        except Exception:  # noqa: BLE001
+            return (u, parent, nm, False, 0)
+        sites = data.get("sites") if isinstance(data.get("sites"), list) else []
+        return (u, parent, nm, bool(sites), len(sites))
+
+    with ThreadPoolExecutor(max_workers=PROBE_WORKERS) as ex:
+        obs = list(ex.map(work, children))
+    promotions, drops = _promote_update(auto_entries, obs, auto_ids, today_str)
+    for e in promotions:
+        print(
+            f"[PROMOTE] 晋升 {e.get('id')} {e.get('name')}（连续 {e.get('ok_streak')} 轮可用）"
+            f" <- {e['url'][:90]}"
+        )
+    for e in drops:
+        print(
+            f"[PROMOTE] 淘汰 {e.get('name')}（连续 {e.get('fail_streak')} 轮失败）{e['url'][:80]}"
+        )
+    ok_n = sum(1 for o in obs if o[3])
+    print(f"[PROMOTE] 子线实测 {ok_n}/{len(obs)} 可用")
+    return promotions, drops
+
+
+def select_active_auto(auto_entries):
+    """本轮参与抓取/订阅的自动源：采集发现源未超失败阈值 + 已晋升子线，按轮数/站点数排序取前 N。"""
+    cands = []
+    for e in auto_entries:
+        if not isinstance(e, dict) or not e.get("id") or not e.get("url"):
+            continue
+        via = e.get("via")
+        if via == "promote":
+            if e.get("promoted"):
+                cands.append(e)
+        else:
+            if int(e.get("fail") or 0) < AUTO_PRUNE_FAILS:
+                cands.append(e)
+    cands.sort(
+        key=lambda e: (
+            -int(e.get("ok") or 0),
+            -int(e.get("sites") or 0),
+            e.get("id") or "",
+        )
+    )
+    return cands[:AUTO_MAX_ACTIVE]
+
+
+def remove_auto_output(sid: str):
+    """淘汰自动源时顺带删掉其遗留的 output/<id>.json，避免产物继续指向失效地址。"""
+    if not sid:
+        return
+    path = os.path.join(OUTPUT_DIR, f"{sid}.json")
+    try:
+        if os.path.exists(path):
+            os.remove(path)
+    except OSError:
+        pass
+
+
 def main() -> int:
     # 离线自检模式：CI 在正式更新前先跑一次，验证辅助函数没被改坏
     if "--selftest" in sys.argv:
@@ -937,13 +1654,59 @@ def main() -> int:
     # L2 站点抽样开关：环境变量 L2_SAMPLE=0/false/none 可关闭（省时间）
     l2_enabled = os.environ.get("L2_SAMPLE", "1").strip().lower() not in ("0", "false", "none", "")
 
+    # 自动采源：加载采源池 config/auto.json，跑聚合页采集 + 自动发现，挑出本轮启用的自动源
+    auto_entries = load_auto_entries()
+    auto_ids = {
+        e.get("id") for e in auto_entries if isinstance(e, dict) and e.get("id")
+    }
+    try:
+        for fn in os.listdir(OUTPUT_DIR):
+            stem = os.path.splitext(fn)[0]
+            if stem.startswith("auto") and stem[4:].isdigit():
+                auto_ids.add(stem)
+    except OSError:
+        pass
+    known_keys = {
+        _url_key(u)
+        for s in cfg.get("sources", [])
+        for u in s.get("urls", [])
+        if isinstance(u, str) and u.strip()
+    }
+    known_keys |= {
+        _url_key(e.get("url", ""))
+        for e in auto_entries
+        if isinstance(e, dict) and e.get("url")
+    }
+    new_auto = run_discovery(auto_entries, auto_ids, known_keys, today_str)
+    active_auto = select_active_auto(auto_entries)
+    print(
+        f"[AUTO] 采源池 {len(auto_entries)} 条，本轮启用 {len(active_auto)} 条"
+        f"（新收录 {len(new_auto)}）"
+    )
+    run_sources = list(cfg.get("sources", [])) + [
+        {
+            "id": e["id"],
+            "name": e.get("name") or e["id"],
+            "urls": [e["url"]],
+            "_auto": True,
+            "_via": e.get("via"),
+            "_entry": e,
+        }
+        for e in active_auto
+    ]
+
     ok_count = 0
-    for src in cfg.get("sources", []):
+    auto_fresh = {}  # 自动源本轮是否"新鲜抓取成功"（不算缓存回退）
+    multi_sources = []  # [(sid, data)] 本轮抓到的多仓配置，用于子线晋升
+    for src in run_sources:
         name = src.get("name", "未知")
         sid = src.get("id", name)
         urls = src.get("urls", [])
 
         entry = {"id": sid, "name": name, "ok": False, "used_url": None, "error": None}
+        if src.get("_auto"):
+            entry["auto"] = True
+            entry["via"] = src.get("_via")
         saved = False
 
         for url in urls:
@@ -963,6 +1726,9 @@ def main() -> int:
                         json.dump(data, f, ensure_ascii=False, indent=2)
                     _fill_health(entry, data, jar_health, l2_enabled)
                     entry["fetch_ms"] = fetch_ms
+                    # 多仓配置：记下来用于子线展开与晋升
+                    if isinstance(data.get("urls"), list) and data["urls"]:
+                        multi_sources.append((sid, data))
                 entry["ok"] = True
                 entry["used_url"] = url
                 entry["error"] = None
@@ -1037,9 +1803,43 @@ def main() -> int:
         if isinstance(entry.get("score"), (int, float)):
             scored.append((entry["score"], sid, name, entry))
         status["sources"].append(entry)
+        if src.get("_auto"):
+            # 自动源只认"新鲜抓取成功"：走缓存/失败都算不健康，连续失败即淘汰
+            auto_fresh[sid] = bool(entry.get("ok") and not entry.get("cached"))
 
         # 源之间稍作间隔，避免集中请求被限流
         time.sleep(SOURCE_INTERVAL)
+
+    # ----- 自动源健康计数：成功续命，连续失败淘汰（采集/发现 3 次、子线晋升 5 次）-----
+    dropped_auto = []
+    for e in active_auto:
+        sid = e["id"]
+        fresh = auto_fresh.get(sid)
+        if fresh:
+            e["ok"] = int(e.get("ok") or 0) + 1
+            e["fail"] = 0
+            e["last_ok"] = today_str
+            if e.get("via") == "promote":
+                e["fail_streak"] = 0
+        elif fresh is False:
+            e["fail"] = int(e.get("fail") or 0) + 1
+            if e.get("via") == "promote":
+                e["fail_streak"] = int(e.get("fail_streak") or 0) + 1
+            if e.get("via") in ("harvest", "discover") and int(e.get("fail") or 0) >= AUTO_PRUNE_FAILS:
+                dropped_auto.append(e)
+            elif e.get("via") == "promote" and int(e.get("fail_streak") or 0) >= PROMOTE_PRUNE_FAILS:
+                dropped_auto.append(e)
+    for e in dropped_auto:
+        if e in auto_entries:
+            auto_entries.remove(e)
+        remove_auto_output(e.get("id"))
+        print(f"[AUTO] 淘汰 {e.get('id')} {e.get('name')}（连续失败，已移出自动采源池）")
+
+    # ----- 多仓子线展开与晋升：连续 PROMOTE_AFTER 轮可用 → 下一轮起作为顶层源抓取 -----
+    if multi_sources:
+        promote_known = _build_promote_known(cfg, auto_entries)
+        expand_sub_lines(multi_sources, auto_entries, auto_ids, promote_known, today_str)
+    save_auto_entries(auto_entries, now_str)
 
     # 生成多仓订阅文件（影视仓"订阅/多仓"格式）
     sub_path = os.path.join(OUTPUT_DIR, "多仓订阅.json")
@@ -1107,7 +1907,7 @@ def main() -> int:
     save_cache_meta(cache_meta)
 
     # 生成 shields 徽章并更新 README 状态表
-    total = len(cfg.get("sources", []))
+    total = len(run_sources)
     write_badge(ok_count, total)
     update_readme(status, ok_count, total)
     update_readme_health(best, jar_report, status)
