@@ -14,9 +14,9 @@
 ### 🩺 体检面板与推荐单源
 
 <!-- HEALTH_START -->
-> 🩺 **体检面板** · 更新于 2026-12-29 11:59:05（北京时间）
+> 🩺 **体检面板** · 更新于 2026-12-29 12:03:28（北京时间）
 >
-> 抓取成功 **26/26** ｜ spider jar 可达 **17/19** ｜ L2 站点抽样 **9 个源**（27/30 通过 · 90%）｜ 自洽单仓 **16** 个
+> 抓取成功 **26/26** ｜ spider jar 可达 **17/19** ｜ L2 站点抽样 **9 个源**（28/30 通过 · 93%）｜ 自洽单仓 **16** 个
 
 **⭐ 推荐单源：自用（`wx02`）** — 评分 **110.0** ｜ 自洽单仓 ✅ ｜ jar ✅ 1.7MB ｜ L2 4/4（100%）
 
@@ -27,8 +27,8 @@
 | ⭐ | 自用（`wx02`） | 110.0 | ✅ | `https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/wx02.json` |
 | 2 | 心魔（`wx13`） | 110.0 | ✅ | `https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/wx13.json` |
 | 3 | PG（`wx05`） | 107.4 | ✅ | `https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/wx05.json` |
-| 4 | 小马（`xiaoma`） | 106.2 | ✅ | `https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/xiaoma.json` |
-| 5 | 菜妮丝（`wx14`） | 103.7 | ✅ | `https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/wx14.json` |
+| 4 | 菜妮丝（`wx14`） | 103.7 | ✅ | `https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/wx14.json` |
+| 5 | 荐片（`wx11`） | 103.6 | ✅ | `https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/wx11.json` |
 
 **❌ spider jar 不可达（2）**：`http://home.jundie.top:81/jar/top98_1.jar`、`https://fs-im-kefu.7moor-fs1.com/29397395/4d2c3f00-7d4c-11e5-af15-41bf63ae4ea0/1707044072121/fan.txt`
 
@@ -38,18 +38,18 @@
 ### 📋 各源抓取状态
 
 <!-- STATUS_START -->
-> 🔄 最近更新：2026-12-29 11:59:05（北京时间） · 成功 **26/26** 个源
+> 🔄 最近更新：2026-12-29 12:03:28（北京时间） · 成功 **26/26** 个源
 
 | 配置源 | 状态 | spider jar | 站点抽样 | 评分 | 使用地址 |
 | --- | --- | --- | --- | --- | --- |
 | 肥猫 | ✅ 成功 | ✅ 618KB | — | 86.3 | `http://肥猫.net/tv` |
 | 王二小 | ✅ 成功 | ✅ 1.1MB | — | 91.9 | `https://d.kstore.dev/download/9280/wex.json` |
 | 老刘备 | ✅ 成功 | ✅ 670KB | 3/4（75%） | 92.5 | `https://raw.liucn.cc/box/m.json` |
-| 小马 | ✅ 成功 | ✅ | 4/4（100%） | 106.2 | `https://szyyds.cn/tv/x.json` |
-| 4K小盒子 | ✅ 成功 | ❌ 不可达 | 3/4（75%） | 87.8 | `http://xhztv.top/4k.json` |
+| 小马 | ✅ 成功 | ✅ | 4/4（100%） | 90.2 | `https://szyyds.cn/tv/x.json` |
+| 4K小盒子 | ✅ 成功 | ❌ 不可达 | 4/4（100%） | 95.3 | `http://xhztv.top/4k.json` |
 | 小盒子单仓 | ✅ 成功 | ✅ 1.9MB | — | 82.0 | `http://xhztv.top/xhz` |
 | 拾光多仓 | ✅ 成功 | — | — | 72.0 | `http://xmbjm.fh4u.org/dc.txt` |
-| 挺好分享多仓 | ✅ 成功 | — | — | 69.0 | `http://ztha.top/TVBox/GYCK.json` |
+| 挺好分享多仓 | ✅ 成功 | — | — | 65.6 | `http://ztha.top/TVBox/GYCK.json` |
 | 🌟 饭太硬 | ✅ 成功 | ✅ 1.3MB | — | 86.9 | `https://cdn.521986.xyz/gh/qist/tvbox/master/fty.json` |
 | 自用 | ✅ 成功 | ✅ 1.7MB | 4/4（100%） | 110.0 | `https://cdn.521986.xyz/gh/qist/tvbox/master/jsm.json` |
 | 潇洒 | ✅ 成功 | ✅ 1.7MB | — | 92.0 | `https://cdn.521986.xyz/gh/qist/tvbox/master/xiaosa/api.json` |
