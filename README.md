@@ -11,6 +11,32 @@
 
 ## 一、源可用性状态
 
+### 🩺 体检面板与推荐单源
+
+<!-- HEALTH_START -->
+> 🩺 **体检面板** · 更新于 2026-12-29 11:59:05（北京时间）
+>
+> 抓取成功 **26/26** ｜ spider jar 可达 **17/19** ｜ L2 站点抽样 **9 个源**（27/30 通过 · 90%）｜ 自洽单仓 **16** 个
+
+**⭐ 推荐单源：自用（`wx02`）** — 评分 **110.0** ｜ 自洽单仓 ✅ ｜ jar ✅ 1.7MB ｜ L2 4/4（100%）
+
+直接填入 TVBox / 影视仓配置地址：`https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/wx02.json`
+
+| 候选 | 配置源 | 评分 | 自洽 | 配置地址 |
+| --- | --- | --- | --- | --- |
+| ⭐ | 自用（`wx02`） | 110.0 | ✅ | `https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/wx02.json` |
+| 2 | 心魔（`wx13`） | 110.0 | ✅ | `https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/wx13.json` |
+| 3 | PG（`wx05`） | 107.4 | ✅ | `https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/wx05.json` |
+| 4 | 小马（`xiaoma`） | 106.2 | ✅ | `https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/xiaoma.json` |
+| 5 | 菜妮丝（`wx14`） | 103.7 | ✅ | `https://gh-proxy.org/https://raw.githubusercontent.com/jxyang2025/tvbox-ysc-config/main/output/wx14.json` |
+
+**❌ spider jar 不可达（2）**：`http://home.jundie.top:81/jar/top98_1.jar`、`https://fs-im-kefu.7moor-fs1.com/29397395/4d2c3f00-7d4c-11e5-af15-41bf63ae4ea0/1707044072121/fan.txt`
+
+原始数据：[`best.json`](output/best.json) · [`jar_health.json`](output/jar_health.json) · [`status.json`](output/status.json)
+<!-- HEALTH_END -->
+
+### 📋 各源抓取状态
+
 <!-- STATUS_START -->
 > 🔄 最近更新：2026-12-29 11:59:05（北京时间） · 成功 **26/26** 个源
 
@@ -133,7 +159,7 @@ REPO=jxyang2025/tvbox-ysc-config python scripts/update.py
 - **L2 站点抽样**：对每个单仓源挑最多 4 个 type 0/1（CMS API）站点并发探测 `ac=videolist`，算出抽样通过率与平均耗时，写进 `status.json`；`L2_SAMPLE=0` 可关闭省时间。
 - **评分与推荐单源**：`40 基础 + L2 通过率×30（未抽样给中性 12）+ 速度≤20 + 站点数≤10 + 自洽加分 10`，按分排序生成 `output/best.json`（优先选"自洽单仓"：有全局 spider、≥90% 的 type:3 站点不带自有 jar、jar 可达且 >20KB），并附前 5 候选。
 - **不再做大合并**：已下线 `单仓聚合.json`。实测大合并把不同源的爬虫站混用同一个全局 spider（1600+ 站点里 90% 的 type:3 站点没有自己的 jar），且 per-site `jar` 并非所有客户端都支持，播放体验远差于单一自洽源；改为「多仓订阅 + 推荐单源」。
-- **状态可视化**：每次更新自动刷新 README 状态表与 shields.io 徽章。
+- **状态可视化**：每次更新自动刷新 README 的**体检面板**（jar 可达率、L2 抽样通过率、推荐单源与候选 Top5、失效 jar 清单）、各源状态表与 shields.io 徽章。
 - **部分成功可用**：只要有一个源成功就产出可用订阅，失败源记录在 `status.json` 与 README 状态表。
 - **缓存 TTL**：源全部地址失败时允许沿用上次缓存，但缓存超过 **7 天**（或无成功时间戳）即判定失效、不再顶替，避免源停服后永远显示"缓存成功"的僵尸源。最后成功日期保存在 `output/.cache-meta.json` 并随仓库提交（GitHub Actions 每次全新 checkout，不能用文件 mtime 判断年龄）。设环境变量 `CACHE_TTL_DAYS=0` 可关闭此机制、退回缓存永久有效。
 

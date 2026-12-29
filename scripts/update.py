@@ -483,12 +483,31 @@ def run_selftest():
     sc = score_source(e, cfg)
     assert isinstance(sc, float) and 40 <= sc <= 110, sc
     assert e.get("self_contained") is True
+    st = {"updated_at": "2026-01-01 10:00:00", "sources": [
+        {"id": "a", "name": "A", "ok": True, "self_contained": True,
+         "jar": {"url": "https://x/j.jar", "ok": True, "size": 100000},
+         "l2": {"sampled": 2, "passed": 1, "pass_rate": 0.5}},
+        {"id": "b", "name": "B", "ok": False, "jar": {"ok": None},
+         "l2": {"sampled": 0, "passed": 0, "pass_rate": None}},
+    ]}
+    best_d = {
+        "id": "a", "name": "A", "url": "https://x/a.json", "score": 100.0,
+        "self_contained": True, "jar": {"url": "https://x/j.jar", "ok": True, "size": 100000},
+        "l2": {"sampled": 2, "passed": 1, "pass_rate": 0.5},
+        "candidates": [{"id": "a", "name": "A", "score": 100.0,
+                        "self_contained": True, "url": "https://x/a.json"}],
+    }
+    jr = {"summary": {"total": 1, "ok": 0, "dead": 1}, "jars": {"https://x/j.jar": False}}
+    md = render_health_block(best_d, jr, st)
+    assert "推荐单源：A" in md and "1/2 通过 · 50%" in md and "https://x/j.jar" in md, md
     print("[SELFTEST] 全部通过")
 
 
 README_PATH = os.path.join(ROOT, "README.md")
 STATUS_START = "<!-- STATUS_START -->"
 STATUS_END = "<!-- STATUS_END -->"
+HEALTH_START = "<!-- HEALTH_START -->"
+HEALTH_END = "<!-- HEALTH_END -->"
 
 
 def _fmt_jar(jar):
@@ -558,6 +577,96 @@ def update_readme(status, ok_count, total):
     prefix = readme.split(STATUS_START, 1)[0]
     suffix = readme.split(STATUS_END, 1)[1]
     new_readme = f"{prefix}{STATUS_START}\n{block}\n{STATUS_END}{suffix}"
+    with open(README_PATH, "w", encoding="utf-8") as f:
+        f.write(new_readme)
+
+
+def _fmt_score(score):
+    return f"{score:.1f}" if isinstance(score, (int, float)) else "—"
+
+
+def render_health_block(best, jar_report, status):
+    """生成 README 体检面板 Markdown：汇总指标 + 推荐单源 + 候选 Top5 + 失效 jar。"""
+    sources = status.get("sources", []) or []
+    total = len(sources)
+    ok_n = sum(1 for s in sources if s.get("ok"))
+    jar_sum = (jar_report or {}).get("summary") or {}
+    jar_total = jar_sum.get("total", 0)
+    jar_ok = jar_sum.get("ok", 0)
+    sampled = [
+        s for s in sources
+        if isinstance(s.get("l2"), dict) and s["l2"].get("sampled")
+    ]
+    l2_sampled = sum(s["l2"].get("sampled", 0) for s in sampled)
+    l2_passed = sum(s["l2"].get("passed", 0) for s in sampled)
+    l2_txt = (
+        f"{l2_passed}/{l2_sampled} 通过 · {l2_passed / l2_sampled:.0%}"
+        if l2_sampled else "—"
+    )
+    self_n = sum(1 for s in sources if s.get("self_contained"))
+
+    lines = []
+    lines.append(f"> 🩺 **体检面板** · 更新于 {status.get('updated_at', '—')}（北京时间）")
+    lines.append(">")
+    lines.append(
+        f"> 抓取成功 **{ok_n}/{total}** ｜ spider jar 可达 **{jar_ok}/{jar_total}**"
+        f" ｜ L2 站点抽样 **{len(sampled)} 个源**（{l2_txt}）｜ 自洽单仓 **{self_n}** 个"
+    )
+    lines.append("")
+
+    if isinstance(best, dict) and best.get("id"):
+        jar = best.get("jar") if isinstance(best.get("jar"), dict) else {}
+        l2 = best.get("l2") if isinstance(best.get("l2"), dict) else {}
+        self_bit = "自洽单仓 ✅" if best.get("self_contained") else "非自洽"
+        lines.append(
+            f"**⭐ 推荐单源：{best.get('name')}（`{best.get('id')}`）** —"
+            f" 评分 **{_fmt_score(best.get('score'))}** ｜ {self_bit}"
+            f" ｜ jar {_fmt_jar(jar)} ｜ L2 {_fmt_l2(l2)}"
+        )
+        lines.append("")
+        lines.append(f"直接填入 TVBox / 影视仓配置地址：`{best.get('url')}`")
+        lines.append("")
+        lines.append("| 候选 | 配置源 | 评分 | 自洽 | 配置地址 |")
+        lines.append("| --- | --- | --- | --- | --- |")
+        for i, c in enumerate(best.get("candidates") or [], 1):
+            mark = "⭐" if i == 1 else str(i)
+            lines.append(
+                f"| {mark} | {c.get('name')}（`{c.get('id')}`） | {_fmt_score(c.get('score'))}"
+                f" | {'✅' if c.get('self_contained') else '—'} | `{c.get('url')}` |"
+            )
+    else:
+        lines.append("_本次没有可推荐的源。_")
+    lines.append("")
+
+    dead = [
+        u for u, ok in ((jar_report or {}).get("jars") or {}).items() if not ok
+    ]
+    if dead:
+        lines.append(
+            f"**❌ spider jar 不可达（{len(dead)}）**：" + "、".join(f"`{u}`" for u in dead)
+        )
+    else:
+        lines.append("**✅ 全部 spider jar 可达**")
+    lines.append("")
+    lines.append(
+        "原始数据：[`best.json`](output/best.json) · [`jar_health.json`](output/jar_health.json)"
+        " · [`status.json`](output/status.json)"
+    )
+    return "\n".join(lines)
+
+
+def update_readme_health(best, jar_report, status):
+    """把体检面板写回 README（在 HEALTH_START/END 标记之间）。"""
+    if not os.path.exists(README_PATH):
+        return
+    with open(README_PATH, "r", encoding="utf-8") as f:
+        readme = f.read()
+    if HEALTH_START not in readme or HEALTH_END not in readme:
+        return  # 未放置标记则不改动
+    block = render_health_block(best, jar_report, status)
+    prefix = readme.split(HEALTH_START, 1)[0]
+    suffix = readme.split(HEALTH_END, 1)[1]
+    new_readme = f"{prefix}{HEALTH_START}\n{block}\n{HEALTH_END}{suffix}"
     with open(README_PATH, "w", encoding="utf-8") as f:
         f.write(new_readme)
 
@@ -1001,6 +1110,7 @@ def main() -> int:
     total = len(cfg.get("sources", []))
     write_badge(ok_count, total)
     update_readme(status, ok_count, total)
+    update_readme_health(best, jar_report, status)
 
     print("\n" + "=" * 50)
     print(f"本次更新：{ok_count}/{total} 个源成功")
