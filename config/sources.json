@@ -195,6 +195,13 @@
       "urls": [
         "https://box.521986.xyz/cfg?u=https%3A%2F%2Fcdn.521986.xyz%2Fjxyang2025%2Ftvbox-ysc-config%2Fmain%2Fconfig%2Fauto.json"
       ]
+    },
+    {
+      "id": "wx20",
+      "name": "自动",
+      "urls": [
+        "https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/config/auto.json"
+      ]
     }
   ]
 }

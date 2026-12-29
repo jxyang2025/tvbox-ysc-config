@@ -1,12 +1,13 @@
 {
-  "updated_at": "2026-12-29 14:24:42",
+  "updated_at": "2026-12-29 17:20:52",
   "summary": {
-    "total": 26,
-    "ok": 24,
-    "dead": 2
+    "total": 28,
+    "ok": 25,
+    "dead": 3
   },
   "jars": {
     "http://150.158.52.248/tgyg/spider.jar": true,
+    "http://550.3vcn.work/lib/fan.txt": false,
     "http://home.jundie.top:81/jar/top98_1.jar": false,
     "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg": true,
     "https://android.lushunming.qzz.io/jar/custom_spider.jar": true,
@@ -21,6 +22,7 @@
     "https://g.3344550.xyz/https:/raw.githubusercontent.com/jigedos/1024/master/spider2.jar": true,
     "https://gh-proxy.com/https://raw.githubusercontent.com/youhunwl/TVBox/master/jar/饭太硬.jar": true,
     "https://gh-proxy.com/raw.githubusercontent.com/CandyMuj/ResourceInterface/main/TVBox/candymuj.jar": true,
+    "https://ghproxy.com/https://raw.githubusercontent.com/FongMi/CatVodSpider/main/jar/custom_spider.jar": true,
     "https://ghproxy.net/raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar": true,
     "https://img2.gelonghui.com/library/2e31d-a1b808f2-ce56-45fc-9747-9dc825f41d63.png": true,
     "https://lz.qaiu.top/parser?url=https://souluoshou.lanzouc.com/ijHi64f1682h": true,

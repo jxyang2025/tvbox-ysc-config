@@ -1,6 +1,6 @@
 {
   "_说明": "推荐单源的评分、体检与候选元数据；可直接使用的完整配置见 output/best.json",
-  "updated_at": "2026-12-29 14:24:42",
+  "updated_at": "2026-12-29 17:20:52",
   "repo": "jxyang2025/tvbox-ysc-config",
   "id": "wx02",
   "name": "自用",
@@ -16,7 +16,7 @@
     "sampled": 4,
     "passed": 4,
     "pass_rate": 1.0,
-    "avg_ms": 530
+    "avg_ms": 244
   },
   "candidates": [
     {

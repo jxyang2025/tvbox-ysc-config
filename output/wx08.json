@@ -11,6 +11,22 @@
     {
       "name": "tvbox",
       "url": "https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/auto03.json"
+    },
+    {
+      "name": "js",
+      "url": "https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/auto04.json"
+    },
+    {
+      "name": "api",
+      "url": "https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/auto05.json"
+    },
+    {
+      "name": "index",
+      "url": "https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/auto06.json"
+    },
+    {
+      "name": "jsm",
+      "url": "https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/auto07.json"
     }
   ]
 }
