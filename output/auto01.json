@@ -183,8 +183,8 @@
   ],
   "name": "mino影视",
   "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
-  "version": "auto202612300131",
-  "updateTime": "2026-12-30 01:31 (北京时间)",
+  "version": "auto202612300800",
+  "updateTime": "2026-12-30 08:00 (北京时间)",
   "lives": [
     {
       "name": "直播｜全频道（备用）",
@@ -492,6 +492,16 @@
       "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
+      "key": "极影影院",
+      "name": "极限🆑影院",
+      "type": 3,
+      "api": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/external/ext_fastlink_5lO2Fd_3149e9bc.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "http://cmsyun2.qijiyun.vip/api.php/app/"
+    },
+    {
       "key": "4kzn",
       "name": "📖指南 • 4K · 12-27",
       "type": 3,
@@ -540,18 +550,6 @@
       "quickSearch": 1,
       "changeable": 0,
       "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
-    },
-    {
-      "key": "即刻",
-      "name": "⚫即刻原盘 ⑥ · 内置",
-      "type": 3,
-      "api": "csp_Jike",
-      "timeout": 60,
-      "style": {
-        "type": "list"
-      },
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_d095_20261122.png;md5;e46c1929e35b2d71a2156fdc5f720ec9",
-      "quickSearch": 0
     },
     {
       "key": "片帝原盘",
@@ -1069,16 +1067,6 @@
       "order_num": 0,
       "api": "http://139.155.143.79:33332/lib/drpy22.min.js",
       "ext": "http://139.155.143.79:33332/lib/腾腾.js"
-    },
-    {
-      "key": "极影影院",
-      "name": "极限🆑影院",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/external/ext_fastlink_5lO2Fd_3149e9bc.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "http://cmsyun2.qijiyun.vip/api.php/app/"
     },
     {
       "name": "洛雪 · 外部",
