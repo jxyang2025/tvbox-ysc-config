@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 17:15:46",
+  "updated_at": "2026-12-31 04:42:25",
   "repo": "jxyang2025/tvbox-ysc-config",
   "sources": [
     {
@@ -19,7 +19,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 324,
+      "fetch_ms": 395,
       "self_contained": true,
       "score": 86.3
     },
@@ -30,9 +30,9 @@
       "used_url": "https://d.kstore.dev/download/9280/wex.json",
       "error": null,
       "jar": {
-        "url": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg",
+        "url": "http://oss4liview.moji.com/thd_file/2026/12/31/6a22c7422ce04211a44f0d7e1dbc50b5.jpg",
         "ok": true,
-        "size": 1117932
+        "size": 1119315
       },
       "l2": {
         "sampled": 0,
@@ -40,7 +40,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 791,
+      "fetch_ms": 157,
       "self_contained": true,
       "score": 91.9
     },
@@ -59,9 +59,9 @@
         "sampled": 4,
         "passed": 3,
         "pass_rate": 0.75,
-        "avg_ms": 906
+        "avg_ms": 388
       },
-      "fetch_ms": 251,
+      "fetch_ms": 364,
       "self_contained": false,
       "score": 92.5
     },
@@ -80,9 +80,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 706
+        "avg_ms": 572
       },
-      "fetch_ms": 924,
+      "fetch_ms": 777,
       "self_contained": true,
       "score": 106.2
     },
@@ -99,13 +99,13 @@
       },
       "l2": {
         "sampled": 4,
-        "passed": 4,
-        "pass_rate": 1.0,
-        "avg_ms": 671
+        "passed": 3,
+        "pass_rate": 0.75,
+        "avg_ms": 216
       },
-      "fetch_ms": 186,
+      "fetch_ms": 44,
       "self_contained": false,
-      "score": 95.3
+      "score": 87.8
     },
     {
       "id": "xiaohezi",
@@ -124,7 +124,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 355,
+      "fetch_ms": 88,
       "self_contained": false,
       "score": 82.0
     },
@@ -145,7 +145,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 382,
+      "fetch_ms": 350,
       "self_contained": false,
       "score": 72.0
     },
@@ -166,9 +166,9 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 1751,
+      "fetch_ms": 1300,
       "self_contained": false,
-      "score": 65.7
+      "score": 70.5
     },
     {
       "id": "wx01",
@@ -187,7 +187,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 243,
+      "fetch_ms": 211,
       "self_contained": true,
       "score": 86.9
     },
@@ -206,9 +206,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 828
+        "avg_ms": 414
       },
-      "fetch_ms": 151,
+      "fetch_ms": 137,
       "self_contained": true,
       "score": 110.0
     },
@@ -229,7 +229,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 109,
+      "fetch_ms": 163,
       "self_contained": true,
       "score": 92.0
     },
@@ -248,9 +248,9 @@
         "sampled": 4,
         "passed": 3,
         "pass_rate": 0.75,
-        "avg_ms": 1382
+        "avg_ms": 1267
       },
-      "fetch_ms": 525,
+      "fetch_ms": 484,
       "self_contained": true,
       "score": 96.8
     },
@@ -269,9 +269,9 @@
         "sampled": 1,
         "passed": 1,
         "pass_rate": 1.0,
-        "avg_ms": 516
+        "avg_ms": 58
       },
-      "fetch_ms": 522,
+      "fetch_ms": 461,
       "self_contained": true,
       "score": 107.4
     },
@@ -292,7 +292,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 163,
+      "fetch_ms": 121,
       "self_contained": false,
       "score": 79.7
     },
@@ -304,8 +304,8 @@
       "error": null,
       "jar": {
         "url": "https://lz.qaiu.top/parser?url=https://souluoshou.lanzouc.com/ijHi64f1682h",
-        "ok": false,
-        "size": null
+        "ok": true,
+        "size": 2367746
       },
       "l2": {
         "sampled": 0,
@@ -313,9 +313,9 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 448,
-      "self_contained": false,
-      "score": 74.9
+      "fetch_ms": 383,
+      "self_contained": true,
+      "score": 84.9
     },
     {
       "id": "wx10",
@@ -334,7 +334,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 187,
+      "fetch_ms": 217,
       "self_contained": false,
       "score": 72.0
     },
@@ -353,9 +353,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 976
+        "avg_ms": 582
       },
-      "fetch_ms": 186,
+      "fetch_ms": 132,
       "self_contained": true,
       "score": 103.6
     },
@@ -376,7 +376,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 980,
+      "fetch_ms": 678,
       "self_contained": false,
       "score": 74.4
     },
@@ -395,9 +395,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 471
+        "avg_ms": 223
       },
-      "fetch_ms": 183,
+      "fetch_ms": 249,
       "self_contained": true,
       "score": 110.0
     },
@@ -416,9 +416,9 @@
         "sampled": 1,
         "passed": 1,
         "pass_rate": 1.0,
-        "avg_ms": 810
+        "avg_ms": 114
       },
-      "fetch_ms": 350,
+      "fetch_ms": 355,
       "self_contained": true,
       "score": 103.7
     },
@@ -439,7 +439,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 85,
+      "fetch_ms": 67,
       "self_contained": true,
       "score": 86.3
     },
@@ -460,7 +460,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 161,
+      "fetch_ms": 194,
       "self_contained": true,
       "score": 88.4
     },
@@ -481,7 +481,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 71,
+      "fetch_ms": 66,
       "self_contained": true,
       "score": 90.8
     },
@@ -510,7 +510,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 135,
+      "fetch_ms": 231,
       "self_contained": true,
       "score": 86.3
     },
@@ -531,7 +531,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 130,
+      "fetch_ms": 142,
       "self_contained": false,
       "score": 72.9
     },
@@ -552,7 +552,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 326,
+      "fetch_ms": 294,
       "self_contained": false,
       "score": 72.0
     },
@@ -573,7 +573,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 116,
+      "fetch_ms": 148,
       "self_contained": false,
       "score": 72.0
     },
@@ -586,7 +586,7 @@
       "auto": true,
       "via": "discover",
       "jar": {
-        "url": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg",
+        "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg",
         "ok": true,
         "size": 1117932
       },
@@ -594,9 +594,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 941
+        "avg_ms": 900
       },
-      "fetch_ms": 130,
+      "fetch_ms": 201,
       "self_contained": false,
       "score": 100.0
     },
@@ -617,11 +617,11 @@
         "sampled": 4,
         "passed": 1,
         "pass_rate": 0.25,
-        "avg_ms": 1794
+        "avg_ms": 3669
       },
-      "fetch_ms": 13090,
+      "fetch_ms": 825,
       "self_contained": false,
-      "score": 59.3
+      "score": 77.5
     },
     {
       "id": "auto03",
@@ -642,7 +642,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 210,
+      "fetch_ms": 154,
       "self_contained": true,
       "score": 87.5
     },
@@ -665,9 +665,9 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 2936,
+      "fetch_ms": 595,
       "self_contained": true,
-      "score": 80.2
+      "score": 92.0
     },
     {
       "id": "auto05",
@@ -686,9 +686,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 767
+        "avg_ms": 1060
       },
-      "fetch_ms": 80,
+      "fetch_ms": 39,
       "self_contained": true,
       "score": 109.3
     },
@@ -703,7 +703,7 @@
       "jar": {
         "url": "https://android.lushunming.qzz.io/jar/custom_spider.jar",
         "ok": true,
-        "size": 513846
+        "size": 511971
       },
       "l2": {
         "sampled": 0,
@@ -711,9 +711,9 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 2239,
+      "fetch_ms": 1130,
       "self_contained": true,
-      "score": 77.3
+      "score": 86.6
     },
     {
       "id": "auto07",
@@ -732,9 +732,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 988
+        "avg_ms": 1660
       },
-      "fetch_ms": 210,
+      "fetch_ms": 232,
       "self_contained": false,
       "score": 94.6
     },
@@ -757,7 +757,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 522,
+      "fetch_ms": 188,
       "self_contained": true,
       "score": 92.0
     },
@@ -778,11 +778,11 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 286
+        "avg_ms": 232
       },
-      "fetch_ms": 1894,
+      "fetch_ms": 720,
       "self_contained": false,
-      "score": 92.7
+      "score": 100.0
     },
     {
       "id": "auto18",
@@ -801,9 +801,9 @@
         "sampled": 4,
         "passed": 2,
         "pass_rate": 0.5,
-        "avg_ms": 1731
+        "avg_ms": 2110
       },
-      "fetch_ms": 117,
+      "fetch_ms": 97,
       "self_contained": false,
       "score": 85.0
     },
@@ -826,7 +826,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 709,
+      "fetch_ms": 528,
       "self_contained": true,
       "score": 90.8
     },
@@ -847,9 +847,9 @@
         "sampled": 1,
         "passed": 1,
         "pass_rate": 1.0,
-        "avg_ms": 658
+        "avg_ms": 604
       },
-      "fetch_ms": 75,
+      "fetch_ms": 35,
       "self_contained": true,
       "score": 104.8
     },
@@ -872,7 +872,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 101,
+      "fetch_ms": 128,
       "self_contained": false,
       "score": 74.3
     },
@@ -887,7 +887,7 @@
       "jar": {
         "url": "https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox2@main/img/index%E5%A4%87%E7%94%A8.jpg",
         "ok": true,
-        "size": null
+        "size": 1118500
       },
       "l2": {
         "sampled": 0,
@@ -895,7 +895,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 553,
+      "fetch_ms": 602,
       "self_contained": false,
       "score": 73.2
     },
@@ -918,7 +918,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 186,
+      "fetch_ms": 77,
       "self_contained": true,
       "score": 92.0
     },
@@ -939,9 +939,9 @@
         "sampled": 4,
         "passed": 3,
         "pass_rate": 0.75,
-        "avg_ms": 614
+        "avg_ms": 682
       },
-      "fetch_ms": 163,
+      "fetch_ms": 87,
       "self_contained": true,
       "score": 102.5
     },
@@ -962,9 +962,9 @@
         "sampled": 4,
         "passed": 3,
         "pass_rate": 0.75,
-        "avg_ms": 569
+        "avg_ms": 663
       },
-      "fetch_ms": 252,
+      "fetch_ms": 97,
       "self_contained": true,
       "score": 102.5
     },
@@ -985,9 +985,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 423
+        "avg_ms": 2213
       },
-      "fetch_ms": 186,
+      "fetch_ms": 115,
       "self_contained": true,
       "score": 110.0
     },
@@ -1008,9 +1008,9 @@
         "sampled": 4,
         "passed": 3,
         "pass_rate": 0.75,
-        "avg_ms": 380
+        "avg_ms": 506
       },
-      "fetch_ms": 148,
+      "fetch_ms": 151,
       "self_contained": true,
       "score": 102.5
     },
@@ -1033,7 +1033,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 1201,
+      "fetch_ms": 729,
       "self_contained": true,
       "score": 86.8
     }
