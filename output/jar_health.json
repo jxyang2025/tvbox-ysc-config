@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-31 04:38:21",
+  "updated_at": "2026-12-31 17:10:04",
   "summary": {
     "total": 38,
-    "ok": 35,
-    "dead": 3
+    "ok": 32,
+    "dead": 6
   },
   "jars": {
     "http://150.158.52.248/tgyg/spider.jar": true,
@@ -17,7 +17,7 @@
     "https://cdn.521986.xyz/gh/qist/tvbox/master/xiaosa/spider.jar": true,
     "https://cdn.521986.xyz/yw88075/tvbox/main/HeChengChaXiu.jar": true,
     "https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox2@main/img/index%E5%A4%87%E7%94%A8.jpg": true,
-    "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg": true,
+    "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg": true,
     "https://clun.top/pg.jar": true,
     "https://d.kstore.dev/download/4127/Jar/分享者0.zip": true,
     "https://fs-im-kefu.7moor-fs1.com/29397395/4d2c3f00-7d4c-11e5-af15-41bf63ae4ea0/1707044072121/fan.txt": false,
@@ -32,7 +32,7 @@
     "https://ghproxy.net/raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar": true,
     "https://img2.gelonghui.com/library/2e31d-a1b808f2-ce56-45fc-9747-9dc825f41d63.png": true,
     "https://jiekou.netlify.app/svip.jar": true,
-    "https://lz.qaiu.top/parser?url=https://souluoshou.lanzouc.com/ijHi64f1682h": true,
+    "https://lz.qaiu.top/parser?url=https://souluoshou.lanzouc.com/ijHi64f1682h": false,
     "https://nos.netease.com/vcloud-statistic/nrtc/20d9be9e-6e7e-4810-b28a-5be787f56862.png": true,
     "https://nos.netease.com/vcloud-statistic/nrtc/e9f0b09b-f21d-4da7-935d-5c23f864a50b.png": true,
     "https://raw.githubusercontent.com/chitue/dongliTV/main/jar/dongli-spider.jar": true,
@@ -41,8 +41,8 @@
     "https://szyyds.cn/tv/x.jpg": true,
     "https://tv.203511.xyz/jar/fan.txt": true,
     "https://tv.菜妮丝.top/jar/fty1016.jar": true,
-    "https://www.252035.xyz/p/pg.jar": true,
-    "https://www.252035.xyz/z/custom_spider.jar": true,
+    "https://www.252035.xyz/p/pg.jar": false,
+    "https://www.252035.xyz/z/custom_spider.jar": false,
     "https://ztha.top/TVBox/ztha.jar": true
   }
 }
