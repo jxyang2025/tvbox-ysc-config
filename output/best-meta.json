@@ -1,6 +1,6 @@
 {
   "_说明": "推荐单源的评分、体检与候选元数据；可直接使用的完整配置见 output/best.json",
-  "updated_at": "2026-12-31 17:10:04",
+  "updated_at": "2027-01-01 04:50:22",
   "repo": "jxyang2025/tvbox-ysc-config",
   "id": "wx02",
   "name": "自用",
@@ -16,7 +16,7 @@
     "sampled": 4,
     "passed": 4,
     "pass_rate": 1.0,
-    "avg_ms": 446
+    "avg_ms": 614
   },
   "candidates": [
     {
@@ -50,7 +50,7 @@
     {
       "id": "xiaoma",
       "name": "小马",
-      "score": 105.8,
+      "score": 106.2,
       "self_contained": true,
       "url": "https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/xiaoma.json"
     }

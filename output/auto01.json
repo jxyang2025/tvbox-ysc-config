@@ -183,13 +183,13 @@
   ],
   "name": "mino影视",
   "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
-  "version": "auto202612311510",
-  "updateTime": "2026-12-31 15:10 (北京时间)",
+  "version": "auto202612312039",
+  "updateTime": "2026-12-31 20:39 (北京时间)",
   "lives": [
     {
       "name": "直播｜全频道（备用）",
       "type": 0,
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/live_all_clean.m3u",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/live_all_clean_20261231.m3u",
       "playerType": 2,
       "timeout": 20
     },
@@ -585,7 +585,7 @@
       "name": "荐片影视｜初忆 · 内置",
       "api": "csp_JianPian",
       "type": 3,
-      "ext": "{\"site\":[\"https://www.zxfmj.com\"]}",
+      "ext": "{\"site\":[\"https://h5.jianpianips1.com\",\"http://www.zxfmj.com\"]}",
       "searchable": 0,
       "quickSearch": 0,
       "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_cfgfix_20261227.jpg;md5;9e2b0a82749e6b7057b73038fcf459b7"

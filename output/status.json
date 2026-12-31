@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 17:17:29",
+  "updated_at": "2027-01-01 04:56:09",
   "repo": "jxyang2025/tvbox-ysc-config",
   "sources": [
     {
@@ -19,7 +19,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 612,
+      "fetch_ms": 874,
       "self_contained": true,
       "score": 86.3
     },
@@ -40,7 +40,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 805,
+      "fetch_ms": 766,
       "self_contained": true,
       "score": 91.9
     },
@@ -59,9 +59,9 @@
         "sampled": 4,
         "passed": 3,
         "pass_rate": 0.75,
-        "avg_ms": 332
+        "avg_ms": 797
       },
-      "fetch_ms": 310,
+      "fetch_ms": 89,
       "self_contained": false,
       "score": 92.5
     },
@@ -80,11 +80,11 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 1070
+        "avg_ms": 1025
       },
-      "fetch_ms": 1222,
+      "fetch_ms": 1171,
       "self_contained": true,
-      "score": 105.8
+      "score": 106.2
     },
     {
       "id": "4k",
@@ -101,9 +101,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 631
+        "avg_ms": 620
       },
-      "fetch_ms": 181,
+      "fetch_ms": 165,
       "self_contained": false,
       "score": 95.3
     },
@@ -124,7 +124,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 341,
+      "fetch_ms": 562,
       "self_contained": false,
       "score": 82.0
     },
@@ -145,7 +145,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 327,
+      "fetch_ms": 332,
       "self_contained": false,
       "score": 72.0
     },
@@ -166,9 +166,9 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 1646,
+      "fetch_ms": 1809,
       "self_contained": false,
-      "score": 66.6
+      "score": 65.3
     },
     {
       "id": "wx01",
@@ -187,7 +187,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 250,
+      "fetch_ms": 234,
       "self_contained": true,
       "score": 86.9
     },
@@ -206,9 +206,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 446
+        "avg_ms": 614
       },
-      "fetch_ms": 405,
+      "fetch_ms": 200,
       "self_contained": true,
       "score": 110.0
     },
@@ -229,7 +229,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 179,
+      "fetch_ms": 168,
       "self_contained": true,
       "score": 92.0
     },
@@ -238,7 +238,7 @@
       "name": "真心",
       "ok": true,
       "used_url": "(缓存)",
-      "error": "HTTPSConnectionPool(host='www.252035.xyz', port=443): Max retries exceeded with url: /z/FongMi.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.252035.xyz', port=443) at 0x7fcdd78ce650>, 'Connection to www.252035.xyz timed out. (connect timeout=15)'))",
+      "error": "HTTPSConnectionPool(host='www.252035.xyz', port=443): Max retries exceeded with url: /z/FongMi.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.252035.xyz', port=443) at 0x7f204febf490>, 'Connection to www.252035.xyz timed out. (connect timeout=15)'))",
       "cached": true,
       "jar": {
         "url": "https://www.252035.xyz/z/custom_spider.jar",
@@ -249,7 +249,7 @@
         "sampled": 4,
         "passed": 3,
         "pass_rate": 0.75,
-        "avg_ms": 1961
+        "avg_ms": 1641
       },
       "self_contained": false,
       "score": 66.8
@@ -259,7 +259,7 @@
       "name": "PG",
       "ok": true,
       "used_url": "(缓存)",
-      "error": "HTTPSConnectionPool(host='www.252035.xyz', port=443): Max retries exceeded with url: /p/jsm.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.252035.xyz', port=443) at 0x7fcdd78ebd90>, 'Connection to www.252035.xyz timed out. (connect timeout=15)'))",
+      "error": "HTTPSConnectionPool(host='www.252035.xyz', port=443): Max retries exceeded with url: /p/jsm.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.252035.xyz', port=443) at 0x7f204fe92f90>, 'Connection to www.252035.xyz timed out. (connect timeout=15)'))",
       "cached": true,
       "jar": {
         "url": "https://www.252035.xyz/p/pg.jar",
@@ -270,7 +270,7 @@
         "sampled": 1,
         "passed": 1,
         "pass_rate": 1.0,
-        "avg_ms": 384
+        "avg_ms": 456
       },
       "self_contained": false,
       "score": 77.4
@@ -292,7 +292,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 98,
+      "fetch_ms": 159,
       "self_contained": false,
       "score": 79.7
     },
@@ -304,8 +304,8 @@
       "error": null,
       "jar": {
         "url": "https://lz.qaiu.top/parser?url=https://souluoshou.lanzouc.com/ijHi64f1682h",
-        "ok": false,
-        "size": null
+        "ok": true,
+        "size": 2367746
       },
       "l2": {
         "sampled": 0,
@@ -313,9 +313,9 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 382,
-      "self_contained": false,
-      "score": 74.9
+      "fetch_ms": 908,
+      "self_contained": true,
+      "score": 84.9
     },
     {
       "id": "wx10",
@@ -334,7 +334,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 226,
+      "fetch_ms": 300,
       "self_contained": false,
       "score": 72.0
     },
@@ -353,9 +353,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 670
+        "avg_ms": 924
       },
-      "fetch_ms": 201,
+      "fetch_ms": 152,
       "self_contained": true,
       "score": 103.6
     },
@@ -376,9 +376,9 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 1437,
+      "fetch_ms": 773,
       "self_contained": false,
-      "score": 71.1
+      "score": 74.4
     },
     {
       "id": "wx13",
@@ -395,9 +395,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 489
+        "avg_ms": 722
       },
-      "fetch_ms": 130,
+      "fetch_ms": 265,
       "self_contained": true,
       "score": 110.0
     },
@@ -416,9 +416,9 @@
         "sampled": 1,
         "passed": 1,
         "pass_rate": 1.0,
-        "avg_ms": 701
+        "avg_ms": 1037
       },
-      "fetch_ms": 307,
+      "fetch_ms": 219,
       "self_contained": true,
       "score": 103.7
     },
@@ -439,7 +439,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 84,
+      "fetch_ms": 75,
       "self_contained": true,
       "score": 86.3
     },
@@ -460,7 +460,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 158,
+      "fetch_ms": 123,
       "self_contained": true,
       "score": 88.4
     },
@@ -481,7 +481,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 76,
+      "fetch_ms": 69,
       "self_contained": true,
       "score": 90.8
     },
@@ -510,7 +510,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 190,
+      "fetch_ms": 251,
       "self_contained": true,
       "score": 86.3
     },
@@ -531,7 +531,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 156,
+      "fetch_ms": 127,
       "self_contained": false,
       "score": 72.9
     },
@@ -552,7 +552,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 315,
+      "fetch_ms": 269,
       "self_contained": false,
       "score": 72.0
     },
@@ -573,7 +573,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 150,
+      "fetch_ms": 147,
       "self_contained": false,
       "score": 72.0
     },
@@ -594,9 +594,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 1152
+        "avg_ms": 670
       },
-      "fetch_ms": 128,
+      "fetch_ms": 152,
       "self_contained": false,
       "score": 100.0
     },
@@ -617,9 +617,9 @@
         "sampled": 4,
         "passed": 1,
         "pass_rate": 0.25,
-        "avg_ms": 2338
+        "avg_ms": 1793
       },
-      "fetch_ms": 782,
+      "fetch_ms": 710,
       "self_contained": false,
       "score": 77.5
     },
@@ -642,7 +642,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 305,
+      "fetch_ms": 141,
       "self_contained": true,
       "score": 87.5
     },
@@ -665,9 +665,9 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 1542,
+      "fetch_ms": 346,
       "self_contained": true,
-      "score": 87.6
+      "score": 92.0
     },
     {
       "id": "auto05",
@@ -686,9 +686,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 4714
+        "avg_ms": 916
       },
-      "fetch_ms": 136,
+      "fetch_ms": 80,
       "self_contained": true,
       "score": 109.3
     },
@@ -711,9 +711,9 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 2260,
+      "fetch_ms": 2406,
       "self_contained": true,
-      "score": 77.2
+      "score": 76.6
     },
     {
       "id": "auto07",
@@ -732,9 +732,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 3546
+        "avg_ms": 1639
       },
-      "fetch_ms": 116,
+      "fetch_ms": 229,
       "self_contained": false,
       "score": 94.6
     },
@@ -757,7 +757,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 147,
+      "fetch_ms": 200,
       "self_contained": true,
       "score": 92.0
     },
@@ -778,11 +778,11 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 366
+        "avg_ms": 365
       },
-      "fetch_ms": 3261,
+      "fetch_ms": 2607,
       "self_contained": false,
-      "score": 87.4
+      "score": 89.2
     },
     {
       "id": "auto18",
@@ -801,9 +801,9 @@
         "sampled": 4,
         "passed": 2,
         "pass_rate": 0.5,
-        "avg_ms": 2454
+        "avg_ms": 1260
       },
-      "fetch_ms": 284,
+      "fetch_ms": 104,
       "self_contained": false,
       "score": 85.0
     },
@@ -826,7 +826,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 414,
+      "fetch_ms": 667,
       "self_contained": true,
       "score": 90.8
     },
@@ -847,9 +847,9 @@
         "sampled": 1,
         "passed": 1,
         "pass_rate": 1.0,
-        "avg_ms": 673
+        "avg_ms": 806
       },
-      "fetch_ms": 44,
+      "fetch_ms": 88,
       "self_contained": true,
       "score": 104.8
     },
@@ -872,7 +872,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 134,
+      "fetch_ms": 85,
       "self_contained": false,
       "score": 74.3
     },
@@ -885,7 +885,7 @@
       "auto": true,
       "via": "harvest",
       "jar": {
-        "url": "https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox2@main/img/index%E5%A4%87%E7%94%A8.jpg",
+        "url": "https://ncstatic-file.clewm.net/rsrc/2026/1231/19/f9e71f4d7f974e5295efb46191a7250b.jpg",
         "ok": true,
         "size": 1118500
       },
@@ -895,7 +895,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 560,
+      "fetch_ms": 654,
       "self_contained": false,
       "score": 73.2
     },
@@ -918,7 +918,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 195,
+      "fetch_ms": 172,
       "self_contained": true,
       "score": 92.0
     },
@@ -939,9 +939,9 @@
         "sampled": 4,
         "passed": 3,
         "pass_rate": 0.75,
-        "avg_ms": 1065
+        "avg_ms": 647
       },
-      "fetch_ms": 265,
+      "fetch_ms": 185,
       "self_contained": true,
       "score": 102.5
     },
@@ -962,9 +962,9 @@
         "sampled": 4,
         "passed": 3,
         "pass_rate": 0.75,
-        "avg_ms": 514
+        "avg_ms": 565
       },
-      "fetch_ms": 201,
+      "fetch_ms": 335,
       "self_contained": true,
       "score": 102.5
     },
@@ -985,9 +985,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 2623
+        "avg_ms": 2707
       },
-      "fetch_ms": 133,
+      "fetch_ms": 196,
       "self_contained": true,
       "score": 110.0
     },
@@ -1002,17 +1002,17 @@
       "jar": {
         "url": "https://clun.top/pg.jar",
         "ok": true,
-        "size": 4742291
+        "size": 4743478
       },
       "l2": {
         "sampled": 4,
-        "passed": 2,
-        "pass_rate": 0.5,
-        "avg_ms": 298
+        "passed": 3,
+        "pass_rate": 0.75,
+        "avg_ms": 617
       },
-      "fetch_ms": 167,
+      "fetch_ms": 132,
       "self_contained": true,
-      "score": 95.0
+      "score": 102.5
     },
     {
       "id": "auto15",
@@ -1033,9 +1033,9 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 1167,
+      "fetch_ms": 1398,
       "self_contained": true,
-      "score": 86.8
+      "score": 84.0
     }
   ]
 }

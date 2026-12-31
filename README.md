@@ -14,9 +14,9 @@
 ### 🩺 体检面板与推荐单源
 
 <!-- HEALTH_START -->
-> 🩺 **体检面板** · 更新于 2026-12-31 17:17:29（北京时间）
+> 🩺 **体检面板** · 更新于 2027-01-01 04:56:09（北京时间）
 >
-> 抓取成功 **48/48** ｜ spider jar 可达 **32/38** ｜ L2 站点抽样 **20 个源**（60/71 通过 · 85%）｜ 自洽单仓 **26** 个 ｜ 自动源 **20/20**（发现 14 · 晋升 6）
+> 抓取成功 **48/48** ｜ spider jar 可达 **33/38** ｜ L2 站点抽样 **20 个源**（61/71 通过 · 86%）｜ 自洽单仓 **27** 个 ｜ 自动源 **20/20**（发现 14 · 晋升 6）
 
 **⭐ 推荐单源：自用（`wx02`）** — 评分 **110.0** ｜ 自洽单仓 ✅ ｜ jar ✅ 1.7MB ｜ L2 4/4（100%）
 
@@ -28,9 +28,9 @@
 | 2 | 心魔（`wx13`） | 110.0 | ✅ | `https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/wx13.json` |
 | 3 | 心魔📚在线（`auto14`） | 110.0 | ✅ | `https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/auto14.json` |
 | 4 | api（`auto05`） | 109.3 | ✅ | `https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/auto05.json` |
-| 5 | 小马（`xiaoma`） | 105.8 | ✅ | `https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/xiaoma.json` |
+| 5 | 小马（`xiaoma`） | 106.2 | ✅ | `https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/xiaoma.json` |
 
-**❌ spider jar 不可达（6）**：`http://550.3vcn.work/lib/fan.txt`、`http://home.jundie.top:81/jar/top98_1.jar`、`https://fs-im-kefu.7moor-fs1.com/29397395/4d2c3f00-7d4c-11e5-af15-41bf63ae4ea0/1707044072121/fan.txt`、`https://lz.qaiu.top/parser?url=https://souluoshou.lanzouc.com/ijHi64f1682h`、`https://www.252035.xyz/p/pg.jar`、`https://www.252035.xyz/z/custom_spider.jar`
+**❌ spider jar 不可达（5）**：`http://550.3vcn.work/lib/fan.txt`、`http://home.jundie.top:81/jar/top98_1.jar`、`https://fs-im-kefu.7moor-fs1.com/29397395/4d2c3f00-7d4c-11e5-af15-41bf63ae4ea0/1707044072121/fan.txt`、`https://www.252035.xyz/p/pg.jar`、`https://www.252035.xyz/z/custom_spider.jar`
 
 原始数据：[`best-meta.json`](output/best-meta.json) · [`jar_health.json`](output/jar_health.json) · [`status.json`](output/status.json)
 <!-- HEALTH_END -->
@@ -38,28 +38,28 @@
 ### 📋 各源抓取状态
 
 <!-- STATUS_START -->
-> 🔄 最近更新：2026-12-31 17:17:29（北京时间） · 主源成功 **28/28** · 自动源 **20/20**
+> 🔄 最近更新：2027-01-01 04:56:09（北京时间） · 主源成功 **28/28** · 自动源 **20/20**
 
 | 配置源 | 状态 | spider jar | 站点抽样 | 评分 | 使用地址 |
 | --- | --- | --- | --- | --- | --- |
 | 肥猫 | ✅ 成功 | ✅ 618KB | — | 86.3 | `http://肥猫.net/tv` |
 | 王二小 | ✅ 成功 | ✅ 1.1MB | — | 91.9 | `https://d.kstore.dev/download/9280/wex.json` |
 | 老刘备 | ✅ 成功 | ✅ 670KB | 3/4（75%） | 92.5 | `https://raw.liucn.cc/box/m.json` |
-| 小马 | ✅ 成功 | ✅ | 4/4（100%） | 105.8 | `https://szyyds.cn/tv/x.json` |
+| 小马 | ✅ 成功 | ✅ | 4/4（100%） | 106.2 | `https://szyyds.cn/tv/x.json` |
 | 4K小盒子 | ✅ 成功 | ❌ 不可达 | 4/4（100%） | 95.3 | `http://xhztv.top/4k.json` |
 | 小盒子单仓 | ✅ 成功 | ✅ 1.9MB | — | 82.0 | `http://xhztv.top/xhz` |
 | 拾光多仓 | ✅ 成功 | — | — | 72.0 | `http://xmbjm.fh4u.org/dc.txt` |
-| 挺好分享多仓 | ✅ 成功 | — | — | 66.6 | `http://ztha.top/TVBox/GYCK.json` |
+| 挺好分享多仓 | ✅ 成功 | — | — | 65.3 | `http://ztha.top/TVBox/GYCK.json` |
 | 🌟 饭太硬 | ✅ 成功 | ✅ 1.6MB | — | 86.9 | `https://cdn.521986.xyz/gh/qist/tvbox/master/fty.json` |
 | 自用 | ✅ 成功 | ✅ 1.7MB | 4/4（100%） | 110.0 | `https://cdn.521986.xyz/gh/qist/tvbox/master/jsm.json` |
 | 潇洒 | ✅ 成功 | ✅ 1.7MB | — | 92.0 | `https://cdn.521986.xyz/gh/qist/tvbox/master/xiaosa/api.json` |
 | 真心 | 📦 缓存 | ❌ 不可达 | 3/4（75%） | 66.8 | 上次成功配置（本次更新未抓到，沿用缓存） |
 | PG | 📦 缓存 | ❌ 不可达 | 1/1（100%） | 77.4 | 上次成功配置（本次更新未抓到，沿用缓存） |
 | 宝盒 | ✅ 成功 | ✅ 855KB | — | 79.7 | `https://gh-proxy.com/https://raw.githubusercontent.com/guot55/yg/main/pg/bh.json` |
-| 盒子迷 | ✅ 成功 | ❌ 不可达 | — | 74.9 | `https://盒子迷.top/禁止贩卖` |
+| 盒子迷 | ✅ 成功 | ✅ 2.3MB | — | 84.9 | `https://盒子迷.top/禁止贩卖` |
 | ppinx | ✅ 成功 | — | — | 72.0 | `https://cdn.521986.xyz/gh/jxyang2025/tvbox-deps/main/ppinx.json` |
 | 荐片 | ✅ 成功 | ✅ 1.3MB | 4/4（100%） | 103.6 | `https://tv.203511.xyz/0821.json` |
-| 俊于 | ✅ 成功 | ❌ 不可达 | — | 71.1 | `http://home.jundie.top:81/top98.json` |
+| 俊于 | ✅ 成功 | ❌ 不可达 | — | 74.4 | `http://home.jundie.top:81/top98.json` |
 | 心魔 | ✅ 成功 | ✅ 1.1MB | 4/4（100%） | 110.0 | `https://cdn.521986.xyz/yw88075/tvbox/main/yw.json` |
 | 菜妮丝 | ✅ 成功 | ✅ 1.2MB | 1/1（100%） | 103.7 | `https://0.wudaozhe.net/tvbox/菜妮丝.json` |
 | 大肥猫 | ✅ 成功 | ✅ 618KB | — | 86.3 | `https://0.wudaozhe.net/tvbox/%E8%82%A5%E7%8C%AB.json` |
@@ -78,12 +78,12 @@
 | mino影视（`auto01`） | 自动发现 | ✅ 成功 | ✅ 1.1MB | 4/4（100%） | 100.0 | `https://raw.githubusercontent.com/mytv2026/ysc-config/main/doubao.json` |
 | 001（`auto02`） | 自动发现 | ✅ 成功 | ✅ 776KB | 1/4（25%） | 77.5 | `https://ghproxy.net/https://raw.githubusercontent.com/maoystv/6/main/001.json` |
 | tvbox（`auto03`） | 自动发现 | ✅ 成功 | ✅ 1.1MB | — | 87.5 | `https://gh-proxy.com/https://raw.githubusercontent.com/youhunwl/TVBox/master/tvbox.json` |
-| js（`auto04`） | 自动发现 | ✅ 成功 | ✅ 2.6MB | — | 87.6 | `https://ghproxy.net/raw.githubusercontent.com/gaotianliuyun/gao/master/js.json` |
+| js（`auto04`） | 自动发现 | ✅ 成功 | ✅ 2.6MB | — | 92.0 | `https://ghproxy.net/raw.githubusercontent.com/gaotianliuyun/gao/master/js.json` |
 | api（`auto05`） | 自动发现 | ✅ 成功 | ✅ 1.1MB | 4/4（100%） | 109.3 | `https://raw.githubusercontent.com/chitue/dongliTV/main/api.json` |
-| index（`auto06`） | 自动发现 | ✅ 成功 | ✅ 502KB | — | 77.2 | `https://android.lushunming.qzz.io/json/index.json` |
+| index（`auto06`） | 自动发现 | ✅ 成功 | ✅ 502KB | — | 76.6 | `https://android.lushunming.qzz.io/json/index.json` |
 | jsm（`auto07`） | 自动发现 | ✅ 成功 | ✅ 1000KB | 4/4（100%） | 94.6 | `https://g.3344550.xyz/https://raw.githubusercontent.com/jigedos/1024/master/jsm.json` |
 | js（`auto08`） | 自动发现 | ✅ 成功 | ✅ 156KB | — | 92.0 | `https://leezn.eu.org/TVBox/js.json` |
-| wdjyys（`auto09`） | 自动发现 | ✅ 成功 | ❌ 不可达 | 4/4（100%） | 87.4 | `http://550.3vcn.work/wdjyys.json` |
+| wdjyys（`auto09`） | 自动发现 | ✅ 成功 | ❌ 不可达 | 4/4（100%） | 89.2 | `http://550.3vcn.work/wdjyys.json` |
 | 000（`auto18`） | 自动发现 | ✅ 成功 | ✅ 776KB | 2/4（50%） | 85.0 | `https://raw.githubusercontent.com/maoystv/6/main/000.json` |
 | aowu（`auto19`） | 自动发现 | ✅ 成功 | ✅ 22KB | — | 90.8 | `https://9763.kstore.vip/aowu.json` |
 | XYQTVBox（`auto20`） | 自动发现 | ✅ 成功 | ✅ 482KB | 1/1（100%） | 104.8 | `https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json` |
@@ -93,8 +93,8 @@
 | SVIP📚在线（`auto10`） | 子线晋升 | ✅ 成功 | ✅ 1.8MB | 3/4（75%） | 102.5 | `https://gh-proxy.com/https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.json` |
 | VIP📚在线（`auto11`） | 子线晋升 | ✅ 成功 | ✅ | 3/4（75%） | 102.5 | `https://jiekou.netlify.app/svip.json` |
 | 心魔📚在线（`auto14`） | 子线晋升 | ✅ 成功 | ✅ 1.1MB | 4/4（100%） | 110.0 | `https://gh-proxy.com/raw.githubusercontent.com/yw88075/tvbox/main/yw.json` |
-| Clun📚在线（`auto13`） | 子线晋升 | ✅ 成功 | ✅ 4.5MB | 2/4（50%） | 95.0 | `https://clun.top/box.json` |
-| 挺好📚在线（`auto15`） | 子线晋升 | ✅ 成功 | ✅ 1.3MB | — | 86.8 | `https://ztha.top/TVBox/thdjk.json` |
+| Clun📚在线（`auto13`） | 子线晋升 | ✅ 成功 | ✅ 4.5MB | 3/4（75%） | 102.5 | `https://clun.top/box.json` |
+| 挺好📚在线（`auto15`） | 子线晋升 | ✅ 成功 | ✅ 1.3MB | — | 84.0 | `https://ztha.top/TVBox/thdjk.json` |
 <!-- STATUS_END -->
 
 ## 二、仓库结构

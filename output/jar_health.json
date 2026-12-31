@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-31 17:10:04",
+  "updated_at": "2027-01-01 04:50:22",
   "summary": {
     "total": 38,
-    "ok": 32,
-    "dead": 6
+    "ok": 33,
+    "dead": 5
   },
   "jars": {
     "http://150.158.52.248/tgyg/spider.jar": true,
@@ -16,7 +16,6 @@
     "https://cdn.521986.xyz/gh/qist/tvbox/master/jar/spider.jar": true,
     "https://cdn.521986.xyz/gh/qist/tvbox/master/xiaosa/spider.jar": true,
     "https://cdn.521986.xyz/yw88075/tvbox/main/HeChengChaXiu.jar": true,
-    "https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox2@main/img/index%E5%A4%87%E7%94%A8.jpg": true,
     "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg": true,
     "https://clun.top/pg.jar": true,
     "https://d.kstore.dev/download/4127/Jar/分享者0.zip": true,
@@ -32,7 +31,8 @@
     "https://ghproxy.net/raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar": true,
     "https://img2.gelonghui.com/library/2e31d-a1b808f2-ce56-45fc-9747-9dc825f41d63.png": true,
     "https://jiekou.netlify.app/svip.jar": true,
-    "https://lz.qaiu.top/parser?url=https://souluoshou.lanzouc.com/ijHi64f1682h": false,
+    "https://lz.qaiu.top/parser?url=https://souluoshou.lanzouc.com/ijHi64f1682h": true,
+    "https://ncstatic-file.clewm.net/rsrc/2026/1231/19/f9e71f4d7f974e5295efb46191a7250b.jpg": true,
     "https://nos.netease.com/vcloud-statistic/nrtc/20d9be9e-6e7e-4810-b28a-5be787f56862.png": true,
     "https://nos.netease.com/vcloud-statistic/nrtc/e9f0b09b-f21d-4da7-935d-5c23f864a50b.png": true,
     "https://raw.githubusercontent.com/chitue/dongliTV/main/jar/dongli-spider.jar": true,
