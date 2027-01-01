@@ -7,7 +7,7 @@
   "sites": [
     {
       "key": "豆瓣2",
-      "name": "📢福暖四季、吉庆满堂、心想事成、岁岁安康！",
+      "name": "📢瑞雪迎新、梅开报喜、福满人间、岁岁欢愉！",
       "type": 3,
       "api": "csp_Douban",
       "searchable": 0
@@ -53,7 +53,7 @@
         ],
         "url_key": "csp_wogg1",
         "threadinfo": {
-          "chunksize": 300,
+          "chunksize": 262,
           "threads": 16
         }
       }
@@ -72,7 +72,7 @@
         ],
         "url_key": "woog2",
         "threadinfo": {
-          "chunksize": 295,
+          "chunksize": 208,
           "threads": 16
         }
       }
@@ -447,7 +447,7 @@
     {
       "name": "tv",
       "type": 0,
-      "url": "https://tv.nxog.top/m/tv/没了?ou=65",
+      "url": "https://tv.nxog.top/m/tv/没了?ou=66",
       "logo": "https://cdn.jsdmirror.com/gh/fanmingming/live@main/tv/{name}.png",
       "playerType": 2,
       "timeout": 10

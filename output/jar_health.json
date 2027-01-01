@@ -1,15 +1,15 @@
 {
-  "updated_at": "2027-01-01 17:34:09",
+  "updated_at": "2027-01-02 05:13:53",
   "summary": {
     "total": 38,
-    "ok": 33,
-    "dead": 5
+    "ok": 32,
+    "dead": 6
   },
   "jars": {
     "http://150.158.52.248/tgyg/spider.jar": true,
     "http://550.3vcn.work/lib/fan.txt": false,
     "http://home.jundie.top:81/jar/top98_1.jar": false,
-    "http://oss4liview.moji.com/thd_file/2026/12/31/6a22c7422ce04211a44f0d7e1dbc50b5.jpg": true,
+    "http://oss4liview.moji.com/thd_file/2026/12/31/6a22c7422ce04211a44f0d7e1dbc50b5.jpg": false,
     "https://android.lushunming.qzz.io/jar/custom_spider.jar": true,
     "https://bitbucket.org/guot55/ygbh/raw/main/pro/jar/vox.jar": true,
     "https://cdn.521986.xyz/gh/qist/tvbox/master/jar/fan.txt": true,
