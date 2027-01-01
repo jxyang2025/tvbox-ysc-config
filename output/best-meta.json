@@ -1,6 +1,6 @@
 {
   "_说明": "推荐单源的评分、体检与候选元数据；可直接使用的完整配置见 output/best.json",
-  "updated_at": "2027-01-01 04:50:22",
+  "updated_at": "2027-01-01 17:34:09",
   "repo": "jxyang2025/tvbox-ysc-config",
   "id": "wx02",
   "name": "自用",
@@ -10,13 +10,13 @@
   "jar": {
     "url": "https://cdn.521986.xyz/gh/qist/tvbox/master/jar/spider.jar",
     "ok": true,
-    "size": 1769748
+    "size": 1757460
   },
   "l2": {
     "sampled": 4,
     "passed": 4,
     "pass_rate": 1.0,
-    "avg_ms": 614
+    "avg_ms": 640
   },
   "candidates": [
     {

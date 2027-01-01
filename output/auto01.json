@@ -183,9 +183,16 @@
   ],
   "name": "mino影视",
   "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
-  "version": "auto202612312039",
-  "updateTime": "2026-12-31 20:39 (北京时间)",
+  "version": "auto202701011429",
+  "updateTime": "2027-01-01 14:29 (北京时间)",
   "lives": [
+    {
+      "name": "直播｜港澳台公共源（873台）",
+      "type": 0,
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_gangao_public_20270101.m3u",
+      "playerType": 2,
+      "timeout": 20
+    },
     {
       "name": "直播｜全频道（备用）",
       "type": 0,
@@ -473,10 +480,9 @@
     },
     {
       "key": "稀饭动漫",
-      "name": "🌸稀饭动漫 · 12-09",
+      "name": "[漫]樱之空动漫",
       "type": 3,
-      "api": "https://cfg.m2027.icu/py/fy_sep.py",
-      "ext": "mn=0&gl=0&yt=0&xf=xf",
+      "api": "https://cfg.m2027.icu/py/py_159.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -514,12 +520,12 @@
     },
     {
       "key": "ge_AiNewPianKu",
-      "name": "🧩🎞️盘库4K · 内置",
+      "name": "[影]37电影网",
       "type": 3,
-      "api": "https://cfg.m2027.icu/py/panku4k.py",
+      "api": "https://cfg.m2027.icu/py/py_013.py",
       "searchable": 1,
       "quickSearch": 1,
-      "timeout": 60
+      "filterable": 1
     },
     {
       "key": "AiNewPianKu",
@@ -990,54 +996,12 @@
     },
     {
       "key": "ztso_xyz_18005",
-      "name": "秒扫 4K",
+      "name": "[影]移动4K",
       "type": 3,
-      "api": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/fn_emby_media_20261229b.py",
+      "api": "https://cfg.m2027.icu/py/py_303.py",
       "searchable": 1,
       "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/spider3_fn_20261229.jar;md5;83e07fbdf15ceb9d57201bfbfe5ad818",
-      "ext": {
-        "media_kind": "fnos",
-        "library_ids": [
-          "d610f686dc13411ea1e3bb04ff7798e3",
-          "2633bb4ba2594ca7a63a1d9f3b136fe4",
-          "0b34f092282f4c19b2d1880c172359f7",
-          "4d0c4b38002f4721abb0023faabb62f2",
-          "8d99aabcb2a341839c0999d331f70886",
-          "4683462a97f641d6bc942c0907d003e1",
-          "97c6c5c172c246b1acc353a42851d993",
-          "a57735812c824982b7ea7a81476116fc",
-          "0c3e17ce8d0a46c5a4cd67a2ee634475",
-          "983e8a2abd494c8996d2460dfe3712b9",
-          "9d7b73b0eb924668bf01c2bac301fef2",
-          "8d2db9ca55484dbb907fbdf95f9e5e11",
-          "242f28d63d4d4c848a7ea72bf568c7ff",
-          "5b6976257ae74a799472dc197b392273",
-          "a5a8717998ff4567ae42ea81cc3edf55",
-          "08b1fd3430aa4a09ac6b2241125647f2",
-          "3b9519f31c9848e9bd3b6d074e93c55e",
-          "edfdbed74d2140a1b598feab56101d70",
-          "607e806bec0140a3a7b15bba8a1cf041",
-          "e5bca1b540534bc3a94c9ec8d2be56ea",
-          "1b201d37d1e3426990fa2c9871d98f54",
-          "3a70d3997da64be28711c83f213493d7",
-          "69666405cb1649caa0b121f2f7bbd4e8",
-          "df06e1754afd4501bcdb2e241df4eb12",
-          "63cbbfccaf15417a8dc27fd1c9c08b67"
-        ],
-        "server": "http://38.95.74.59:468/emby/direct-credential.php/ztso_xyz_18005/eyJ2IjoxLCJpZCI6ImNhcmRfMWFjZDg1ZTcwMjA4NjZjYSIsImlhdCI6MTc4NTU1NDM0OCwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiIzX3pHcWtzR3E5WDFlOUV2OVp4eWRvdkgifQ.9uJUEIu-fk7dDJsG1xD4YlSGg6AFCM35FvdMbZgSakY?v=b19b43c35205",
-        "usage": "http://38.95.74.59:468/emby/line-use.php/ztso_xyz_18005/eyJ2IjoxLCJpZCI6ImNhcmRfMWFjZDg1ZTcwMjA4NjZjYSIsImlhdCI6MTc4NTU1NDM0OCwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiIzX3pHcWtzR3E5WDFlOUV2OVp4eWRvdkgifQ.9uJUEIu-fk7dDJsG1xD4YlSGg6AFCM35FvdMbZgSakY?v=b19b43c35205",
-        "username": "card",
-        "password": "card",
-        "proxy": "",
-        "thread": 0,
-        "device_name": "MyComputer",
-        "client": "HillsWindows",
-        "client_version": "0.3.2",
-        "credential_ttl": 43200
-      }
+      "filterable": 1
     },
     {
       "key": "MGtv",
@@ -1370,13 +1334,12 @@
     },
     {
       "key": "py_ea94993af8",
-      "name": "🥇花卷免扫4K🥇 · 外部",
+      "name": "[影]云朵视频",
       "type": 3,
-      "api": "https://cfg.m2027.icu/py/mian4k_huajuan.py",
+      "api": "https://cfg.m2027.icu/py/py_034.py",
       "searchable": 1,
       "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1
+      "filterable": 1
     },
     {
       "key": "py_0eaa5187b6",
@@ -1582,11 +1545,12 @@
     },
     {
       "key": "py_047",
-      "name": "[影]剧集网 · 12-07",
+      "name": "[影]555影视",
       "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_047.py",
+      "api": "https://cfg.m2027.icu/py/py_015.py",
       "searchable": 1,
-      "quickSearch": 0
+      "quickSearch": 1,
+      "filterable": 1
     },
     {
       "key": "py_058",
@@ -1606,11 +1570,12 @@
     },
     {
       "key": "py_071",
-      "name": "[影]小鸡暴走 · 12-07",
+      "name": "[影]55影院",
       "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_071.py",
+      "api": "https://cfg.m2027.icu/py/py_016.py",
       "searchable": 1,
-      "quickSearch": 0
+      "quickSearch": 1,
+      "filterable": 1
     },
     {
       "key": "py_170",
@@ -1622,11 +1587,12 @@
     },
     {
       "key": "py_171",
-      "name": "[短]55短剧 · 12-07",
+      "name": "[影]第九短剧",
       "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_171.py",
+      "api": "https://cfg.m2027.icu/py/py_113.py",
       "searchable": 1,
-      "quickSearch": 0
+      "quickSearch": 1,
+      "filterable": 1
     },
     {
       "key": "py_173",
@@ -1694,11 +1660,12 @@
     },
     {
       "key": "py_182",
-      "name": "[短]毒舌短剧 · 12-07",
+      "name": "[短]牛牛短剧",
       "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_182.py",
+      "api": "https://cfg.m2027.icu/py/py_185.py",
       "searchable": 1,
-      "quickSearch": 0
+      "quickSearch": 1,
+      "filterable": 1
     },
     {
       "key": "py_183",
@@ -1764,19 +1731,21 @@
     },
     {
       "key": "py_194",
-      "name": "[音]DJ呦呦 · 12-07",
+      "name": "[音]爱听音乐",
       "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_194.py",
+      "api": "https://cfg.m2027.icu/py/py_199.py",
       "searchable": 1,
-      "quickSearch": 0
+      "quickSearch": 1,
+      "filterable": 1
     },
     {
       "key": "py_195",
-      "name": "[音]DJ哟哟 · 12-07",
+      "name": "[音]酷我",
       "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_195.py",
+      "api": "https://cfg.m2027.icu/py/py_200.py",
       "searchable": 1,
-      "quickSearch": 0
+      "quickSearch": 1,
+      "filterable": 1
     },
     {
       "key": "py_196",
@@ -1788,19 +1757,21 @@
     },
     {
       "key": "py_197",
-      "name": "[音]影子音乐 · 12-07",
+      "name": "[音]音乐聚合",
       "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_197.py",
+      "api": "https://cfg.m2027.icu/py/py_202.py",
       "searchable": 1,
-      "quickSearch": 0
+      "quickSearch": 1,
+      "filterable": 1
     },
     {
       "key": "py_005",
-      "name": "[书]275听书 · 12-07",
+      "name": "[书]悦听吧",
       "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_005.py",
+      "api": "https://cfg.m2027.icu/py/py_009.py",
       "searchable": 1,
-      "quickSearch": 0
+      "quickSearch": 1,
+      "filterable": 1
     },
     {
       "key": "py_007",

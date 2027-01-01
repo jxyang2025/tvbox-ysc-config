@@ -7,7 +7,7 @@
   "sites": [
     {
       "key": "豆瓣2",
-      "name": "📢免费仅限测试用，如有收费,直接找退款！",
+      "name": "📢福暖四季、吉庆满堂、心想事成、岁岁安康！",
       "type": 3,
       "api": "csp_Douban",
       "searchable": 0
@@ -53,7 +53,7 @@
         ],
         "url_key": "csp_wogg1",
         "threadinfo": {
-          "chunksize": 257,
+          "chunksize": 300,
           "threads": 16
         }
       }
@@ -72,7 +72,7 @@
         ],
         "url_key": "woog2",
         "threadinfo": {
-          "chunksize": 221,
+          "chunksize": 295,
           "threads": 16
         }
       }

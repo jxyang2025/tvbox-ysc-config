@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 04:56:09",
+  "updated_at": "2027-01-01 17:38:59",
   "repo": "jxyang2025/tvbox-ysc-config",
   "sources": [
     {
@@ -19,7 +19,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 874,
+      "fetch_ms": 422,
       "self_contained": true,
       "score": 86.3
     },
@@ -40,7 +40,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 766,
+      "fetch_ms": 660,
       "self_contained": true,
       "score": 91.9
     },
@@ -59,9 +59,9 @@
         "sampled": 4,
         "passed": 3,
         "pass_rate": 0.75,
-        "avg_ms": 797
+        "avg_ms": 354
       },
-      "fetch_ms": 89,
+      "fetch_ms": 168,
       "self_contained": false,
       "score": 92.5
     },
@@ -80,9 +80,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 1025
+        "avg_ms": 635
       },
-      "fetch_ms": 1171,
+      "fetch_ms": 1059,
       "self_contained": true,
       "score": 106.2
     },
@@ -101,9 +101,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 620
+        "avg_ms": 550
       },
-      "fetch_ms": 165,
+      "fetch_ms": 187,
       "self_contained": false,
       "score": 95.3
     },
@@ -124,7 +124,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 562,
+      "fetch_ms": 383,
       "self_contained": false,
       "score": 82.0
     },
@@ -145,7 +145,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 332,
+      "fetch_ms": 361,
       "self_contained": false,
       "score": 72.0
     },
@@ -166,9 +166,9 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 1809,
+      "fetch_ms": 1586,
       "self_contained": false,
-      "score": 65.3
+      "score": 67.1
     },
     {
       "id": "wx01",
@@ -187,7 +187,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 234,
+      "fetch_ms": 314,
       "self_contained": true,
       "score": 86.9
     },
@@ -200,15 +200,15 @@
       "jar": {
         "url": "https://cdn.521986.xyz/gh/qist/tvbox/master/jar/spider.jar",
         "ok": true,
-        "size": 1769748
+        "size": 1757460
       },
       "l2": {
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 614
+        "avg_ms": 640
       },
-      "fetch_ms": 200,
+      "fetch_ms": 134,
       "self_contained": true,
       "score": 110.0
     },
@@ -221,7 +221,7 @@
       "jar": {
         "url": "https://cdn.521986.xyz/gh/qist/tvbox/master/xiaosa/spider.jar",
         "ok": true,
-        "size": 1769748
+        "size": 1757460
       },
       "l2": {
         "sampled": 0,
@@ -229,7 +229,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 168,
+      "fetch_ms": 118,
       "self_contained": true,
       "score": 92.0
     },
@@ -238,18 +238,18 @@
       "name": "真心",
       "ok": true,
       "used_url": "(缓存)",
-      "error": "HTTPSConnectionPool(host='www.252035.xyz', port=443): Max retries exceeded with url: /z/FongMi.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.252035.xyz', port=443) at 0x7f204febf490>, 'Connection to www.252035.xyz timed out. (connect timeout=15)'))",
+      "error": "404 Client Error: Not Found for url: https://www.252035.xyz/z/FongMi.json",
       "cached": true,
       "jar": {
         "url": "https://www.252035.xyz/z/custom_spider.jar",
         "ok": false,
-        "size": null
+        "size": 153
       },
       "l2": {
         "sampled": 4,
         "passed": 3,
         "pass_rate": 0.75,
-        "avg_ms": 1641
+        "avg_ms": 2066
       },
       "self_contained": false,
       "score": 66.8
@@ -259,18 +259,18 @@
       "name": "PG",
       "ok": true,
       "used_url": "(缓存)",
-      "error": "HTTPSConnectionPool(host='www.252035.xyz', port=443): Max retries exceeded with url: /p/jsm.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.252035.xyz', port=443) at 0x7f204fe92f90>, 'Connection to www.252035.xyz timed out. (connect timeout=15)'))",
+      "error": "404 Client Error: Not Found for url: https://www.252035.xyz/p/jsm.json",
       "cached": true,
       "jar": {
         "url": "https://www.252035.xyz/p/pg.jar",
         "ok": false,
-        "size": null
+        "size": 153
       },
       "l2": {
         "sampled": 1,
         "passed": 1,
         "pass_rate": 1.0,
-        "avg_ms": 456
+        "avg_ms": 408
       },
       "self_contained": false,
       "score": 77.4
@@ -292,7 +292,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 159,
+      "fetch_ms": 119,
       "self_contained": false,
       "score": 79.7
     },
@@ -313,7 +313,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 908,
+      "fetch_ms": 691,
       "self_contained": true,
       "score": 84.9
     },
@@ -334,7 +334,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 300,
+      "fetch_ms": 196,
       "self_contained": false,
       "score": 72.0
     },
@@ -353,9 +353,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 924
+        "avg_ms": 940
       },
-      "fetch_ms": 152,
+      "fetch_ms": 212,
       "self_contained": true,
       "score": 103.6
     },
@@ -376,7 +376,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 773,
+      "fetch_ms": 739,
       "self_contained": false,
       "score": 74.4
     },
@@ -395,9 +395,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 722
+        "avg_ms": 426
       },
-      "fetch_ms": 265,
+      "fetch_ms": 205,
       "self_contained": true,
       "score": 110.0
     },
@@ -416,9 +416,9 @@
         "sampled": 1,
         "passed": 1,
         "pass_rate": 1.0,
-        "avg_ms": 1037
+        "avg_ms": 1137
       },
-      "fetch_ms": 219,
+      "fetch_ms": 319,
       "self_contained": true,
       "score": 103.7
     },
@@ -439,7 +439,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 75,
+      "fetch_ms": 76,
       "self_contained": true,
       "score": 86.3
     },
@@ -460,7 +460,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 123,
+      "fetch_ms": 157,
       "self_contained": true,
       "score": 88.4
     },
@@ -481,7 +481,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 69,
+      "fetch_ms": 71,
       "self_contained": true,
       "score": 90.8
     },
@@ -510,7 +510,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 251,
+      "fetch_ms": 209,
       "self_contained": true,
       "score": 86.3
     },
@@ -531,7 +531,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 127,
+      "fetch_ms": 135,
       "self_contained": false,
       "score": 72.9
     },
@@ -552,7 +552,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 269,
+      "fetch_ms": 281,
       "self_contained": false,
       "score": 72.0
     },
@@ -573,7 +573,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 147,
+      "fetch_ms": 103,
       "self_contained": false,
       "score": 72.0
     },
@@ -594,9 +594,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 670
+        "avg_ms": 1060
       },
-      "fetch_ms": 152,
+      "fetch_ms": 154,
       "self_contained": false,
       "score": 100.0
     },
@@ -617,11 +617,11 @@
         "sampled": 4,
         "passed": 1,
         "pass_rate": 0.25,
-        "avg_ms": 1793
+        "avg_ms": 6910
       },
-      "fetch_ms": 710,
+      "fetch_ms": 1516,
       "self_contained": false,
-      "score": 77.5
+      "score": 73.3
     },
     {
       "id": "auto03",
@@ -642,7 +642,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 141,
+      "fetch_ms": 224,
       "self_contained": true,
       "score": 87.5
     },
@@ -665,9 +665,9 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 346,
+      "fetch_ms": 5596,
       "self_contained": true,
-      "score": 92.0
+      "score": 76.3
     },
     {
       "id": "auto05",
@@ -686,9 +686,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 916
+        "avg_ms": 797
       },
-      "fetch_ms": 80,
+      "fetch_ms": 116,
       "self_contained": true,
       "score": 109.3
     },
@@ -711,9 +711,9 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 2406,
+      "fetch_ms": 2354,
       "self_contained": true,
-      "score": 76.6
+      "score": 76.8
     },
     {
       "id": "auto07",
@@ -732,9 +732,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 1639
+        "avg_ms": 1422
       },
-      "fetch_ms": 229,
+      "fetch_ms": 127,
       "self_contained": false,
       "score": 94.6
     },
@@ -757,7 +757,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 200,
+      "fetch_ms": 124,
       "self_contained": true,
       "score": 92.0
     },
@@ -778,11 +778,11 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 365
+        "avg_ms": 979
       },
-      "fetch_ms": 2607,
+      "fetch_ms": 4486,
       "self_contained": false,
-      "score": 89.2
+      "score": 85.3
     },
     {
       "id": "auto18",
@@ -801,9 +801,9 @@
         "sampled": 4,
         "passed": 2,
         "pass_rate": 0.5,
-        "avg_ms": 1260
+        "avg_ms": 3336
       },
-      "fetch_ms": 104,
+      "fetch_ms": 227,
       "self_contained": false,
       "score": 85.0
     },
@@ -816,7 +816,7 @@
       "auto": true,
       "via": "discover",
       "jar": {
-        "url": "https://nos.netease.com/vcloud-statistic/nrtc/20d9be9e-6e7e-4810-b28a-5be787f56862.png",
+        "url": "https://nos.netease.com/vcloud-statistic/nrtc/10cb3c2a-a527-48fd-8d88-7710800f29c6.png",
         "ok": true,
         "size": 22979
       },
@@ -826,7 +826,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 667,
+      "fetch_ms": 819,
       "self_contained": true,
       "score": 90.8
     },
@@ -847,9 +847,9 @@
         "sampled": 1,
         "passed": 1,
         "pass_rate": 1.0,
-        "avg_ms": 806
+        "avg_ms": 463
       },
-      "fetch_ms": 88,
+      "fetch_ms": 84,
       "self_contained": true,
       "score": 104.8
     },
@@ -872,7 +872,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 85,
+      "fetch_ms": 109,
       "self_contained": false,
       "score": 74.3
     },
@@ -895,7 +895,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 654,
+      "fetch_ms": 510,
       "self_contained": false,
       "score": 73.2
     },
@@ -918,7 +918,7 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 172,
+      "fetch_ms": 174,
       "self_contained": true,
       "score": 92.0
     },
@@ -939,9 +939,9 @@
         "sampled": 4,
         "passed": 3,
         "pass_rate": 0.75,
-        "avg_ms": 647
+        "avg_ms": 613
       },
-      "fetch_ms": 185,
+      "fetch_ms": 201,
       "self_contained": true,
       "score": 102.5
     },
@@ -962,9 +962,9 @@
         "sampled": 4,
         "passed": 3,
         "pass_rate": 0.75,
-        "avg_ms": 565
+        "avg_ms": 852
       },
-      "fetch_ms": 335,
+      "fetch_ms": 193,
       "self_contained": true,
       "score": 102.5
     },
@@ -985,9 +985,9 @@
         "sampled": 4,
         "passed": 4,
         "pass_rate": 1.0,
-        "avg_ms": 2707
+        "avg_ms": 416
       },
-      "fetch_ms": 196,
+      "fetch_ms": 158,
       "self_contained": true,
       "score": 110.0
     },
@@ -1008,9 +1008,9 @@
         "sampled": 4,
         "passed": 3,
         "pass_rate": 0.75,
-        "avg_ms": 617
+        "avg_ms": 1104
       },
-      "fetch_ms": 132,
+      "fetch_ms": 143,
       "self_contained": true,
       "score": 102.5
     },
@@ -1033,9 +1033,9 @@
         "pass_rate": null,
         "avg_ms": null
       },
-      "fetch_ms": 1398,
+      "fetch_ms": 1207,
       "self_contained": true,
-      "score": 84.0
+      "score": 86.7
     }
   ]
 }
