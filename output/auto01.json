@@ -1,5 +1,5 @@
 {
-  "spider": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901",
+  "spider": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_slim_20270102.jpg;md5;d839c1e2257dcb60d02aa9d209777be8",
   "parses": [
     {
       "name": "TVBOX4K",
@@ -23,168 +23,9 @@
       }
     }
   ],
-  "doh": [
-    {
-      "name": "Google",
-      "url": "https://dns.google/dns-query",
-      "ips": [
-        "8.8.4.4",
-        "8.8.8.8"
-      ]
-    },
-    {
-      "name": "Cloudflare",
-      "url": "https://cloudflare-dns.com/dns-query",
-      "ips": [
-        "1.1.1.1",
-        "1.0.0.1",
-        "2606:4700:4700::1111",
-        "2606:4700:4700::1001"
-      ]
-    },
-    {
-      "name": "AdGuard",
-      "url": "https://dns.adguard.com/dns-query",
-      "ips": [
-        "94.140.14.140",
-        "94.140.14.141"
-      ]
-    },
-    {
-      "name": "DNSWatch",
-      "url": "https://resolver2.dns.watch/dns-query",
-      "ips": [
-        "84.200.69.80",
-        "84.200.70.40"
-      ]
-    },
-    {
-      "name": "Quad9",
-      "url": "https://dns.quad9.net/dns-quer",
-      "ips": [
-        "9.9.9.9",
-        "149.112.112.112"
-      ]
-    }
-  ],
-  "rules": [
-    {
-      "name": "proxy",
-      "hosts": [
-        "hlsztemgsplive.miguvideo.com=hlsztemgsplive.188766.xyz",
-        "cache.ott.fifalive.itv.cmvideo.cn=fifalive.188766.xyz",
-        "iptv.huuc.edu.cn=huucv6.188766.xyz",
-        "raw.githubusercontent.com",
-        "googlevideo.com",
-        "cdn.v82u1l.com",
-        "cdn.iz8qkg.com",
-        "cdn.kin6c1.com",
-        "c.biggggg.com",
-        "c.olddddd.com",
-        "haiwaikan.com",
-        "www.histar.tv",
-        "youtube.com",
-        "uhibo.com",
-        ".*boku.*",
-        ".*nivod.*",
-        ".*ulivetv.*"
-      ]
-    },
-    {
-      "name": "海外看",
-      "hosts": [
-        "haiwaikan"
-      ],
-      "regex": [
-        "10.0099",
-        "10.3333",
-        "16.0599",
-        "8.1748",
-        "12.33",
-        "10.85"
-      ]
-    },
-    {
-      "name": "火山嗅探",
-      "hosts": [
-        "huoshan.com"
-      ],
-      "regex": [
-        "item_id="
-      ]
-    },
-    {
-      "name": "抖音嗅探",
-      "hosts": [
-        "douyin.com"
-      ],
-      "regex": [
-        "is_play_url="
-      ]
-    },
-    {
-      "name": "農民嗅探",
-      "hosts": [
-        "toutiaovod.com"
-      ],
-      "regex": [
-        "video/tos/cn"
-      ]
-    },
-    {
-      "name": "新视觉嗅探",
-      "hosts": [
-        "muzhi-video.bj.bcebos.com"
-      ],
-      "regex": [
-        "202403/"
-      ]
-    },
-    {
-      "name": "七新嗅探",
-      "hosts": [
-        "api.52wyb.com"
-      ],
-      "regex": [
-        "m3u8?pt=m3u8"
-      ]
-    },
-    {
-      "name": "夜市點擊",
-      "hosts": [
-        "yeslivetv.com"
-      ],
-      "script": [
-        "document.getElementsByClassName('vjs-big-play-button')[0].click()"
-      ]
-    },
-    {
-      "name": "毛驢點擊",
-      "hosts": [
-        "www.maolvys.com"
-      ],
-      "script": [
-        "document.getElementsByClassName('swal-button swal-button--confirm')[0].click()"
-      ]
-    }
-  ],
-  "ads": [
-    "mozai.4gtv.tv",
-    "pv.vipwm.cc",
-    "static-mozai.4gtv.tv"
-  ],
-  "headers": [
-    {
-      "host": "hlsztemgsplive.miguvideo.com",
-      "header": {
-        "User-Agent": "bingcha/1.1 (mianfeifenxiang) "
-      }
-    }
-  ],
-  "name": "mino影视",
   "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
-  "version": "auto202701020025",
-  "updateTime": "2027-01-02 00:25 (北京时间)",
+  "version": "auto202701021526",
+  "updateTime": "2027-01-02 15:26 (北京时间)",
   "lives": [
     {
       "name": "直播｜港澳台公共源（873台）",
@@ -291,8 +132,7 @@
       "searchable": 0,
       "quickSearch": 0,
       "filterable": 0,
-      "ext": "https://cdn.waimaimingtang.com/file/images/bwc/20260414181247-ae51abfbfe.txt",
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "ext": "https://cdn.waimaimingtang.com/file/images/bwc/20260414181247-ae51abfbfe.txt"
     },
     {
       "key": "SoAiHaiYin",
@@ -300,44 +140,7 @@
       "type": 3,
       "api": "csp_SoAiHaiYinGuard",
       "searchable": 1,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
-    },
-    {
-      "key": "SoAiPanSoo",
-      "name": "九七┃综合",
-      "type": 3,
-      "api": "csp_SoAiPanSooGuard",
-      "searchable": 1,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
-    },
-    {
-      "key": "SoKaKa",
-      "name": "卡卡┃综合",
-      "type": 3,
-      "api": "csp_SoKaKaGuard",
-      "searchable": 1,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
-    },
-    {
-      "key": "SoAiAiPanSo",
-      "name": "爱盘┃综合",
-      "type": 3,
-      "api": "csp_SoAiAiPanSoGuard",
-      "searchable": 1,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
-    },
-    {
-      "key": "SoAiQuanPanGuard",
-      "name": "全盘┃综合",
-      "type": 3,
-      "api": "csp_SoAiQuanPanGuard",
-      "searchable": 1,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "changeable": 0
     },
     {
       "key": "MyPan",
@@ -350,8 +153,7 @@
       "style": {
         "type": "list"
       },
-      "quickSearch": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "quickSearch": 0
     },
     {
       "key": "Wexconfig",
@@ -364,8 +166,7 @@
       "style": {
         "type": "list"
       },
-      "quickSearch": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "quickSearch": 0
     },
     {
       "key": "py_6v",
@@ -387,8 +188,7 @@
       "style": {
         "type": "list"
       },
-      "quickSearch": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "quickSearch": 0
     },
     {
       "key": "oldmovies",
@@ -479,15 +279,6 @@
       "filterable": 1
     },
     {
-      "key": "稀饭动漫",
-      "name": "[漫]樱之空动漫",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_159.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
       "key": "AiNewGuanYing",
       "name": "🍀观影┃4K🍀 · 内置",
       "type": 3,
@@ -495,7 +286,7 @@
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "jar": "http://oss4liview.moji.com/thd_file/2026/12/31/6a22c7422ce04211a44f0d7e1dbc50b5.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
     },
     {
       "key": "极影影院",
@@ -515,8 +306,7 @@
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
-      "timeout": 60,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_cfgfix_20261227.jpg;md5;9e2b0a82749e6b7057b73038fcf459b7"
+      "timeout": 60
     },
     {
       "key": "ge_AiNewPianKu",
@@ -526,16 +316,6 @@
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
-    },
-    {
-      "key": "AiNewPianKu",
-      "name": "🎞️盘库4K",
-      "type": 3,
-      "api": "csp_AiNewPianKuGuard",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
     },
     {
       "key": "k4zhuanqu",
@@ -554,8 +334,7 @@
       "api": "csp_AiNewZhiNan4KGuard",
       "searchable": 1,
       "quickSearch": 1,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "changeable": 0
     },
     {
       "key": "片帝原盘",
@@ -583,8 +362,7 @@
       "ext": "{\"config\":\"AppV7Dsx\",\"proxyImg\":false}",
       "changeable": 0,
       "timeout": 120,
-      "quickSearch": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "quickSearch": 0
     },
     {
       "key": "荐片",
@@ -593,8 +371,7 @@
       "type": 3,
       "ext": "{\"site\":[\"https://h5.jianpianips1.com\",\"http://www.zxfmj.com\"]}",
       "searchable": 0,
-      "quickSearch": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_cfgfix_20261227.jpg;md5;9e2b0a82749e6b7057b73038fcf459b7"
+      "quickSearch": 0
     },
     {
       "key": "Xb6v",
@@ -603,7 +380,6 @@
       "api": "csp_Xb6v",
       "searchable": 1,
       "filterable": 1,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_fish_20261215.jpg;md5;322eb74e7c0bb9d768e690f13ece6af1",
       "timeout": 60
     },
     {
@@ -618,8 +394,7 @@
       "style": {
         "type": "rect",
         "ratio": 1.433
-      },
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      }
     },
     {
       "key": "bili_new_hj",
@@ -652,8 +427,7 @@
       },
       "ext": {
         "json": "https://support-chat.rongcloud.cn/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBYkE9IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--47a8ff0e68559a89a9a75b37d09a2b0854dc5a8a/bili001.txt"
-      },
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      }
     },
     {
       "key": "bili_new_xq",
@@ -835,40 +609,7 @@
         "type": "rect",
         "ratio": 1.433
       },
-      "ext": "{\"cookie\":\"http://127.0.0.1:9978/file/TVBox/bili_cookie.txt\"}",
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_cfgfix_20261227.jpg;md5;9e2b0a82749e6b7057b73038fcf459b7"
-    },
-    {
-      "key": "py_189",
-      "name": "[短]石榴短剧 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_189.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
-      "key": "py_193",
-      "name": "[短]蚕驰短剧 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_193.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
-      "key": "py_078",
-      "name": "[影]抖音 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_078.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
-      "key": "py_304",
-      "name": "[影]糖豆 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_304.py",
-      "searchable": 1,
-      "quickSearch": 0
+      "ext": "{\"cookie\":\"http://127.0.0.1:9978/file/TVBox/bili_cookie.txt\"}"
     },
     {
       "key": "AiNewJuTou",
@@ -877,8 +618,7 @@
       "api": "csp_AiNewJuTouGuard",
       "searchable": 1,
       "quickSearch": 0,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "changeable": 0
     },
     {
       "key": "花卷",
@@ -887,8 +627,7 @@
       "api": "csp_AiNewHuaJuanGuard",
       "searchable": 1,
       "quickSearch": 0,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "changeable": 0
     },
     {
       "key": "AiNewHuBan",
@@ -897,8 +636,7 @@
       "api": "csp_AiNewHuBanGuard",
       "searchable": 1,
       "quickSearch": 0,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "changeable": 0
     },
     {
       "key": "玩偶",
@@ -907,8 +645,7 @@
       "api": "csp_AiNewWoggGuard",
       "searchable": 1,
       "quickSearch": 0,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "changeable": 0
     },
     {
       "key": "AiQwMkv",
@@ -917,8 +654,7 @@
       "api": "csp_AiQwMkvGuard",
       "searchable": 1,
       "quickSearch": 1,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "changeable": 0
     },
     {
       "key": "蜗牛",
@@ -927,8 +663,7 @@
       "api": "csp_AiNewWoNiu4KGuard",
       "searchable": 1,
       "quickSearch": 0,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "changeable": 0
     },
     {
       "key": "AiNewMuOu",
@@ -937,8 +672,7 @@
       "api": "csp_AiNewMuOuGuard",
       "searchable": 1,
       "quickSearch": 0,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "changeable": 0
     },
     {
       "key": "AiNewDuoDuo",
@@ -947,8 +681,7 @@
       "api": "csp_AiNewDuoDuoGuard",
       "searchable": 1,
       "quickSearch": 0,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "changeable": 0
     },
     {
       "key": "AiNewKuaiYing",
@@ -957,8 +690,7 @@
       "api": "csp_AiNewKuaiYingGuard",
       "searchable": 1,
       "quickSearch": 0,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "changeable": 0
     },
     {
       "key": "AiNewLibvio",
@@ -967,8 +699,7 @@
       "api": "csp_AiNewLibvioGuard",
       "searchable": 1,
       "quickSearch": 0,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "changeable": 0
     },
     {
       "key": "欧歌",
@@ -980,8 +711,7 @@
       "filterable": 1,
       "changeable": 1,
       "timeout": 60,
-      "ext": "{\"site\":[\"https://woog.nxog.eu.org\",\"https://woog.nxog.fun\",\"https://woog.nxog.eu.org\",\"https://woog.430520.xyz\"]}",
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_cfgfix_20261227.jpg;md5;9e2b0a82749e6b7057b73038fcf459b7"
+      "ext": "{\"site\":[\"https://woog.nxog.eu.org\",\"https://woog.nxog.fun\",\"https://woog.nxog.eu.org\",\"https://woog.430520.xyz\"]}"
     },
     {
       "key": "咕噜",
@@ -991,17 +721,7 @@
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
-      "timeout": 60,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
-    },
-    {
-      "key": "ztso_xyz_18005",
-      "name": "[影]移动4K",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_303.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
+      "timeout": 60
     },
     {
       "key": "MGtv",
@@ -1045,34 +765,6 @@
       "api": "https://meow.668yun.top/api/s/75EKQrnPG4inVvDlqfph3ygaFWsZdMv5/%E7%BA%A2%E6%9E%9C.py"
     },
     {
-      "key": "PanWebShareGuangYa",
-      "name": "😉┆光鸭┆4K · 12-15",
-      "type": 3,
-      "api": "csp_PanWebShareGuangYa",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
-      "style": {
-        "type": "list",
-        "ratio": 1.433
-      },
-      "ext": "{\"site\":[\"https://www.guangya.net\"],\"cookie\":\"\"}",
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_fish_20261215.jpg;md5;322eb74e7c0bb9d768e690f13ece6af1",
-      "timeout": 60
-    },
-    {
-      "key": "csp_wogg1",
-      "name": "🐲玩偶｜4K弹幕 · 内置",
-      "type": 3,
-      "changeable": "0",
-      "api": "csp_Duopan",
-      "filterable": 1,
-      "ext": "{\"site_urls\":[\"https://woog.nxog.eu.org\",\"https://ogwo.nxog.eu.org\",\"https://woog.nxog.fun\",\"https://woog.430520.xyz\",\"https://ogk0.nxog.eu.org\"],\"url_key\":\"wogg1\",\"threadinfo\":{\"chunksize\":477,\"threads\":16}}",
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_cfgfix_20261227.jpg;md5;9e2b0a82749e6b7057b73038fcf459b7",
-      "quickSearch": 0
-    },
-    {
       "key": "夸快夸快",
       "name": "❤八零｜4K弹幕 · 内置",
       "type": 3,
@@ -1081,8 +773,7 @@
       "quickSearch": 1,
       "filterable": 1,
       "changeable": 1,
-      "ext": "{\"site\":[\"https://ogkk.nxog.eu.org\",\"https://ogk0.nxog.eu.org\",\"https://ogkk.nxog.fun\",\"https://ogkk.430520.xyz\",\"https://ogwo.nxog.eu.org\"]}",
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_d095_20261122.png;md5;e46c1929e35b2d71a2156fdc5f720ec9"
+      "ext": "{\"site\":[\"https://ogkk.nxog.eu.org\",\"https://ogk0.nxog.eu.org\",\"https://ogkk.nxog.fun\",\"https://ogkk.430520.xyz\",\"https://ogwo.nxog.eu.org\"]}"
     },
     {
       "key": "ge_热播影视",
@@ -1092,8 +783,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "filterable": 0,
-      "ext": "{\"url\":\"http://v.rbotv.cn\"}",
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_d095_20261122.png;md5;e46c1929e35b2d71a2156fdc5f720ec9"
+      "ext": "{\"url\":\"http://v.rbotv.cn\"}"
     },
     {
       "key": "WexAiReBo",
@@ -1102,8 +792,7 @@
       "api": "csp_WexAiReBoGuard",
       "searchable": 1,
       "quickSearch": 1,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "changeable": 0
     },
     {
       "key": "ge_WexAiGuaZi",
@@ -1112,8 +801,7 @@
       "api": "csp_WexAiGuaZiGuard",
       "searchable": 1,
       "quickSearch": 1,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "changeable": 0
     },
     {
       "key": "WexAiJuZhi",
@@ -1122,8 +810,7 @@
       "api": "csp_WexAiJuZhiGuard",
       "searchable": 1,
       "quickSearch": 1,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "changeable": 0
     },
     {
       "key": "賤賤",
@@ -1132,15 +819,13 @@
       "api": "csp_WexAiJianPianGuard",
       "searchable": 1,
       "quickSearch": 1,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "changeable": 0
     },
     {
       "key": "1905",
       "name": "💡1905丨影视 · 内置",
       "type": 3,
       "api": "csp_Web1905",
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261224.png;md5;48781e447d9b36b1c2987524bcb4fabd",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
@@ -1150,7 +835,6 @@
       "name": "💡瓜子｜影视 · 内置",
       "type": 3,
       "api": "csp_Gz360",
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261224.png;md5;48781e447d9b36b1c2987524bcb4fabd",
       "quickSearch": 0,
       "ext": "{\"site\":[\"https://sdapi.wjwyms.com\",\"https://apinew.uozvr.com\",\"https://api.w32z7vtd.com\",\"https://apinew.qksov.com\",\"https://apinew.qwepe.com\",\"https://gzapi.45366fut.com\",\"https://gzapi.n55zw7th.com\",\"https://gzapi.tt9butrf.com\",\"https://gzapi.unggfd5u.com\"]}"
     },
@@ -1159,7 +843,6 @@
       "name": "💡三六｜视频 · 内置",
       "type": 3,
       "api": "csp_SP360",
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261224.png;md5;48781e447d9b36b1c2987524bcb4fabd",
       "quickSearch": 0
     },
     {
@@ -1170,39 +853,16 @@
       "searchable": 1,
       "quickSearch": 0,
       "filterable": 1,
-      "timeout": 60,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261224.png;md5;48781e447d9b36b1c2987524bcb4fabd"
+      "timeout": 60
     },
     {
       "key": "aikan",
       "name": "💡爱看丨影视 · 内置",
       "type": 3,
       "api": "csp_Ikanbot",
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261224.png;md5;48781e447d9b36b1c2987524bcb4fabd",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
-    },
-    {
-      "key": "一起影视",
-      "name": "💡一起┃影视 · 内置",
-      "type": 3,
-      "api": "csp_AppYQK",
-      "searchable": 1,
-      "quickSearch": 0,
-      "filterable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261224.png;md5;48781e447d9b36b1c2987524bcb4fabd"
-    },
-    {
-      "key": "布布",
-      "name": "💡布布┃影视 · 内置",
-      "type": 3,
-      "api": "csp_YunDuo",
-      "searchable": 1,
-      "quickSearch": 0,
-      "filterable": 1,
-      "ext": "{\"host\":\"https://323433ssdfd.top\",\"finger\":\"WF-2c064bc5b3400788f31b848849bc3a60f835423ba2dfe69d7ea93974c216e4f2\",\"aid\":\"com.web.player\",\"sk\":\"WEB-50a8e9c84a1dc05669a692ded99a2dac46527229e607a7be15db88dbc59059d1\",\"client\":\"8f3d2a1c7b6e5d4c9a0b1f2e3d4c5b6a\",\"sign\":\"ddtvf65f3a83d6d9ad6f\"}",
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_d095_20261122.png;md5;e46c1929e35b2d71a2156fdc5f720ec9"
     },
     {
       "key": "金牌影视",
@@ -1211,8 +871,7 @@
       "api": "csp_Jpys",
       "ext": "https://m.sizhengxt.com,https://m.jiabaide.cn,https://www.sunnafh.com",
       "searchable": 1,
-      "quickSearch": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261224.png;md5;48781e447d9b36b1c2987524bcb4fabd"
+      "quickSearch": 0
     },
     {
       "key": "厂长影视",
@@ -1222,8 +881,7 @@
       "ext": "https://www.4kcz.com",
       "searchable": 1,
       "quickSearch": 0,
-      "filterable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261224.png;md5;48781e447d9b36b1c2987524bcb4fabd"
+      "filterable": 0
     },
     {
       "key": "懂骗",
@@ -1246,8 +904,7 @@
       "api": "csp_WexAiHanXiaoQuanGuard",
       "searchable": 1,
       "quickSearch": 0,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "changeable": 0
     },
     {
       "key": "WexAiDuBoKu",
@@ -1256,8 +913,7 @@
       "api": "csp_WexAiDuBoKuGuard",
       "searchable": 1,
       "quickSearch": 0,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "changeable": 0
     },
     {
       "key": "WexAiWenCai",
@@ -1266,8 +922,7 @@
       "api": "csp_WexAiWenCaiGuard",
       "searchable": 1,
       "quickSearch": 0,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "changeable": 0
     },
     {
       "key": "AppV7 | 追剧达人",
@@ -1278,8 +933,7 @@
       "changeable": 0,
       "ext": "{\"config\":\"AppV7Zjdr\",\"proxyImg\":false}",
       "timeout": 120,
-      "quickSearch": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "quickSearch": 0
     },
     {
       "key": "AppV7 | 小柚子",
@@ -1290,8 +944,7 @@
       "changeable": 0,
       "ext": "{\"config\":\"AppV7Xyz\",\"proxyImg\":false}",
       "timeout": 120,
-      "quickSearch": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "quickSearch": 0
     },
     {
       "key": "py_fdcba01322",
@@ -1352,16 +1005,6 @@
       "changeable": 1
     },
     {
-      "key": "py_946d302f8b",
-      "name": "🥇木偶免扫4K🥇 · 外部",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/mian4k_muou.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1
-    },
-    {
       "key": "py_3efab88130",
       "name": "🥇欧歌免扫4K🥇 · 外部",
       "type": 3,
@@ -1391,36 +1034,6 @@
       "changeable": 0
     },
     {
-      "key": "球类",
-      "name": "⚽️球类┃合集 · 内置",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/bili_py_1216v.py",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 0,
-      "ext": "{\"json\":\"https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/bili_cats/qiulei.json\",\"cookie\":\"https://cfg.m2027.icu/bili/cookie?t=HY-UXMJ-Z3CD-C2A2\",\"tk\":\"HY-UXMJ-Z3CD-C2A2\",\"hevc\":1}",
-      "style": {
-        "type": "rect",
-        "ratio": 1.597
-      },
-      "playerType": 2
-    },
-    {
-      "key": "球星",
-      "name": "⚽️球星┃合集 · 内置",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/bili_py_1216v.py",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 0,
-      "ext": "{\"json\":\"https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/bili_cats/qiuxing.json\",\"cookie\":\"https://cfg.m2027.icu/bili/cookie?t=HY-UXMJ-Z3CD-C2A2\",\"tk\":\"HY-UXMJ-Z3CD-C2A2\",\"hevc\":1}",
-      "style": {
-        "type": "rect",
-        "ratio": 1.597
-      },
-      "playerType": 2
-    },
-    {
       "key": "ge_SportAiGuaZi",
       "name": "🧩🌐瓜子┃体育🌐 · 内置",
       "type": 3,
@@ -1430,8 +1043,7 @@
       "style": {
         "type": "list"
       },
-      "quickSearch": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "quickSearch": 0
     },
     {
       "key": "ge_SportAiFeiQiu",
@@ -1443,8 +1055,7 @@
       "style": {
         "type": "list"
       },
-      "quickSearch": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "quickSearch": 0
     },
     {
       "key": "ge_SportAiKanQiuTong",
@@ -1456,8 +1067,7 @@
       "style": {
         "type": "list"
       },
-      "quickSearch": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "quickSearch": 0
     },
     {
       "key": "ge_SportAiKanqiu",
@@ -1466,8 +1076,7 @@
       "api": "csp_SportAiKanqiuGuard",
       "searchable": 1,
       "changeable": 0,
-      "quickSearch": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "quickSearch": 0
     },
     {
       "key": "ge_SportAiKaFei",
@@ -1479,8 +1088,7 @@
       "style": {
         "type": "list"
       },
-      "quickSearch": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "quickSearch": 0
     },
     {
       "key": "ge_SportAiWwe",
@@ -1492,8 +1100,7 @@
       "style": {
         "type": "list"
       },
-      "quickSearch": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "quickSearch": 0
     },
     {
       "key": "py_014",
@@ -1508,14 +1115,6 @@
       "name": "[影]E佬苹果 · 12-07",
       "type": 3,
       "api": "https://cfg.m2027.icu/py/py_022.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
-      "key": "py_023",
-      "name": "[影]FoFo影院 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_023.py",
       "searchable": 1,
       "quickSearch": 0
     },
@@ -1578,104 +1177,6 @@
       "filterable": 1
     },
     {
-      "key": "py_170",
-      "name": "[短]28短剧 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_170.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
-      "key": "py_171",
-      "name": "[影]第九短剧",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_113.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "py_173",
-      "name": "[短]全能短剧 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_173.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
-      "key": "py_174",
-      "name": "[短]喜福短剧 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_174.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
-      "key": "py_175",
-      "name": "[短]在线短剧 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_175.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
-      "key": "py_176",
-      "name": "[短]开心短剧 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_176.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
-      "key": "py_177",
-      "name": "[短]悟圣短剧 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_177.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
-      "key": "py_179",
-      "name": "[短]映刻短剧 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_179.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
-      "key": "py_180",
-      "name": "[短]果果短剧 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_180.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
-      "key": "py_181",
-      "name": "[短]樱桃短剧 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_181.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
-      "key": "py_182",
-      "name": "[短]牛牛短剧",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_185.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "py_183",
-      "name": "[短]河马剧场 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_183.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
       "key": "ManJuAiXiFan",
       "name": "🍉漫短┃小喜🍉 · 12-27",
       "type": 3,
@@ -1683,8 +1184,7 @@
       "api": "csp_ManJuAiXiFanGuard",
       "searchable": 1,
       "changeable": 0,
-      "quickSearch": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "quickSearch": 0
     },
     {
       "key": "DuanJuAiXingYa",
@@ -1694,107 +1194,6 @@
       "api": "csp_DuanJuAiXingYaGuard",
       "searchable": 1,
       "changeable": 0,
-      "quickSearch": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
-    },
-    {
-      "key": "py_154",
-      "name": "[漫]MiFun动漫 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_154.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
-      "key": "py_155",
-      "name": "[漫]共和国动漫 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_155.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
-      "key": "py_156",
-      "name": "[漫]动漫巴士 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_156.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
-      "key": "py_157",
-      "name": "[漫]哈密瓜 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_157.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
-      "key": "py_194",
-      "name": "[音]爱听音乐",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_199.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "py_195",
-      "name": "[音]酷我",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_200.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "py_196",
-      "name": "[音]千千音乐 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_196.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
-      "key": "py_197",
-      "name": "[音]音乐聚合",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_202.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "py_005",
-      "name": "[书]悦听吧",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_009.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "py_007",
-      "name": "[书]喜马拉雅 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_007.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
-      "key": "py_008",
-      "name": "[书]悦听 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_008.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
-      "key": "py_167",
-      "name": "[直]央视网 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_167.py",
-      "searchable": 1,
       "quickSearch": 0
     },
     {
@@ -1804,8 +1203,7 @@
       "api": "csp_LiveAiHuYaGuard",
       "searchable": 1,
       "changeable": 0,
-      "quickSearch": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "quickSearch": 0
     },
     {
       "key": "LiveAiDouYu",
@@ -1814,25 +1212,7 @@
       "api": "csp_LiveAiDouYuGuard",
       "searchable": 1,
       "changeable": 0,
-      "quickSearch": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
-    },
-    {
-      "key": "py_163",
-      "name": "[瑟]星梦Asmr · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_163.py",
-      "searchable": 1,
       "quickSearch": 0
-    },
-    {
-      "key": "py_313",
-      "name": "[影]木偶4K网盘 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_313.py",
-      "searchable": 1,
-      "quickSearch": 0,
-      "ext": "{\"quarkck\": \"\"}"
     },
     {
       "key": "py_314",
@@ -1862,7 +1242,6 @@
       "searchable": 1,
       "filterable": 1,
       "ext": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/external/ext_fishdrive_9353fcbb.json",
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_cfgfix_20261227.jpg;md5;9e2b0a82749e6b7057b73038fcf459b7",
       "quickSearch": 0
     },
     {
@@ -1872,8 +1251,7 @@
       "api": "csp_AppHT",
       "searchable": 1,
       "quickSearch": 0,
-      "filterable": 1,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_cfgfix_20261227.jpg;md5;9e2b0a82749e6b7057b73038fcf459b7"
+      "filterable": 1
     },
     {
       "key": "sun_juzhi",
@@ -1882,8 +1260,7 @@
       "api": "csp_AppJZ",
       "searchable": 1,
       "quickSearch": 0,
-      "filterable": 1,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_cfgfix_20261227.jpg;md5;9e2b0a82749e6b7057b73038fcf459b7"
+      "filterable": 1
     },
     {
       "key": "kulao_wangpan",
@@ -1997,8 +1374,7 @@
       "indexs": 1,
       "quickSearch": 1,
       "filterable": 1,
-      "ext": "{\"home\":{\"douban\":\"https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/fenyu_douban.json\",\"tmdb\":\"https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/fenyu_tmdb.json\"}}",
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_piandan_20261215.jpg;md5;322eb74e7c0bb9d768e690f13ece6af1"
+      "ext": "{\"home\":{\"douban\":\"https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/fenyu_douban.json\",\"tmdb\":\"https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/fenyu_tmdb.json\"}}"
     },
     {
       "key": "KZN",
@@ -2006,18 +1382,8 @@
       "type": 3,
       "api": "csp_KZN",
       "searchable": 1,
-      "changeable": 1,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_piandan_20261215.jpg;md5;322eb74e7c0bb9d768e690f13ece6af1"
-    },
-    {
-      "key": "config",
-      "name": "🐲配置｜中心 · 内置",
-      "type": 3,
-      "api": "csp_PanConfigGuard",
-      "searchable": 0,
-      "quickSearch": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
+      "changeable": 1
     }
   ],
-  "tmdb": "https://m2027.icu/3"
+  "repoExact": true
 }

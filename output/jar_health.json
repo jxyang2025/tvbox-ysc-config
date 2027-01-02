@@ -1,22 +1,22 @@
 {
-  "updated_at": "2027-01-02 05:13:53",
+  "updated_at": "2027-01-02 16:57:10",
   "summary": {
     "total": 38,
-    "ok": 32,
-    "dead": 6
+    "ok": 33,
+    "dead": 5
   },
   "jars": {
     "http://150.158.52.248/tgyg/spider.jar": true,
     "http://550.3vcn.work/lib/fan.txt": false,
     "http://home.jundie.top:81/jar/top98_1.jar": false,
-    "http://oss4liview.moji.com/thd_file/2026/12/31/6a22c7422ce04211a44f0d7e1dbc50b5.jpg": false,
+    "http://oss4liview.moji.com/thd_file/2026/12/31/6a22c7422ce04211a44f0d7e1dbc50b5.jpg": true,
     "https://android.lushunming.qzz.io/jar/custom_spider.jar": true,
     "https://bitbucket.org/guot55/ygbh/raw/main/pro/jar/vox.jar": true,
     "https://cdn.521986.xyz/gh/qist/tvbox/master/jar/fan.txt": true,
     "https://cdn.521986.xyz/gh/qist/tvbox/master/jar/spider.jar": true,
     "https://cdn.521986.xyz/gh/qist/tvbox/master/xiaosa/spider.jar": true,
     "https://cdn.521986.xyz/yw88075/tvbox/main/HeChengChaXiu.jar": true,
-    "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg": true,
+    "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_slim_20270102.jpg": true,
     "https://clun.top/pg.jar": true,
     "https://d.kstore.dev/download/4127/Jar/分享者0.zip": true,
     "https://fs-im-kefu.7moor-fs1.com/29397395/4d2c3f00-7d4c-11e5-af15-41bf63ae4ea0/1707044072121/fan.txt": false,

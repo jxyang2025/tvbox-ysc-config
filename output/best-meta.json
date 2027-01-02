@@ -1,6 +1,6 @@
 {
   "_说明": "推荐单源的评分、体检与候选元数据；可直接使用的完整配置见 output/best.json",
-  "updated_at": "2027-01-02 05:13:53",
+  "updated_at": "2027-01-02 16:57:10",
   "repo": "jxyang2025/tvbox-ysc-config",
   "id": "wx02",
   "name": "自用",
@@ -16,7 +16,7 @@
     "sampled": 4,
     "passed": 4,
     "pass_rate": 1.0,
-    "avg_ms": 327
+    "avg_ms": 260
   },
   "candidates": [
     {
@@ -34,6 +34,13 @@
       "url": "https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/wx13.json"
     },
     {
+      "id": "auto01",
+      "name": "mino影视",
+      "score": 110.0,
+      "self_contained": true,
+      "url": "https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/auto01.json"
+    },
+    {
       "id": "auto14",
       "name": "心魔📚在线",
       "score": 110.0,
@@ -46,13 +53,6 @@
       "score": 109.3,
       "self_contained": true,
       "url": "https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/auto05.json"
-    },
-    {
-      "id": "auto20",
-      "name": "XYQTVBox",
-      "score": 104.8,
-      "self_contained": true,
-      "url": "https://cdn.521986.xyz/jxyang2025/tvbox-ysc-config/main/output/auto20.json"
     }
   ]
 }
